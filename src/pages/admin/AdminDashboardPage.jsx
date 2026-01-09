@@ -4,6 +4,7 @@ import { dashboardApi } from "../../api/dashboardApi";
 import KpiCard from "../../components/dashboard/KpiCard";
 import AlertList from "../../components/dashboard/AlertList";
 import QuickActions from "../../components/dashboard/QuickActions";
+import "../../assets/styles/admin.css";
 
 function toDateTimeRangeToday() {
   const now = new Date();
@@ -11,23 +12,16 @@ function toDateTimeRangeToday() {
   const m = String(now.getMonth() + 1).padStart(2, "0");
   const d = String(now.getDate()).padStart(2, "0");
 
-  // LocalDateTime string dạng "YYYY-MM-DDTHH:mm:ss"
   const dateFrom = `${y}-${m}-${d}T00:00:00`;
   const dateTo = `${y}-${m}-${d}T23:59:59`;
   return { dateFrom, dateTo, day: `${y}-${m}-${d}` };
 }
 
 function isUserActive(u) {
-  // fallback theo nhiều kiểu field có thể trả từ BE
-  // ưu tiên boolean active/isActive/enabled
   if (typeof u?.active === "boolean") return u.active;
   if (typeof u?.isActive === "boolean") return u.isActive;
   if (typeof u?.enabled === "boolean") return u.enabled;
-
-  // nếu backend dùng status
   if (typeof u?.status === "string") return u.status.toUpperCase() === "ACTIVE";
-
-  // mặc định: coi là active (để không bị 0 hết)
   return true;
 }
 
@@ -61,7 +55,7 @@ export default function AdminDashboardPage() {
           dashboardApi.listUsers(),
           dashboardApi.countMedicines(),
           dashboardApi.lowStock(),
-          dashboardApi.expiring(), // optional before
+          dashboardApi.expiring(),
           dashboardApi.purchasesToday(dateFrom, dateTo),
           dashboardApi.paidInvoicesToday(dateFrom, dateTo),
         ]);
@@ -88,8 +82,6 @@ export default function AdminDashboardPage() {
   const warningsCount = lowStock.length + expiring.length;
 
   const revenueToday = useMemo(() => {
-    // sales invoice entity thường có total (BigDecimal)
-    // fallback nếu BE trả amount khác
     return paidInvoicesToday.reduce((sum, inv) => {
       const n = Number(inv?.total ?? inv?.amount ?? 0);
       return sum + (Number.isFinite(n) ? n : 0);
@@ -101,32 +93,31 @@ export default function AdminDashboardPage() {
     : { text: "Hệ thống ổn định", bg: "#d4edda", color: "#155724" };
 
   return (
-    <div style={{ maxWidth: 1200, margin: "30px auto", fontFamily: "system-ui" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", gap: 16, flexWrap: "wrap" }}>
+    <div className="ad-page">
+      <div className="ad-header ad-dash-welcome">
         <div>
-          <h2 style={{ margin: 0 }}>👋 Chào mừng trở lại, Quản trị viên</h2>
-          <div style={{ color: "#666", marginTop: 6 }}>
+          <h2 className="ad-title">👋 Chào mừng trở lại, Quản trị viên</h2>
+          <div style={{ color: "#666", marginTop: 6 }} className="ad-sub-text">
             {toDateTimeRangeToday().day}
           </div>
         </div>
 
-        <div style={{
-          alignSelf: "center",
-          padding: "8px 12px",
-          borderRadius: 999,
-          background: badge.bg,
-          color: badge.color,
-          fontWeight: 600
-        }}>
+        <div
+          className="ad-dash-badge"
+          style={{
+            background: badge.bg,
+            color: badge.color,
+          }}
+        >
           {badge.text}
         </div>
       </div>
 
       {err && <div style={{ color: "crimson", marginTop: 12 }}>{err}</div>}
-      {loading && <div style={{ marginTop: 12, color: "#666" }}>Đang tải...</div>}
+      {loading && <div className="ad-loading">Đang tải...</div>}
 
       {/* KPI */}
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", marginTop: 18 }}>
+      <div className="ad-dash-kpi-row">
         <KpiCard title="Tổng người dùng" value={users.length} to="/admin/users" />
         <KpiCard title="Người dùng hoạt động" value={activeUsers} to="/admin/users" />
         <KpiCard title="Thuốc" value={medicines.length} to="/catalog/medicines" />
@@ -136,7 +127,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Alerts */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginTop: 18 }}>
+      <div className="ad-dash-alert-grid">
         <AlertList
           title="⚠️ Sắp hết hàng"
           items={lowStock}
@@ -144,14 +135,12 @@ export default function AdminDashboardPage() {
             <Link
               key={x?.medicineId ?? idx}
               to="/inventory/alerts"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="ad-alert-item"
             >
-              <div style={{ padding: 10, borderRadius: 10, border: "1px solid #f0f0f0" }}>
-                <div><b>Thuốc #{x?.medicineId ?? "?"}</b></div>
-                <div style={{ color: "#666", fontSize: 13 }}>
-                  sẵn có: {x?.available ?? x?.qtyAvailable ?? "?"}
-                  {x?.threshold != null ? ` | ngưỡng: ${x.threshold}` : ""}
-                </div>
+              <div><b>Thuốc #{x?.medicineId ?? "?"}</b></div>
+              <div className="ad-alert-sub">
+                sẵn có: {x?.available ?? x?.qtyAvailable ?? "?"}
+                {x?.threshold != null ? ` | ngưỡng: ${x.threshold}` : ""}
               </div>
             </Link>
           )}
@@ -164,15 +153,13 @@ export default function AdminDashboardPage() {
             <Link
               key={x?.lotId ?? idx}
               to="/inventory/alerts?tab=expiry"
-              style={{ textDecoration: "none", color: "inherit" }}
+              className="ad-alert-item"
             >
-              <div style={{ padding: 10, borderRadius: 10, border: "1px solid #f0f0f0" }}>
-                <div><b>Lô #{x?.lotId ?? "?"}</b></div>
-                <div style={{ color: "#666", fontSize: 13 }}>
-                  thuốc: {x?.medicineId ?? "?"}
-                  {x?.expiryDate ? ` | hết hạn: ${String(x.expiryDate)}` : ""}
-                  {x?.qtyOnHand != null ? ` | tồn: ${x.qtyOnHand}` : ""}
-                </div>
+              <div><b>Lô #{x?.lotId ?? "?"}</b></div>
+              <div className="ad-alert-sub">
+                thuốc: {x?.medicineId ?? "?"}
+                {x?.expiryDate ? ` | hết hạn: ${String(x.expiryDate)}` : ""}
+                {x?.qtyOnHand != null ? ` | tồn: ${x.qtyOnHand}` : ""}
               </div>
             </Link>
           )}
@@ -181,7 +168,7 @@ export default function AdminDashboardPage() {
 
       {/* Quick Actions */}
       <div style={{ marginTop: 18 }}>
-        <h3 style={{ marginBottom: 10 }}>Thao tác nhanh</h3>
+        <h3 style={{ marginBottom: 10, fontSize: 18, fontWeight: 800 }}>Thao tác nhanh</h3>
         <QuickActions />
       </div>
     </div>

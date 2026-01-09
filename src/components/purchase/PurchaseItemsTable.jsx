@@ -1,5 +1,6 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { purchaseApi } from "../../api/purchaseApi";
+import "../../assets/styles/purchase.css";
 
 export default function PurchaseItemsTable({ purchase, items, onRun }) {
   const [form, setForm] = useState({
@@ -53,286 +54,31 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
     );
   };
 
-  const styles = useMemo(
-    () => ({
-      wrap: {
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        overflow: "hidden",
-        background: "#FFFFFF",
-        boxShadow: "0 18px 40px rgba(15, 23, 42, 0.06)",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-      },
-
-      head: {
-        padding: "18px 18px 14px",
-        borderBottom: "1px solid #EEF2F7",
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 12,
-      },
-      titleWrap: { display: "grid", gap: 6 },
-      h3: { margin: 0, fontSize: 20, fontWeight: 950, color: "#0F172A" },
-      sub: { margin: 0, color: "#64748B", fontWeight: 850 },
-
-      statusPill: {
-        height: 28,
-        padding: "0 10px",
-        borderRadius: 999,
-        border: "1px solid #DCE9FF",
-        background: "#EEF5FF",
-        color: "#165DEC",
-        fontWeight: 950,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        whiteSpace: "nowrap",
-      },
-      dot: {
-        width: 8,
-        height: 8,
-        borderRadius: 999,
-        background: "#165DEC",
-        boxShadow: "0 0 0 3px rgba(22,93,236,0.15)",
-      },
-
-      body: { padding: 18 },
-
-      warn: {
-        marginBottom: 14,
-        borderRadius: 12,
-        border: "1px solid #FCD34D",
-        background: "#FFF7E6",
-        padding: "12px 14px",
-        display: "flex",
-        alignItems: "flex-start",
-        gap: 12,
-        color: "#92400E",
-      },
-      warnIcon: {
-        width: 30,
-        height: 30,
-        borderRadius: 999,
-        background: "#F59E0B",
-        color: "#FFFFFF",
-        display: "grid",
-        placeItems: "center",
-        flex: "0 0 auto",
-      },
-      warnTitle: { margin: 0, fontWeight: 950, color: "#92400E" },
-      warnText: { margin: "4px 0 0", fontWeight: 850, color: "#92400E" },
-
-      tableCard: {
-        border: "1px solid #E6EDF7",
-        borderRadius: 12,
-        overflow: "hidden",
-        background: "#FFFFFF",
-      },
-      table: { width: "100%", borderCollapse: "separate", borderSpacing: 0 },
-      th: {
-        textAlign: "left",
-        padding: "14px 14px",
-        fontSize: 13,
-        fontWeight: 950,
-        color: "#64748B",
-        background: "#F8FAFF",
-        borderBottom: "1px solid #EEF2F7",
-      },
-      td: {
-        padding: "16px 14px",
-        borderBottom: "1px solid #EEF2F7",
-        color: "#0F172A",
-        fontWeight: 850,
-        verticalAlign: "middle",
-      },
-      muted: { color: "#64748B", fontWeight: 850 },
-
-      qtyPill: {
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        padding: "4px 10px",
-        borderRadius: 999,
-        background: "#F1F5F9",
-        border: "1px solid #E2E8F0",
-        fontWeight: 950,
-        color: "#0F172A",
-        minWidth: 44,
-      },
-
-      iconBtn: {
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-      },
-      iconBtnBlue: {
-        borderColor: "rgba(22,93,236,0.25)",
-        color: "#165DEC",
-      },
-      iconBtnRed: {
-        borderColor: "rgba(220,38,38,0.25)",
-        color: "#DC2626",
-      },
-
-      footerRow: {
-        padding: "10px 14px",
-        display: "flex",
-        justifyContent: "flex-end",
-        color: "#64748B",
-        fontWeight: 850,
-        fontSize: 13,
-      },
-
-      addHead: {
-        marginTop: 18,
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        fontWeight: 950,
-        fontSize: 18,
-        color: "#0F172A",
-      },
-      plus: {
-        width: 22,
-        height: 22,
-        borderRadius: 999,
-        background: "#165DEC",
-        color: "#fff",
-        display: "grid",
-        placeItems: "center",
-        boxShadow: "0 10px 20px rgba(22, 93, 236, 0.18)",
-        flex: "0 0 auto",
-      },
-
-      formCard: {
-        marginTop: 10,
-        borderRadius: 12,
-        border: "1px solid #E6EDF7",
-        background: "#F8FAFF",
-        padding: 14,
-      },
-
-      grid: {
-        display: "grid",
-        gridTemplateColumns: "1.6fr 1fr 1fr 1fr 0.6fr auto",
-        gap: 12,
-        alignItems: "end",
-      },
-      field: { display: "grid", gap: 8 },
-      label: {
-        fontSize: 13,
-        fontWeight: 950,
-        color: "#0F172A",
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-      },
-      star: { color: "#EF4444" },
-
-      controlWrap: { position: "relative" },
-      controlIcon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-        pointerEvents: "none",
-      },
-      input: {
-        width: "100%",
-        height: 42,
-        borderRadius: 12,
-        border: "1px solid #D7E2F2",
-        background: "#FFFFFF",
-        padding: "0 12px",
-        outline: "none",
-        fontWeight: 850,
-        color: "#0F172A",
-        boxShadow: "0 10px 24px rgba(15, 23, 42, 0.06)",
-      },
-      inputWithIcon: {
-        paddingLeft: 38,
-      },
-
-      primaryBtn: {
-        height: 42,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid rgba(22, 93, 236, 0.25)",
-        background: "#165DEC",
-        color: "#fff",
-        fontWeight: 950,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        boxShadow: "0 14px 28px rgba(22, 93, 236, 0.18)",
-        whiteSpace: "nowrap",
-        minWidth: 140,
-      },
-      disabled: { opacity: 0.55, cursor: "not-allowed" },
-
-      helper: {
-        marginTop: 10,
-        color: "#92400E",
-        fontWeight: 850,
-        fontSize: 13,
-      },
-
-      // small screens
-      responsiveStyle: `
-        @media (max-width: 980px) {
-          .purchase-items-grid {
-            grid-template-columns: 1fr 1fr;
-          }
-          .purchase-items-grid .btnCol {
-            grid-column: 1 / -1;
-          }
-        }
-        @media (max-width: 560px) {
-          .purchase-items-grid {
-            grid-template-columns: 1fr;
-          }
-        }
-      `,
-    }),
-    []
-  );
-
   const prettyItemId = (id) => (id != null ? `#${id}` : "");
 
   return (
-    <section style={styles.wrap} aria-label="Danh sách item">
-      <style>{styles.responsiveStyle}</style>
-
-      <header style={styles.head}>
-        <div style={styles.titleWrap}>
-          <h3 style={styles.h3}>Danh sách item</h3>
-          <p style={styles.sub}>Quản lý chi tiết phiếu nhập và nhập kho.</p>
+    <section className="pit-wrap" aria-label="Danh sách item">
+      <header className="pit-head">
+        <div className="pit-title-wrap">
+          <h3 className="pit-title">Danh sách item</h3>
+          <p className="pit-subtitle">
+            Quản lý chi tiết phiếu nhập và nhập kho.
+          </p>
         </div>
 
         <div
-          style={styles.statusPill}
+          className="pit-status-pill"
           title={`Trạng thái phiếu nhập: ${purchase.status}`}
         >
-          <span style={styles.dot} />
+          <span className="pit-status-dot" />
           {purchase.status || "—"}
         </div>
       </header>
 
-      <div style={styles.body}>
+      <div className="pit-body">
         {!canEdit && (
-          <div style={styles.warn} role="alert">
-            <div style={styles.warnIcon} aria-hidden="true">
+          <div className="pit-warn" role="alert">
+            <div className="pit-warn-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none">
                 <path
                   d="M12 9v5"
@@ -354,8 +100,8 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
               </svg>
             </div>
             <div>
-              <p style={styles.warnTitle}>Bị giới hạn chỉnh sửa</p>
-              <p style={styles.warnText}>
+              <p className="pit-warn-title">Bị giới hạn chỉnh sửa</p>
+              <p className="pit-warn-text">
                 Chỉ sửa được khi DRAFT (Items can only be edited when status is
                 DRAFT).
               </p>
@@ -363,33 +109,31 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
           </div>
         )}
 
-        <div style={styles.tableCard}>
-          <table style={styles.table}>
+        <div className="pit-table-card">
+          <table className="pit-table">
             <thead>
               <tr>
-                <th style={styles.th}>Mã item</th>
-                <th style={styles.th}>Mã thuốc</th>
-                <th style={styles.th}>Số lô</th>
-                <th style={styles.th}>Ngày hết hạn</th>
-                <th style={styles.th}>Giá nhập</th>
-                <th style={styles.th}>Số lượng</th>
-                <th style={{ ...styles.th, textAlign: "right" }}>Thao tác</th>
+                <th className="pit-th">Mã item</th>
+                <th className="pit-th">Mã thuốc</th>
+                <th className="pit-th">Số lô</th>
+                <th className="pit-th">Ngày hết hạn</th>
+                <th className="pit-th">Giá nhập</th>
+                <th className="pit-th">Số lượng</th>
+                <th className="pit-th pit-th-right">Thao tác</th>
               </tr>
             </thead>
             <tbody>
               {items.map((it) => (
                 <tr key={it.id}>
-                  <td style={{ ...styles.td, color: "#64748B" }}>
+                  <td className="pit-td pit-text-slate">
                     {prettyItemId(it.id)}
                   </td>
 
-                  <td style={styles.td}>{it.medicineId}</td>
+                  <td className="pit-td">{it.medicineId}</td>
 
-                  <td style={{ ...styles.td, color: "#334155" }}>
-                    {it.lotNumber}
-                  </td>
+                  <td className="pit-td pit-text-dark">{it.lotNumber}</td>
 
-                  <td style={styles.td}>
+                  <td className="pit-td">
                     <span
                       style={{
                         display: "inline-flex",
@@ -424,31 +168,27 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
                           />
                         </svg>
                       </span>
-                      {it.expiryDate || <span style={styles.muted}>—</span>}
+                      {it.expiryDate || <span className="pit-muted">—</span>}
                     </span>
                   </td>
 
-                  <td style={styles.td}>
+                  <td className="pit-td">
                     {it.importPrice != null
                       ? `$${Number(it.importPrice).toFixed(2)}`
                       : "—"}
                   </td>
 
-                  <td style={styles.td}>
-                    <span style={styles.qtyPill}>{it.qty}</span>
+                  <td className="pit-td">
+                    <span className="pit-qty-pill">{it.qty}</span>
                   </td>
 
-                  <td style={{ ...styles.td, textAlign: "right" }}>
-                    <span style={{ display: "inline-flex", gap: 10 }}>
+                  <td className="pit-td pit-td-right">
+                    <span className="pit-actions-wrap">
                       <button
                         type="button"
                         disabled={!canEdit}
                         onClick={() => update(it.id)}
-                        style={{
-                          ...styles.iconBtn,
-                          ...styles.iconBtnBlue,
-                          ...(canEdit ? null : styles.disabled),
-                        }}
+                        className={`pit-icon-btn blue`}
                         title="Sửa số lượng"
                         aria-label="Sửa số lượng"
                       >
@@ -477,11 +217,7 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
                         type="button"
                         disabled={!canEdit}
                         onClick={() => del(it.id)}
-                        style={{
-                          ...styles.iconBtn,
-                          ...styles.iconBtnRed,
-                          ...(canEdit ? null : styles.disabled),
-                        }}
+                        className={`pit-icon-btn red`}
                         title="Xóa item"
                         aria-label="Xóa item"
                       >
@@ -518,7 +254,7 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
 
               {items.length === 0 && (
                 <tr>
-                  <td colSpan={7} style={{ ...styles.td, ...styles.muted }}>
+                  <td colSpan={7} className="pit-td pit-muted">
                     Chưa có item.
                   </td>
                 </tr>
@@ -526,11 +262,11 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
             </tbody>
           </table>
 
-          <div style={styles.footerRow}>Hiển thị {items.length} item</div>
+          <div className="pit-footer-row">Hiển thị {items.length} item</div>
         </div>
 
-        <div style={styles.addHead}>
-          <span style={styles.plus} aria-hidden="true">
+        <div className="pit-add-head">
+          <span className="pit-plus" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none">
               <path
                 d="M12 5v14M5 12h14"
@@ -543,14 +279,14 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
           Thêm item mới
         </div>
 
-        <form onSubmit={add} style={styles.formCard}>
-          <div className="purchase-items-grid" style={styles.grid}>
-            <div style={styles.field}>
-              <div style={styles.label}>
-                Mã thuốc <span style={styles.star}>*</span>
+        <form onSubmit={add} className="pit-form-card">
+          <div className="pit-grid">
+            <div className="pit-field">
+              <div className="pit-label">
+                Mã thuốc <span className="pit-star">*</span>
               </div>
-              <div style={styles.controlWrap}>
-                <span style={styles.controlIcon} aria-hidden="true">
+              <div className="pit-control-wrap">
+                <span className="pit-control-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
                     <path
                       d="m21 21-4.3-4.3"
@@ -571,44 +307,48 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
                   onChange={(e) =>
                     setForm({ ...form, medicineId: e.target.value })
                   }
-                  style={{ ...styles.input, ...styles.inputWithIcon }}
+                  className="pit-input pit-input-icon"
                   disabled={!canEdit}
                 />
               </div>
             </div>
 
-            <div style={styles.field}>
-              <div style={styles.label}>
-                Số lô <span style={styles.star}>*</span>
+            <div className="pit-field">
+              <div className="pit-label">
+                Số lô <span className="pit-star">*</span>
               </div>
               <input
                 placeholder="VD: LOT-123"
                 value={form.lotNumber}
-                onChange={(e) => setForm({ ...form, lotNumber: e.target.value })}
-                style={styles.input}
+                onChange={(e) =>
+                  setForm({ ...form, lotNumber: e.target.value })
+                }
+                className="pit-input"
                 disabled={!canEdit}
               />
             </div>
 
-            <div style={styles.field}>
-              <div style={styles.label}>
-                Ngày hết hạn <span style={styles.star}>*</span>
+            <div className="pit-field">
+              <div className="pit-label">
+                Ngày hết hạn <span className="pit-star">*</span>
               </div>
               <input
                 type="date"
                 value={form.expiryDate}
-                onChange={(e) => setForm({ ...form, expiryDate: e.target.value })}
-                style={styles.input}
+                onChange={(e) =>
+                  setForm({ ...form, expiryDate: e.target.value })
+                }
+                className="pit-input"
                 disabled={!canEdit}
               />
             </div>
 
-            <div style={styles.field}>
-              <div style={styles.label}>
-                Giá nhập <span style={styles.star}>*</span>
+            <div className="pit-field">
+              <div className="pit-label">
+                Giá nhập <span className="pit-star">*</span>
               </div>
-              <div style={styles.controlWrap}>
-                <span style={styles.controlIcon} aria-hidden="true">
+              <div className="pit-control-wrap">
+                <span className="pit-control-icon" aria-hidden="true">
                   <span style={{ fontWeight: 950 }}>$</span>
                 </span>
                 <input
@@ -619,33 +359,30 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
                   onChange={(e) =>
                     setForm({ ...form, importPrice: e.target.value })
                   }
-                  style={{ ...styles.input, ...styles.inputWithIcon }}
+                  className="pit-input pit-input-icon"
                   disabled={!canEdit}
                 />
               </div>
             </div>
 
-            <div style={styles.field}>
-              <div style={styles.label}>
-                Số lượng <span style={styles.star}>*</span>
+            <div className="pit-field">
+              <div className="pit-label">
+                Số lượng <span className="pit-star">*</span>
               </div>
               <input
                 type="number"
                 placeholder="1"
                 value={form.qty}
                 onChange={(e) => setForm({ ...form, qty: e.target.value })}
-                style={styles.input}
+                className="pit-input"
                 disabled={!canEdit}
               />
             </div>
 
-            <div className="btnCol" style={{ display: "grid", gap: 8 }}>
+            <div className="pit-btn-col">
               <button
                 type="submit"
-                style={{
-                  ...styles.primaryBtn,
-                  ...(canEdit ? null : styles.disabled),
-                }}
+                className="pit-btn-primary"
                 disabled={!canEdit}
               >
                 <span aria-hidden="true" style={{ display: "inline-flex" }}>
@@ -662,7 +399,7 @@ export default function PurchaseItemsTable({ purchase, items, onRun }) {
               </button>
 
               {!canEdit && (
-                <div style={styles.helper}>
+                <div className="pit-helper">
                   Chỉ sửa được khi DRAFT (Items can only be edited when status
                   is DRAFT).
                 </div>

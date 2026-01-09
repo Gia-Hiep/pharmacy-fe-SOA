@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
+import "../../assets/styles/sale.css";
 
 export default function InvoiceFilters({ initial, onSearch }) {
   const [f, setF] = useState({
@@ -8,175 +9,6 @@ export default function InvoiceFilters({ initial, onSearch }) {
     dateFrom: initial?.dateFrom || "",
     dateTo: initial?.dateTo || "",
   });
-
-  const styles = useMemo(
-    () => ({
-      card: {
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        borderRadius: 14,
-        boxShadow: "0 10px 28px rgba(15, 23, 42, 0.05)",
-        overflow: "hidden",
-        fontFamily: "system-ui",
-      },
-      head: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        borderBottom: "1px solid #EEF2F6",
-        background: "#FFFFFF",
-      },
-      headLeft: { display: "flex", alignItems: "center", gap: 10 },
-      headIcon: {
-        width: 32,
-        height: 32,
-        borderRadius: 12,
-        background: "#EEF5FF",
-        color: "#2563EB",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flex: "0 0 auto",
-      },
-      headTitle: {
-        margin: 0,
-        fontSize: 15.5,
-        fontWeight: 950,
-        color: "#0F172A",
-        letterSpacing: "-0.01em",
-      },
-      resetBtn: {
-        border: "none",
-        background: "transparent",
-        color: "#64748B",
-        fontWeight: 800,
-        cursor: "pointer",
-        padding: 8,
-        borderRadius: 10,
-      },
-
-      body: { padding: 16 },
-
-      form: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 1fr 1.1fr 1.1fr auto",
-        gap: 12,
-        alignItems: "end",
-      },
-      field: { display: "grid", gap: 8 },
-      label: {
-        fontSize: 12,
-        fontWeight: 950,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-      },
-
-      controlWrap: { position: "relative" },
-      control: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        outline: "none",
-        padding: "0 12px",
-        fontSize: 14.5,
-        color: "#0F172A",
-      },
-      input: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        outline: "none",
-        padding: "0 12px 0 40px",
-        fontSize: 14.5,
-        color: "#0F172A",
-      },
-      date: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        outline: "none",
-        padding: "0 38px 0 12px",
-        fontSize: 14.5,
-        color: "#0F172A",
-      },
-      iconLeft: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-        width: 18,
-        height: 18,
-        pointerEvents: "none",
-      },
-
-      searchBtn: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 12,
-        border: "1px solid #1D4ED8",
-        background: "#2563EB",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        cursor: "pointer",
-        boxShadow: "0 10px 22px rgba(37, 99, 235, 0.20)",
-        whiteSpace: "nowrap",
-      },
-
-      chipsRow: {
-        marginTop: 14,
-        paddingTop: 14,
-        borderTop: "1px solid #EEF2F6",
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        flexWrap: "wrap",
-      },
-      chipsLabel: { color: "#64748B", fontWeight: 800, fontSize: 13 },
-      chip: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        padding: "6px 10px",
-        borderRadius: 999,
-        background: "#EEF5FF",
-        border: "1px solid #CFE0FF",
-        color: "#1D4ED8",
-        fontWeight: 900,
-        fontSize: 13,
-      },
-      chipPurple: {
-        background: "#F3E8FF",
-        border: "1px solid #E9D5FF",
-        color: "#6D28D9",
-      },
-      chipX: {
-        border: "none",
-        background: "transparent",
-        color: "inherit",
-        fontWeight: 950,
-        cursor: "pointer",
-        lineHeight: 1,
-        padding: 0,
-      },
-
-      // responsive
-      hint: { color: "#94A3B8", fontSize: 12, marginTop: 6, fontWeight: 700 },
-    }),
-    []
-  );
 
   const submit = (e) => {
     e.preventDefault();
@@ -197,7 +29,6 @@ export default function InvoiceFilters({ initial, onSearch }) {
       dateFrom: "",
       dateTo: "",
     });
-    // keep same behavior: user will click Search to run
   };
 
   const removeChip = (key) => {
@@ -229,28 +60,28 @@ export default function InvoiceFilters({ initial, onSearch }) {
   ].filter(Boolean);
 
   return (
-    <section style={styles.card} aria-label="Bộ lọc hóa đơn">
-      <div style={styles.head}>
-        <div style={styles.headLeft}>
-          <span style={styles.headIcon} aria-hidden="true">
+    <section className="invoice-filters-card" aria-label="Bộ lọc hóa đơn">
+      <div className="invoice-filters-head">
+        <div className="sales-flex sales-gap-10" style={{ alignItems: "center" }}>
+          <span className="invoice-filters-icon" aria-hidden="true">
             <FilterIcon />
           </span>
-          <h3 style={styles.headTitle}>Tùy chọn lọc</h3>
+          <h3 className="invoice-filters-title">Tùy chọn lọc</h3>
         </div>
 
-        <button type="button" style={styles.resetBtn} onClick={resetAll}>
+        <button type="button" className="invoice-filters-reset-btn" onClick={resetAll}>
           Đặt lại bộ lọc
         </button>
       </div>
 
-      <div style={styles.body}>
-        <form onSubmit={submit} style={styles.form}>
-          <div style={styles.field}>
-            <div style={styles.label}>Trạng thái hóa đơn</div>
+      <div className="invoice-filters-body">
+        <form onSubmit={submit} className="invoice-filters-form">
+          <div className="sales-field">
+            <div className="invoice-filters-label">Trạng thái hóa đơn</div>
             <select
               value={f.status}
               onChange={(e) => setF({ ...f, status: e.target.value })}
-              style={styles.control}
+              className="invoice-filters-control"
             >
               <option value="">Tất cả</option>
               <option value="DRAFT">Nháp</option>
@@ -260,12 +91,12 @@ export default function InvoiceFilters({ initial, onSearch }) {
             </select>
           </div>
 
-          <div style={styles.field}>
-            <div style={styles.label}>Thanh toán</div>
+          <div className="sales-field">
+            <div className="invoice-filters-label">Thanh toán</div>
             <select
               value={f.paymentStatus}
               onChange={(e) => setF({ ...f, paymentStatus: e.target.value })}
-              style={styles.control}
+              className="invoice-filters-control"
             >
               <option value="">Tất cả</option>
               <option value="UNPAID">Chưa thanh toán</option>
@@ -273,71 +104,68 @@ export default function InvoiceFilters({ initial, onSearch }) {
             </select>
           </div>
 
-          <div style={styles.field}>
-            <div style={styles.label}>Mã thu ngân</div>
-            <div style={styles.controlWrap}>
-              <span style={styles.iconLeft} aria-hidden="true">
+          <div className="sales-field">
+            <div className="invoice-filters-label">Mã thu ngân</div>
+            <div className="customer-control-wrap">
+              <span className="additem-left-icon" aria-hidden="true">
                 <UserIcon />
               </span>
               <input
                 placeholder="Mã số #..."
                 value={f.cashierId}
                 onChange={(e) => setF({ ...f, cashierId: e.target.value })}
-                style={styles.input}
+                className="invoice-filters-input"
                 inputMode="numeric"
               />
             </div>
           </div>
 
-          <div style={styles.field}>
-            <div style={styles.label}>Khoảng thời gian giao dịch</div>
+          <div className="sales-field">
+            <div className="invoice-filters-label">Khoảng thời gian giao dịch</div>
             <input
               type="datetime-local"
               value={f.dateFrom}
               onChange={(e) => setF({ ...f, dateFrom: e.target.value })}
-              style={styles.date}
+              className="invoice-filters-date"
             />
           </div>
 
-          <div style={styles.field}>
-            <div style={{ ...styles.label, opacity: 0 }}>.</div>
+          <div className="sales-field">
+            <div className="invoice-filters-label" style={{ opacity: 0 }}>.</div>
             <input
               type="datetime-local"
               value={f.dateTo}
               onChange={(e) => setF({ ...f, dateTo: e.target.value })}
-              style={styles.date}
+              className="invoice-filters-date"
             />
           </div>
 
-          <button style={styles.searchBtn}>
+          <button className="invoice-filters-search-btn">
             <SearchIcon />
             Tìm kiếm
           </button>
         </form>
 
-        <div style={styles.chipsRow}>
-          <div style={styles.chipsLabel}>Đang chọn:</div>
+        <div className="invoice-filters-chips-row">
+          <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>Đang chọn:</div>
 
           {activeChips.length > 0 ? (
             activeChips.map((c) => {
-              const chipStyle =
-                c.tone === "purple"
-                  ? { ...styles.chip, ...styles.chipPurple }
-                  : styles.chip;
+              const chipClass = c.tone === "purple"
+                ? "invoice-filters-chip invoice-filters-chip-purple"
+                : "invoice-filters-chip";
 
-              // special: dateRange uses dateFrom/dateTo; clear both when removing
               const onRemove =
                 c.key === "dateRange"
-                  ? () =>
-                      setF((prev) => ({ ...prev, dateFrom: "", dateTo: "" }))
+                  ? () => setF((prev) => ({ ...prev, dateFrom: "", dateTo: "" }))
                   : () => removeChip(c.key);
 
               return (
-                <span key={c.key} style={chipStyle}>
+                <span key={c.key} className={chipClass}>
                   {c.label}
                   <button
                     type="button"
-                    style={styles.chipX}
+                    style={{ border: "none", background: "transparent", color: "inherit", fontWeight: 950, cursor: "pointer", lineHeight: 1, padding: 0 }}
                     onClick={onRemove}
                     aria-label="Xóa"
                   >
@@ -347,7 +175,9 @@ export default function InvoiceFilters({ initial, onSearch }) {
               );
             })
           ) : (
-            <div style={styles.hint}>Chưa chọn bộ lọc</div>
+            <div style={{ color: "#94A3B8", fontSize: 12, fontWeight: 700 }}>
+              Chưa chọn bộ lọc
+            </div>
           )}
         </div>
       </div>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { adminApi } from "../../api/adminApi";
 import { notifySuccess, notifyError } from "../../components/notify";
+import "../../assets/styles/admin.css";
 
 export default function UserPasswordPage() {
   const { id } = useParams();
@@ -20,186 +21,6 @@ export default function UserPasswordPage() {
       notifyError(e?.response?.data?.message || e?.message || "Đổi mật khẩu thất bại");
     }
   };
-
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 980,
-        margin: "0 auto",
-        padding: "24px 18px 44px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 700,
-        marginBottom: 14,
-      },
-      crumbLink: { color: "#165DEC", textDecoration: "none", fontWeight: 800 },
-      sep: { color: "#CBD5E1" },
-
-      shell: {
-        display: "flex",
-        justifyContent: "center",
-      },
-
-      card: {
-        width: "100%",
-        maxWidth: 720,
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        overflow: "hidden",
-      },
-      header: {
-        padding: "18px 20px",
-        borderBottom: "1px solid #EEF2F7",
-      },
-      title: {
-        margin: 0,
-        fontSize: 22,
-        fontWeight: 950,
-        letterSpacing: "-0.02em",
-        color: "#0B1220",
-      },
-      subtitle: {
-        marginTop: 6,
-        color: "#2563EB",
-        fontSize: 14,
-        fontWeight: 750,
-      },
-
-      body: { padding: 20 },
-
-      info: {
-        background: "rgba(37, 99, 235, 0.08)",
-        border: "1px solid rgba(37, 99, 235, 0.14)",
-        borderRadius: 12,
-        padding: "14px 14px",
-        display: "flex",
-        gap: 12,
-        alignItems: "flex-start",
-        color: "#1D4ED8",
-      },
-      infoIcon: {
-        width: 28,
-        height: 28,
-        borderRadius: 10,
-        background: "rgba(37, 99, 235, 0.12)",
-        border: "1px solid rgba(37, 99, 235, 0.16)",
-        display: "grid",
-        placeItems: "center",
-        flex: "0 0 auto",
-      },
-      infoText: {
-        fontWeight: 750,
-        lineHeight: 1.5,
-        fontSize: 14,
-      },
-
-      field: { marginTop: 18, display: "grid", gap: 10 },
-      label: { fontSize: 14, fontWeight: 900, color: "#0F172A" },
-      inputWrap: { position: "relative" },
-      input: {
-        width: "100%",
-        height: 46,
-        borderRadius: 10,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        padding: "0 46px 0 14px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-      },
-      eyeBtn: {
-        position: "absolute",
-        right: 10,
-        top: "50%",
-        transform: "translateY(-50%)",
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid transparent",
-        background: "transparent",
-        color: "#94A3B8",
-        display: "grid",
-        placeItems: "center",
-        cursor: "pointer",
-      },
-
-      strengthWrap: { marginTop: 10 },
-      strengthBar: {
-        height: 4,
-        borderRadius: 999,
-        background: "#E2E8F0",
-        overflow: "hidden",
-      },
-      strengthFill: (pct, color) => ({
-        height: "100%",
-        width: `${pct}%`,
-        background: color,
-      }),
-      strengthText: {
-        marginTop: 8,
-        fontSize: 13,
-        color: "#64748B",
-        fontWeight: 750,
-      },
-      strengthLabel: { color: "#2563EB", fontWeight: 900 },
-
-      footer: {
-        padding: 20,
-        borderTop: "1px solid #EEF2F7",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-      },
-      backLink: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 900,
-      },
-      primaryBtn: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 10,
-        border: "1px solid rgba(37, 99, 235, 0.22)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        boxShadow: "0 10px 24px rgba(22, 93, 236, 0.18)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        whiteSpace: "nowrap",
-      },
-
-      footerNote: {
-        marginTop: 18,
-        textAlign: "center",
-        color: "#64748B",
-        fontSize: 13,
-        fontWeight: 650,
-        lineHeight: 1.5,
-      },
-      footerLink: { color: "#2563EB", textDecoration: "none", fontWeight: 850 },
-    }),
-    []
-  );
 
   // UI-only helpers (does not change behavior)
   const [show, setShow] = useState(false);
@@ -220,26 +41,32 @@ export default function UserPasswordPage() {
   }, [newPassword]);
 
   return (
-    <div style={styles.page}>
+    <div className="ad-page" style={{ maxWidth: 980 }}>
       {/* Breadcrumb */}
-      <div style={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link to="/admin/settings" style={styles.crumbLink}>
-          Cài đặt
+      <div className="ad-breadcrumb" style={{ justifyContent: "center", marginBottom: 14 }}>
+        <Link to="/admin/users" className="ad-crumb-link" style={{ color: "#165DEC", fontWeight: 800 }}>
+          Người dùng
         </Link>
-        <span style={styles.sep}>›</span>
+        <span style={{ color: "#CBD5E1" }}>›</span>
+        <span>Chi tiết</span>
+        <span style={{ color: "#CBD5E1" }}>›</span>
         <span style={{ color: "#0F172A" }}>Bảo mật</span>
       </div>
 
-      <div style={styles.shell}>
-        <section style={styles.card} aria-label="Change Password">
-          <header style={styles.header}>
-            <h2 style={styles.title}>Đổi mật khẩu</h2>
-            <div style={styles.subtitle}>Cập nhật thông tin xác thực để bảo vệ tài khoản của bạn.</div>
+      <div className="ad-pass-shell">
+        <section className="ad-pass-card" aria-label="Change Password">
+          <header className="ad-card-header">
+            <div>
+              <h2 className="ad-h1-small" style={{ fontWeight: 950 }}>Đổi mật khẩu</h2>
+              <div style={{ marginTop: 6, color: "#2563EB", fontSize: 14, fontWeight: 750 }}>
+                Cập nhật thông tin xác thực để bảo vệ tài khoản.
+              </div>
+            </div>
           </header>
 
-          <div style={styles.body}>
-            <div style={styles.info} role="note" aria-label="Password rule">
-              <div style={styles.infoIcon} aria-hidden="true">
+          <div className="ad-section">
+            <div className="ad-info-box" role="note" aria-label="Password rule">
+              <div className="ad-info-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
@@ -260,29 +87,30 @@ export default function UserPasswordPage() {
                   />
                 </svg>
               </div>
-              <div style={styles.infoText}>
+              <div style={{ fontWeight: 750, lineHeight: 1.5, fontSize: 14 }}>
                 Mật khẩu phải có ít nhất 8 ký tự và bao gồm cả chữ cái, số và ký hiệu.
               </div>
             </div>
 
-            {/* NOTE: The original page only changes NEW password for user #{id}.
-                To match the reference (3 fields), we show Current/Confirm as disabled (UI only). */}
-            <div style={styles.field}>
-              <label style={styles.label}>Mật khẩu hiện tại</label>
-              <div style={styles.inputWrap}>
+            {/* Current/Confirm password visual Placeholders (Disabled) */}
+            <div className="ad-field" style={{ marginTop: 18 }}>
+              <label className="ad-label">Mật khẩu hiện tại</label>
+              <div className="ad-input-wrap">
                 <input
                   type="password"
                   value="********"
                   disabled
-                  style={{ ...styles.input, opacity: 0.7, cursor: "not-allowed" }}
+                  className="ad-input"
+                  style={{ opacity: 0.7, cursor: "not-allowed", paddingRight: 46 }}
                 />
                 <button
                   type="button"
-                  style={{ ...styles.eyeBtn, cursor: "not-allowed", opacity: 0.6 }}
+                  className="ad-icon-btn"
+                  style={{ cursor: "not-allowed", opacity: 0.6 }}
                   disabled
                   aria-label="Show current password"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M3 3l18 18"
                       stroke="currentColor"
@@ -306,19 +134,20 @@ export default function UserPasswordPage() {
               </div>
             </div>
 
-            <div style={styles.field}>
-              <label style={styles.label}>Mật khẩu mới</label>
-              <div style={styles.inputWrap}>
+            <div className="ad-field">
+              <label className="ad-label">Mật khẩu mới</label>
+              <div className="ad-input-wrap">
                 <input
                   placeholder="Nhập mật khẩu mới"
                   type={show ? "text" : "password"}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  style={styles.input}
+                  className="ad-input"
+                  style={{ paddingRight: 46 }}
                 />
                 <button
                   type="button"
-                  style={styles.eyeBtn}
+                  className="ad-icon-btn"
                   onClick={() => setShow((s) => !s)}
                   aria-label={show ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
                   title={show ? "Ẩn" : "Hiện"}
@@ -363,32 +192,34 @@ export default function UserPasswordPage() {
                 </button>
               </div>
 
-              <div style={styles.strengthWrap}>
-                <div style={styles.strengthBar} aria-label="Password strength">
-                  <div style={styles.strengthFill(strength.pct, strength.color)} />
+              <div style={{ marginTop: 10 }}>
+                <div className="ad-strength-bar" aria-label="Password strength">
+                  <div style={{ height: "100%", width: `${strength.pct}%`, background: strength.color }} />
                 </div>
-                <div style={styles.strengthText}>
-                  <span style={styles.strengthLabel}>Độ mạnh:</span> {strength.label}
+                <div style={{ marginTop: 8, fontSize: 13, color: "#64748B", fontWeight: 750 }}>
+                  <span style={{ color: "#2563EB", fontWeight: 900 }}>Độ mạnh:</span> {strength.label}
                 </div>
               </div>
             </div>
 
-            <div style={styles.field}>
-              <label style={styles.label}>Xác nhận mật khẩu mới</label>
-              <div style={styles.inputWrap}>
+            <div className="ad-field">
+              <label className="ad-label">Xác nhận mật khẩu mới</label>
+              <div className="ad-input-wrap">
                 <input
                   type="password"
                   value="********"
                   disabled
-                  style={{ ...styles.input, opacity: 0.7, cursor: "not-allowed" }}
+                  className="ad-input"
+                  style={{ opacity: 0.7, cursor: "not-allowed", paddingRight: 46 }}
                 />
-                <button
+                 <button
                   type="button"
-                  style={{ ...styles.eyeBtn, cursor: "not-allowed", opacity: 0.6 }}
+                  className="ad-icon-btn"
+                  style={{ cursor: "not-allowed", opacity: 0.6 }}
                   disabled
                   aria-label="Show confirm password"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M3 3l18 18"
                       stroke="currentColor"
@@ -413,9 +244,9 @@ export default function UserPasswordPage() {
             </div>
           </div>
 
-          <footer style={styles.footer}>
-            <Link to={`/admin/users/${id}`} style={styles.backLink}>
-              <span aria-hidden="true">
+          <footer className="ad-footer" style={{ justifyContent: "space-between" }}>
+            <Link to={`/admin/users/${id}`} className="ad-link-chip" style={{ color: "#2563EB", border: "none" }}>
+              <span aria-hidden="true" style={{ marginRight: 6 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M15 18 9 12l6-6"
@@ -426,11 +257,11 @@ export default function UserPasswordPage() {
                   />
                 </svg>
               </span>
-              Quay lại Cài đặt
+              Quay lại Hồ sơ
             </Link>
 
-            <button type="button" onClick={save} style={styles.primaryBtn}>
-              <span aria-hidden="true">
+            <button type="button" onClick={save} className="ad-btn-primary">
+              <span aria-hidden="true" style={{ marginRight: 6 }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"
@@ -458,11 +289,11 @@ export default function UserPasswordPage() {
         </section>
       </div>
 
-      <div style={styles.footerNote}>
+      <div style={{ marginTop: 18, textAlign: "center", color: "#64748B", fontSize: 13, fontWeight: 650, lineHeight: 1.5 }}>
         © 2024 Hệ thống Quản lý Nhà thuốc. Đã đăng ký bản quyền.
         <br />
         Gặp sự cố?{" "}
-        <a href="#" onClick={(e) => e.preventDefault()} style={styles.footerLink}>
+        <a href="#" onClick={(e) => e.preventDefault()} style={{ color: "#2563EB", textDecoration: "none", fontWeight: 850 }}>
           Liên hệ Hỗ trợ IT
         </a>
         .

@@ -1,166 +1,9 @@
-import React, { useMemo } from "react";
+import React from "react";
+import "../../assets/styles/sale.css";
 
 export default function PaymentsTable({ payments }) {
   const rows = Array.isArray(payments) ? payments : [];
   const hasRows = rows.length > 0;
-
-  const styles = useMemo(
-    () => ({
-      card: {
-        border: "1px solid #E6EDF7",
-        background: "#fff",
-        borderRadius: 14,
-        overflow: "hidden",
-        boxShadow: "0 10px 28px rgba(15, 23, 42, 0.05)",
-        fontFamily: "system-ui",
-        marginTop: 14,
-      },
-
-      header: {
-        padding: "16px 16px",
-        borderBottom: "1px solid #EEF2F6",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      },
-      title: {
-        margin: 0,
-        fontSize: 18,
-        fontWeight: 950,
-        color: "#0F172A",
-        letterSpacing: "-0.01em",
-      },
-
-      tableWrap: { width: "100%", overflowX: "auto" },
-      table: { width: "100%", borderCollapse: "separate", borderSpacing: 0 },
-
-      theadRow: { background: "#F8FAFC" },
-      th: {
-        padding: "12px 14px",
-        fontSize: 12,
-        fontWeight: 950,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        textAlign: "left",
-        whiteSpace: "nowrap",
-        borderBottom: "1px solid #EEF2F6",
-      },
-
-      td: {
-        padding: "14px 14px",
-        borderBottom: "1px solid #F1F5F9",
-        verticalAlign: "middle",
-        fontSize: 14,
-        color: "#0F172A",
-      },
-
-      // cells
-      noCol: { width: 90, color: "#64748B", fontWeight: 900 },
-      methodCell: { display: "flex", alignItems: "center", gap: 12 },
-      methodIconWrap: (bg, fg) => ({
-        width: 34,
-        height: 34,
-        borderRadius: 999,
-        background: bg,
-        color: fg,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flex: "0 0 auto",
-      }),
-      methodText: { display: "grid", gap: 2 },
-      methodMain: { fontWeight: 900, color: "#0F172A" },
-      methodSub: { fontSize: 12.5, color: "#94A3B8", fontWeight: 700 },
-
-      money: { fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" },
-      moneyBold: {
-        fontVariantNumeric: "tabular-nums",
-        whiteSpace: "nowrap",
-        fontWeight: 950,
-      },
-
-      statusPill: (tone) => {
-        const toneMap = {
-          success: {
-            bg: "#ECFDF3",
-            bd: "#BBF7D0",
-            fg: "#166534",
-            dot: "#22C55E",
-          },
-          warning: {
-            bg: "#FFF7ED",
-            bd: "#FED7AA",
-            fg: "#9A3412",
-            dot: "#F59E0B",
-          },
-          danger: {
-            bg: "#FEF2F2",
-            bd: "#FECACA",
-            fg: "#991B1B",
-            dot: "#EF4444",
-          },
-          neutral: {
-            bg: "#F1F5F9",
-            bd: "#E2E8F0",
-            fg: "#334155",
-            dot: "#94A3B8",
-          },
-        };
-        const t = toneMap[tone] || toneMap.neutral;
-        return {
-          display: "inline-flex",
-          alignItems: "center",
-          gap: 8,
-          padding: "6px 10px",
-          borderRadius: 999,
-          background: t.bg,
-          border: `1px solid ${t.bd}`,
-          color: t.fg,
-          fontWeight: 900,
-          fontSize: 13,
-          whiteSpace: "nowrap",
-        };
-      },
-      dot: (color) => ({
-        width: 7,
-        height: 7,
-        borderRadius: 999,
-        background: color,
-        boxShadow: `0 0 0 3px rgba(0,0,0,0.04)`,
-      }),
-
-      codeBadge: {
-        display: "inline-flex",
-        alignItems: "center",
-        height: 28,
-        padding: "0 10px",
-        borderRadius: 8,
-        background: "#F8FAFC",
-        border: "1px solid #E2E8F0",
-        color: "#0F172A",
-        fontWeight: 900,
-        fontSize: 12.5,
-        fontFamily:
-          "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-        whiteSpace: "nowrap",
-      },
-
-      footer: {
-        padding: "12px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        color: "#64748B",
-        fontWeight: 650,
-        fontSize: 13,
-        background: "#FFFFFF",
-      },
-
-      empty: { padding: "14px 14px", color: "#64748B" },
-    }),
-    []
-  );
 
   const getMethodMeta = (methodRaw) => {
     const m = String(methodRaw || "").toLowerCase();
@@ -211,24 +54,38 @@ export default function PaymentsTable({ payments }) {
     return "neutral";
   };
 
+  const getStatusPillClass = (tone) => {
+    if (tone === "success") return "sales-status-pill sales-status-completed";
+    if (tone === "warning") return "sales-status-pill sales-status-pending";
+    if (tone === "danger") return "sales-status-pill sales-status-cancelled";
+    return "sales-status-pill";
+  };
+
+  const getDotColor = (tone) => {
+    if (tone === "success") return "#22C55E";
+    if (tone === "warning") return "#F59E0B";
+    if (tone === "danger") return "#EF4444";
+    return "#94A3B8";
+  };
+
   const fmtNo = (idx) => String(idx + 1).padStart(2, "0");
 
   return (
-    <section style={styles.card} aria-label="Lịch sử thanh toán">
-      <header style={styles.header}>
-        <h3 style={styles.title}>Lịch sử thanh toán</h3>
+    <section className="payments-table-card" aria-label="Lịch sử thanh toán">
+      <header className="payments-table-header">
+        <h3 className="payments-table-title">Lịch sử thanh toán</h3>
       </header>
 
-      <div style={styles.tableWrap}>
-        <table style={styles.table}>
+      <div className="payments-table-wrap">
+        <table className="payments-table">
           <thead>
-            <tr style={styles.theadRow}>
-              <th style={{ ...styles.th, width: 90 }}>#</th>
-              <th style={styles.th}>Phương thức</th>
-              <th style={{ ...styles.th, width: 160 }}>Số tiền</th>
-              <th style={{ ...styles.th, width: 160 }}>Trạng thái</th>
-              <th style={{ ...styles.th, width: 190 }}>Mã giao dịch</th>
-              <th style={{ ...styles.th, width: 210 }}>Thanh toán lúc</th>
+            <tr className="payments-thead-row">
+              <th className="payments-th" style={{ width: 90 }}>#</th>
+              <th className="payments-th">Phương thức</th>
+              <th className="payments-th" style={{ width: 160 }}>Số tiền</th>
+              <th className="payments-th" style={{ width: 160 }}>Trạng thái</th>
+              <th className="payments-th" style={{ width: 190 }}>Mã giao dịch</th>
+              <th className="payments-th" style={{ width: 210 }}>Thanh toán lúc</th>
             </tr>
           </thead>
 
@@ -237,64 +94,72 @@ export default function PaymentsTable({ payments }) {
               rows.map((p, idx) => {
                 const meta = getMethodMeta(p.paymentMethod);
                 const tone = getStatusTone(p.status);
-                const dotColor =
-                  tone === "success"
-                    ? "#22C55E"
-                    : tone === "warning"
-                    ? "#F59E0B"
-                    : tone === "danger"
-                    ? "#EF4444"
-                    : "#94A3B8";
+                const dotColor = getDotColor(tone);
 
                 return (
                   <tr key={p.id || idx}>
-                    <td style={{ ...styles.td, ...styles.noCol }}>
+                    <td className="payments-td sales-muted">
                       {fmtNo(idx)}
                     </td>
 
-                    <td style={styles.td}>
-                      <div style={styles.methodCell}>
+                    <td className="payments-td">
+                      <div className="payments-method-cell">
                         <span
-                          style={styles.methodIconWrap(meta.bg, meta.fg)}
+                          style={{
+                            width: 34,
+                            height: 34,
+                            borderRadius: 999,
+                            background: meta.bg,
+                            color: meta.fg,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flex: "0 0 auto",
+                          }}
                           aria-hidden="true"
                         >
                           <meta.Icon />
                         </span>
-                        <div style={styles.methodText}>
-                          <div style={styles.methodMain}>{meta.label}</div>
-                          <div style={styles.methodSub}>
+                        <div style={{ display: "grid", gap: 2 }}>
+                          <div style={{ fontWeight: 900, color: "#0F172A" }}>{meta.label}</div>
+                          <div style={{ fontSize: "12.5px", color: "#94A3B8", fontWeight: 700 }}>
                             {meta.sub || "\u00A0"}
                           </div>
                         </div>
                       </div>
                     </td>
 
-                    <td style={{ ...styles.td, ...styles.moneyBold }}>
+                    <td className="payments-td sales-money-bold">
                       {p.amount ?? "-"}
                     </td>
 
-                    <td style={styles.td}>
-                      <span style={styles.statusPill(tone)}>
-                        <span style={styles.dot(dotColor)} aria-hidden="true" />
+                    <td className="payments-td">
+                      <span className={getStatusPillClass(tone)}>
+                        <span
+                          style={{
+                            width: 7,
+                            height: 7,
+                            borderRadius: 999,
+                            background: dotColor,
+                            boxShadow: "0 0 0 3px rgba(0,0,0,0.04)",
+                          }}
+                          aria-hidden="true"
+                        />
                         {p.status || "-"}
                       </span>
                     </td>
 
-                    <td style={styles.td}>
+                    <td className="payments-td">
                       {p.transactionId ? (
-                        <span style={styles.codeBadge}>{p.transactionId}</span>
+                        <span className="payments-code-badge">{p.transactionId}</span>
                       ) : (
-                        <span style={{ color: "#94A3B8", fontWeight: 800 }}>
-                          —
-                        </span>
+                        <span className="sales-muted">—</span>
                       )}
                     </td>
 
-                    <td style={{ ...styles.td, ...styles.money }}>
+                    <td className="payments-td sales-money">
                       {p.paidAt || (
-                        <span style={{ color: "#94A3B8", fontWeight: 800 }}>
-                          —
-                        </span>
+                        <span className="sales-muted">—</span>
                       )}
                     </td>
                   </tr>
@@ -302,7 +167,7 @@ export default function PaymentsTable({ payments }) {
               })
             ) : (
               <tr>
-                <td colSpan={6} style={styles.empty}>
+                <td colSpan={6} style={{ padding: "14px 14px", color: "#64748B" }}>
                   Chưa có thanh toán
                 </td>
               </tr>
@@ -311,13 +176,12 @@ export default function PaymentsTable({ payments }) {
         </table>
       </div>
 
-      <div style={styles.footer}>
+      <div className="payments-footer">
         <div>
-          Hiển thị {hasRows ? `1 đến ${rows.length}` : "0"} / {rows.length} kết
-          quả
+          Hiển thị {hasRows ? `1 đến ${rows.length}` : "0"} / {rows.length} kết quả
         </div>
         {/* UI-only: pagination mock (no behavior) */}
-        <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <div className="sales-flex sales-gap-10" style={{ alignItems: "center" }}>
           <button
             type="button"
             style={{

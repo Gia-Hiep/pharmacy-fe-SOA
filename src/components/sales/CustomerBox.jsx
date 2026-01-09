@@ -1,184 +1,7 @@
-import React, { useMemo } from "react";
+import React, { useState } from "react";
+import "../../assets/styles/sale.css";
 
 export default function CustomerBox({ form, setForm }) {
-  const styles = useMemo(
-    () => ({
-      card: {
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        borderRadius: 14,
-        boxShadow: "0 10px 28px rgba(15, 23, 42, 0.06)",
-        overflow: "hidden",
-      },
-      header: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        borderBottom: "1px solid #EEF2F6",
-        gap: 12,
-      },
-      headerLeft: { display: "flex", alignItems: "center", gap: 10 },
-      iconWrap: {
-        width: 34,
-        height: 34,
-        borderRadius: 12,
-        background: "#EEF5FF",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "#1D4ED8",
-        flex: "0 0 auto",
-      },
-      titleWrap: { display: "grid", gap: 2 },
-      title: {
-        margin: 0,
-        fontSize: 15.5,
-        fontWeight: 950,
-        letterSpacing: "-0.01em",
-        color: "#0F172A",
-        lineHeight: 1.1,
-      },
-      optional: {
-        fontSize: 11.5,
-        fontWeight: 900,
-        letterSpacing: "0.12em",
-        color: "#94A3B8",
-      },
-      pill: {
-        fontSize: 12,
-        fontWeight: 900,
-        color: "#64748B",
-        background: "#F1F5F9",
-        border: "1px solid #E2E8F0",
-        borderRadius: 999,
-        padding: "6px 10px",
-        whiteSpace: "nowrap",
-      },
-
-      body: { padding: "14px 16px 16px" },
-
-      field: { display: "grid", gap: 8, marginBottom: 14 },
-      labelRow: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 10,
-      },
-      label: { fontSize: 13.5, fontWeight: 950, color: "#0F172A" },
-
-      controlWrap: { position: "relative" },
-      leftIcon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-        width: 18,
-        height: 18,
-        pointerEvents: "none",
-      },
-      rightIconBtn: {
-        position: "absolute",
-        right: 8,
-        top: "50%",
-        transform: "translateY(-50%)",
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#F8FAFC",
-        color: "#64748B",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "default",
-      },
-      input: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        outline: "none",
-        padding: "0 44px 0 40px",
-        fontSize: 14.5,
-        color: "#0F172A",
-        background: "#F8FAFC",
-      },
-
-      helper: {
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        marginTop: 8,
-        fontSize: 12.5,
-        fontWeight: 800,
-        color: "#64748B",
-      },
-      helperDot: {
-        width: 16,
-        height: 16,
-        borderRadius: 999,
-        background: "#2563EB",
-        color: "#FFFFFF",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontSize: 11,
-        fontWeight: 950,
-        flex: "0 0 auto",
-      },
-
-      nameInput: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        outline: "none",
-        padding: "0 12px 0 40px",
-        fontSize: 14.5,
-        color: "#0F172A",
-        background: "#FFFFFF",
-      },
-
-      newPill: {
-        fontSize: 11,
-        fontWeight: 950,
-        color: "#1D4ED8",
-        background: "#EEF5FF",
-        border: "1px solid #CFE0FF",
-        borderRadius: 999,
-        padding: "5px 9px",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 6,
-        whiteSpace: "nowrap",
-      },
-
-      footer: {
-        padding: "12px 16px",
-        borderTop: "1px solid #EEF2F6",
-        background: "#F8FAFC",
-        display: "flex",
-        justifyContent: "flex-end",
-      },
-      resetBtn: {
-        height: 38,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        cursor: "pointer",
-      },
-    }),
-    []
-  );
-
   const doReset = () => {
     setForm({
       ...form,
@@ -188,31 +11,31 @@ export default function CustomerBox({ form, setForm }) {
   };
 
   return (
-    <section style={styles.card} aria-label="Khách hàng (tùy chọn)">
-      <header style={styles.header}>
-        <div style={styles.headerLeft}>
-          <span style={styles.iconWrap} aria-hidden="true">
+    <section className="customer-card" aria-label="Khách hàng (tùy chọn)">
+      <header className="customer-header">
+        <div className="sales-flex sales-gap-10" style={{ alignItems: "center" }}>
+          <span className="customer-icon-wrap" aria-hidden="true">
             <CustomerIcon />
           </span>
 
-          <div style={styles.titleWrap}>
-            <div style={styles.title}>Khách hàng</div>
-            <div style={styles.optional}>(TÙY CHỌN)</div>
+          <div className="customer-title-wrap">
+            <div className="customer-title">Khách hàng</div>
+            <div className="customer-optional">(TÙY CHỌN)</div>
           </div>
         </div>
 
-        <div style={styles.pill}>Hệ thống POS</div>
+        <div className="customer-pill">Hệ thống POS</div>
       </header>
 
-      <div style={styles.body}>
+      <div className="customer-body">
         {/* Phone */}
-        <div style={styles.field}>
-          <div style={styles.labelRow}>
-            <label style={styles.label}>Số điện thoại</label>
+        <div className="sales-field" style={{ marginBottom: 14 }}>
+          <div className="sales-flex-between">
+            <label className="sales-label">Số điện thoại</label>
           </div>
 
-          <div style={styles.controlWrap}>
-            <span style={styles.leftIcon} aria-hidden="true">
+          <div className="customer-control-wrap">
+            <span className="additem-left-icon" aria-hidden="true">
               <PhoneIcon />
             </span>
 
@@ -222,13 +45,13 @@ export default function CustomerBox({ form, setForm }) {
               onChange={(e) =>
                 setForm({ ...form, customerPhone: e.target.value })
               }
-              style={styles.input}
+              className="customer-input"
               inputMode="tel"
             />
 
             {/* purely UI icon button (no behavior change) */}
             <span
-              style={styles.rightIconBtn}
+              className="customer-right-icon-btn"
               aria-hidden="true"
               title="Tìm kiếm"
             >
@@ -236,8 +59,8 @@ export default function CustomerBox({ form, setForm }) {
             </span>
           </div>
 
-          <div style={styles.helper}>
-            <span style={styles.helperDot} aria-hidden="true">
+          <div className="customer-helper">
+            <span className="customer-helper-dot" aria-hidden="true">
               i
             </span>
             <span>Nếu chưa có khách hàng, chỉ cần nhập số điện thoại</span>
@@ -245,17 +68,17 @@ export default function CustomerBox({ form, setForm }) {
         </div>
 
         {/* Name */}
-        <div style={styles.field}>
-          <div style={styles.labelRow}>
-            <label style={styles.label}>Tên khách hàng</label>
-            <span style={styles.newPill}>
+        <div className="sales-field">
+          <div className="sales-flex-between">
+            <label className="sales-label">Tên khách hàng</label>
+            <span className="customer-new-pill">
               <DotIcon />
               KHÁCH MỚI
             </span>
           </div>
 
-          <div style={styles.controlWrap}>
-            <span style={styles.leftIcon} aria-hidden="true">
+          <div className="customer-control-wrap">
+            <span className="additem-left-icon" aria-hidden="true">
               <IdIcon />
             </span>
 
@@ -263,14 +86,15 @@ export default function CustomerBox({ form, setForm }) {
               placeholder="Nhập họ tên (nếu khách mới)"
               value={form.customerName || ""}
               onChange={(e) => setForm({ ...form, customerName: e.target.value })}
-              style={styles.nameInput}
+              className="sales-input"
+              style={{ paddingLeft: "40px" }}
             />
           </div>
         </div>
       </div>
 
-      <footer style={styles.footer}>
-        <button type="button" style={styles.resetBtn} onClick={doReset}>
+      <footer className="customer-footer">
+        <button type="button" className="customer-reset-btn" onClick={doReset}>
           <ResetIcon />
           Đặt lại
         </button>

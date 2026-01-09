@@ -1,7 +1,8 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { adminApi } from "../../api/adminApi";
 import { notifySuccess, notifyError } from "../../components/notify";
+import "../../assets/styles/admin.css";
 
 export default function UsersPage() {
   const [roles, setRoles] = useState([]);
@@ -47,293 +48,6 @@ export default function UsersPage() {
     }
   };
 
-  // ===== UI helpers (no logic / API changes) =====
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1080,
-        margin: "28px auto",
-        padding: "0 18px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#111827",
-      },
-      crumbRow: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#6B7280",
-        fontSize: 13,
-        marginBottom: 6,
-      },
-      crumbLink: {
-        color: "#6B7280",
-        textDecoration: "none",
-      },
-      crumbCurrent: {
-        color: "#2563EB",
-        fontWeight: 600,
-      },
-      header: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: 14,
-      },
-      title: {
-        margin: 0,
-        fontSize: 26,
-        fontWeight: 800,
-        letterSpacing: "-0.02em",
-      },
-      primaryBtn: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        background: "#165DEC",
-        color: "#FFFFFF",
-        border: "1px solid rgba(22, 93, 236, 0.25)",
-        borderRadius: 10,
-        padding: "10px 14px",
-        fontSize: 14,
-        fontWeight: 700,
-        textDecoration: "none",
-        boxShadow: "0 8px 20px rgba(22, 93, 236, 0.18)",
-        userSelect: "none",
-        whiteSpace: "nowrap",
-      },
-      surface: {
-        background: "#F6F7FB",
-        borderRadius: 14,
-        padding: 14,
-        border: "1px solid #EEF0F6",
-      },
-      filterCard: {
-        background: "#FFFFFF",
-        border: "1px solid #E9EDF5",
-        borderRadius: 12,
-        padding: 14,
-        boxShadow: "0 1px 0 rgba(16, 24, 40, 0.02)",
-        marginBottom: 14,
-      },
-      filterGrid: {
-        display: "grid",
-        gridTemplateColumns: "1.6fr 1fr auto",
-        gap: 14,
-        alignItems: "end",
-      },
-      label: {
-        display: "block",
-        fontSize: 12,
-        color: "#6B7280",
-        fontWeight: 700,
-        marginBottom: 8,
-      },
-      inputWrap: {
-        position: "relative",
-      },
-      input: {
-        width: "100%",
-        height: 40,
-        padding: "0 12px 0 38px",
-        borderRadius: 10,
-        border: "1px solid #E6EAF2",
-        background: "#F9FAFC",
-        outline: "none",
-        fontSize: 14,
-        color: "#111827",
-      },
-      selectWrap: {
-        position: "relative",
-      },
-      select: {
-        width: "100%",
-        height: 40,
-        padding: "0 36px 0 38px",
-        borderRadius: 10,
-        border: "1px solid #E6EAF2",
-        background: "#F9FAFC",
-        outline: "none",
-        fontSize: 14,
-        color: "#111827",
-        appearance: "none",
-      },
-      filterBtn: {
-        height: 40,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #E6EAF2",
-        background: "#FFFFFF",
-        color: "#111827",
-        fontWeight: 800,
-        fontSize: 14,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        cursor: loading ? "not-allowed" : "pointer",
-        opacity: loading ? 0.7 : 1,
-        whiteSpace: "nowrap",
-      },
-      tableCard: {
-        background: "#FFFFFF",
-        border: "1px solid #E9EDF5",
-        borderRadius: 12,
-        overflow: "hidden",
-      },
-      table: {
-        width: "100%",
-        borderCollapse: "separate",
-        borderSpacing: 0,
-      },
-      theadRow: {
-        background: "#FBFCFF",
-      },
-      th: {
-        textAlign: "left",
-        fontSize: 12,
-        letterSpacing: "0.04em",
-        color: "#6B7280",
-        padding: "12px 14px",
-        borderBottom: "1px solid #EEF2F7",
-        fontWeight: 800,
-      },
-      td: {
-        padding: "12px 14px",
-        borderBottom: "1px solid #F0F3F8",
-        fontSize: 14,
-        color: "#111827",
-        verticalAlign: "middle",
-      },
-      idCell: {
-        fontFamily:
-          "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
-        color: "#64748B",
-        fontSize: 13,
-        fontWeight: 700,
-      },
-      profile: {
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        minWidth: 240,
-      },
-      avatar: {
-        width: 34,
-        height: 34,
-        borderRadius: 999,
-        display: "grid",
-        placeItems: "center",
-        fontWeight: 900,
-        fontSize: 12,
-        color: "#1D4ED8",
-        background: "rgba(37, 99, 235, 0.10)",
-        border: "1px solid rgba(37, 99, 235, 0.14)",
-        flex: "0 0 auto",
-      },
-      nameLink: {
-        color: "#111827",
-        fontWeight: 800,
-        textDecoration: "none",
-      },
-      subText: {
-        marginTop: 2,
-        fontSize: 12,
-        color: "#6B7280",
-        fontWeight: 600,
-      },
-      badge: {
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "5px 10px",
-        borderRadius: 999,
-        fontSize: 12,
-        fontWeight: 800,
-        border: "1px solid transparent",
-        whiteSpace: "nowrap",
-      },
-      roleBadge: {
-        background: "rgba(99, 102, 241, 0.10)",
-        color: "#4F46E5",
-        borderColor: "rgba(79, 70, 229, 0.18)",
-      },
-      statusPill: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        padding: "5px 10px",
-        borderRadius: 999,
-        fontSize: 12,
-        fontWeight: 900,
-        border: "1px solid transparent",
-      },
-      dot: {
-        width: 7,
-        height: 7,
-        borderRadius: 999,
-        display: "inline-block",
-      },
-      statusActive: {
-        background: "rgba(16, 185, 129, 0.10)",
-        color: "#059669",
-        borderColor: "rgba(5, 150, 105, 0.18)",
-      },
-      statusDisabled: {
-        background: "rgba(239, 68, 68, 0.10)",
-        color: "#DC2626",
-        borderColor: "rgba(220, 38, 38, 0.18)",
-      },
-      actions: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "flex-end",
-        gap: 8,
-        flexWrap: "wrap",
-      },
-      actionBtn: {
-        padding: "7px 10px",
-        borderRadius: 10,
-        border: "1px solid #E6EAF2",
-        background: "#FFFFFF",
-        fontWeight: 800,
-        fontSize: 12,
-        cursor: "pointer",
-        color: "#111827",
-      },
-      linkChip: {
-        padding: "7px 10px",
-        borderRadius: 10,
-        border: "1px solid #E6EAF2",
-        background: "#FFFFFF",
-        fontWeight: 800,
-        fontSize: 12,
-        color: "#111827",
-        textDecoration: "none",
-      },
-      empty: {
-        padding: 22,
-        color: "#6B7280",
-        textAlign: "center",
-        fontWeight: 700,
-      },
-      icon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-      },
-      caret: {
-        position: "absolute",
-        right: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        pointerEvents: "none",
-        color: "#94A3B8",
-      },
-    }),
-    [loading]
-  );
-
   const initialsFromUser = (u) => {
     const raw = (u?.fullName || u?.username || "").trim();
     if (!raw) return "U";
@@ -346,38 +60,25 @@ export default function UsersPage() {
   const roleLabel = (u) => {
     const list = u?.roles || [];
     if (!Array.isArray(list) || list.length === 0) return "—";
-    // Reference UI shows 1 pill; keep behavior by displaying first role,
-    // but still preserves underlying data/logic.
     return list[0];
   };
 
   return (
-    <div style={styles.page}>
-      {/* Breadcrumb (visual only) */}
-      <div style={styles.crumbRow} aria-label="Breadcrumb">
-        <Link to="/" style={styles.crumbLink}>
+    <div className="ad-page" style={{ maxWidth: 1080 }}>
+      {/* Breadcrumb */}
+      <div className="ad-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/" className="ad-crumb-link">
           Trang chủ
         </Link>
         <span style={{ color: "#CBD5E1" }}>›</span>
-        <span style={styles.crumbCurrent}>Quản lý người dùng</span>
+        <span className="ad-crumb-current">Quản lý người dùng</span>
       </div>
 
-      <div style={styles.header}>
-        <h1 style={styles.title}>Quản lý người dùng</h1>
+      <div className="ad-header">
+        <h1 className="ad-title">Quản lý người dùng</h1>
 
-        <Link to="/admin/users/new" style={styles.primaryBtn}>
-          <span
-            aria-hidden="true"
-            style={{
-              width: 18,
-              height: 18,
-              borderRadius: 8,
-              display: "grid",
-              placeItems: "center",
-              background: "rgba(255,255,255,0.16)",
-              border: "1px solid rgba(255,255,255,0.22)",
-            }}
-          >
+        <Link to="/admin/users/new" className="ad-btn-primary">
+          <span className="ad-btn-icon-box" aria-hidden="true">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
               <path
                 d="M12 5v14M5 12h14"
@@ -391,14 +92,14 @@ export default function UsersPage() {
         </Link>
       </div>
 
-      <div style={styles.surface}>
+      <div className="ad-surface">
         {/* Filters */}
-        <section style={styles.filterCard} aria-label="User filters">
-          <div style={styles.filterGrid}>
+        <section className="ad-filter-card" aria-label="User filters">
+          <div className="ad-filter-grid">
             <div>
-              <label style={styles.label}>Tìm kiếm người dùng</label>
-              <div style={styles.inputWrap}>
-                <span style={styles.icon} aria-hidden="true">
+              <label className="ad-label">Tìm kiếm người dùng</label>
+              <div className="ad-input-wrap">
+                <span className="ad-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
@@ -417,15 +118,15 @@ export default function UsersPage() {
                   placeholder="Tìm theo tên, tài khoản hoặc SĐT..."
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  style={styles.input}
+                  className="ad-input"
                 />
               </div>
             </div>
 
             <div>
-              <label style={styles.label}>Lọc theo vai trò</label>
-              <div style={styles.selectWrap}>
-                <span style={styles.icon} aria-hidden="true">
+              <label className="ad-label">Lọc theo vai trò</label>
+              <div className="ad-select-wrap">
+                <span className="ad-icon" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M4 6h16M7 12h10M10 18h4"
@@ -439,7 +140,7 @@ export default function UsersPage() {
                 <select
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
-                  style={styles.select}
+                  className="ad-select"
                 >
                   <option value="">Tất cả vai trò</option>
                   {roles.map((r) => (
@@ -449,7 +150,7 @@ export default function UsersPage() {
                   ))}
                 </select>
 
-                <span style={styles.caret} aria-hidden="true">
+                <span className="ad-caret" aria-hidden="true">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                     <path
                       d="m7 10 5 5 5-5"
@@ -466,7 +167,7 @@ export default function UsersPage() {
             <button
               onClick={load}
               disabled={loading}
-              style={styles.filterBtn}
+              className="ad-filter-btn"
               type="button"
               aria-busy={loading ? "true" : "false"}
             >
@@ -486,90 +187,76 @@ export default function UsersPage() {
         </section>
 
         {/* Table */}
-        <section style={styles.tableCard} aria-label="Users table">
-          <table style={styles.table}>
+        <section className="ad-table-card" aria-label="Users table">
+          <table className="ad-table">
             <thead>
-              <tr style={styles.theadRow}>
-                <th style={styles.th}>ID</th>
-                <th style={styles.th}>HỒ SƠ</th>
-                <th style={styles.th}>LIÊN HỆ</th>
-                <th style={styles.th}>VAI TRÒ</th>
-                <th style={styles.th}>TRẠNG THÁI</th>
-                <th style={{ ...styles.th, textAlign: "right" }}>THAO TÁC</th>
+              <tr className="ad-thead-row">
+                <th className="ad-th">ID</th>
+                <th className="ad-th">HỒ SƠ</th>
+                <th className="ad-th">LIÊN HỆ</th>
+                <th className="ad-th">VAI TRÒ</th>
+                <th className="ad-th">TRẠNG THÁI</th>
+                <th className="ad-th" style={{ textAlign: "right" }}>THAO TÁC</th>
               </tr>
             </thead>
 
             <tbody>
               {users.map((u) => (
                 <tr key={u.id}>
-                  <td style={{ ...styles.td, ...styles.idCell }}>#{u.id}</td>
+                  <td className="ad-td ad-id-cell">#{u.id}</td>
 
-                  <td style={styles.td}>
-                    <div style={styles.profile}>
-                      <div style={styles.avatar} aria-hidden="true">
+                  <td className="ad-td">
+                    <div className="ad-user-profile">
+                      <div className="ad-avatar" aria-hidden="true">
                         {initialsFromUser(u)}
                       </div>
 
                       <div style={{ minWidth: 0 }}>
                         <Link
                           to={`/admin/users/${u.id}`}
-                          style={styles.nameLink}
+                          className="ad-name-link"
                           title={u.username}
                         >
                           {u.fullName || u.username}
                         </Link>
-                        <div style={styles.subText}>
+                        <div className="ad-sub-text">
                           @{u.username || "chưa xác định"}
                         </div>
                       </div>
                     </div>
                   </td>
 
-                  <td style={styles.td}>
+                  <td className="ad-td">
                     <span style={{ color: "#475569", fontWeight: 700 }}>
                       {u.phone || "—"}
                     </span>
                   </td>
 
-                  <td style={styles.td}>
-                    <span style={{ ...styles.badge, ...styles.roleBadge }}>
+                  <td className="ad-td">
+                    <span className="ad-badge ad-badge-role">
                       {roleLabel(u)}
                     </span>
                   </td>
 
-                  <td style={styles.td}>
+                  <td className="ad-td">
                     {u.active ? (
-                      <span
-                        style={{
-                          ...styles.statusPill,
-                          ...styles.statusActive,
-                        }}
-                      >
-                        <span
-                          style={{ ...styles.dot, background: "#22C55E" }}
-                        />
+                      <span className="ad-status-pill ad-status-active">
+                        <span className="ad-dot ad-dot-active" />
                         Hoạt động
                       </span>
                     ) : (
-                      <span
-                        style={{
-                          ...styles.statusPill,
-                          ...styles.statusDisabled,
-                        }}
-                      >
-                        <span
-                          style={{ ...styles.dot, background: "#EF4444" }}
-                        />
+                      <span className="ad-status-pill ad-status-disabled">
+                        <span className="ad-dot ad-dot-disabled" />
                         Vô hiệu
                       </span>
                     )}
                   </td>
 
-                  <td style={{ ...styles.td, textAlign: "right" }}>
-                    <div style={styles.actions}>
+                  <td className="ad-td" style={{ textAlign: "right" }}>
+                    <div className="ad-actions">
                       <button
                         onClick={() => toggle(u)}
-                        style={styles.actionBtn}
+                        className="ad-action-btn"
                         type="button"
                       >
                         {u.active ? "Vô hiệu hóa" : "Kích hoạt"}
@@ -577,14 +264,14 @@ export default function UsersPage() {
 
                       <Link
                         to={`/admin/users/${u.id}/roles`}
-                        style={styles.linkChip}
+                        className="ad-link-chip"
                       >
                         Vai trò
                       </Link>
 
                       <Link
                         to={`/admin/users/${u.id}/password`}
-                        style={styles.linkChip}
+                        className="ad-link-chip"
                       >
                         Mật khẩu
                       </Link>
@@ -595,7 +282,7 @@ export default function UsersPage() {
 
               {users.length === 0 && !loading && (
                 <tr>
-                  <td colSpan={6} style={styles.empty}>
+                  <td colSpan={6} className="ad-empty">
                     Không có dữ liệu
                   </td>
                 </tr>
@@ -603,7 +290,7 @@ export default function UsersPage() {
 
               {users.length === 0 && loading && (
                 <tr>
-                  <td colSpan={6} style={styles.empty}>
+                  <td colSpan={6} className="ad-loading">
                     Đang tải...
                   </td>
                 </tr>

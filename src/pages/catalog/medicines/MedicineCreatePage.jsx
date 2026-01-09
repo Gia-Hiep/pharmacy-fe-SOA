@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { catalogApi } from "../../../api/catalogApi";
 import { Link, useNavigate } from "react-router-dom";
+import "../../../assets/styles/catalog.css";
 
 export default function MedicineCreatePage() {
   const nav = useNavigate();
@@ -66,236 +67,11 @@ export default function MedicineCreatePage() {
     }
   };
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "26px 18px 54px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 800,
-        marginBottom: 14,
-      },
-      sep: { color: "#CBD5E1" },
-      crumbLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 900,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-      },
-
-      headerRow: {
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 18,
-      },
-      title: {
-        margin: 0,
-        fontSize: 36,
-        fontWeight: 950,
-        letterSpacing: "-0.03em",
-        color: "#0B1220",
-      },
-      subtitle: {
-        margin: "6px 0 0",
-        fontSize: 15,
-        fontWeight: 750,
-        color: "#35558A",
-      },
-
-      card: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 14px 30px rgba(15, 23, 42, 0.06)",
-        overflow: "hidden",
-      },
-
-      section: {
-        padding: "18px 18px 16px",
-        borderTop: "1px solid #EEF2F7",
-      },
-      sectionHeader: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        marginBottom: 14,
-      },
-      sectionIcon: {
-        width: 28,
-        height: 28,
-        borderRadius: 8,
-        display: "grid",
-        placeItems: "center",
-        background: "rgba(22, 93, 236, 0.10)",
-        border: "1px solid rgba(22, 93, 236, 0.18)",
-        color: "#165DEC",
-        flex: "0 0 auto",
-      },
-      sectionTitle: {
-        margin: 0,
-        fontSize: 16,
-        fontWeight: 950,
-        color: "#0B1220",
-      },
-
-      grid2: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 16,
-      },
-      grid3: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr 220px",
-        gap: 16,
-        alignItems: "end",
-      },
-      full: { gridColumn: "1 / -1" },
-
-      field: { display: "flex", flexDirection: "column", gap: 8 },
-      label: { fontSize: 13, fontWeight: 900, color: "#0F172A" },
-      req: { color: "#EF4444", marginLeft: 4, fontWeight: 950 },
-      hint: { fontSize: 12.5, fontWeight: 750, color: "#64748B" },
-
-      input: {
-        height: 44,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #D7E2F2",
-        outline: "none",
-        background: "#F8FAFF",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-      },
-      select: {
-        height: 44,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #D7E2F2",
-        outline: "none",
-        background: "#F8FAFF",
-        fontSize: 14,
-        fontWeight: 800,
-        color: "#0F172A",
-      },
-      textarea: {
-        padding: "12px 14px",
-        borderRadius: 10,
-        border: "1px solid #D7E2F2",
-        outline: "none",
-        background: "#F8FAFF",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-        minHeight: 100,
-        resize: "vertical",
-      },
-
-      inputWithIcon: { position: "relative" },
-      rightIcon: {
-        position: "absolute",
-        right: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#1D4ED8",
-        opacity: 0.9,
-        pointerEvents: "none",
-      },
-
-      checkboxRow: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        height: 44,
-        padding: "0 12px",
-        borderRadius: 10,
-        border: "1px solid #D7E2F2",
-        background: "#F8FAFF",
-      },
-      checkboxLabel: { fontSize: 14, fontWeight: 900, color: "#0F172A" },
-
-      err: {
-        marginBottom: 12,
-        padding: "10px 12px",
-        borderRadius: 10,
-        background: "rgba(239, 68, 68, 0.10)",
-        border: "1px solid rgba(239, 68, 68, 0.22)",
-        color: "#B91C1C",
-        fontWeight: 850,
-        fontSize: 14,
-      },
-
-      footer: {
-        display: "flex",
-        justifyContent: "flex-end",
-        gap: 12,
-        padding: "16px 18px",
-        borderTop: "1px solid #EEF2F7",
-        background: "#F8FAFC",
-      },
-      btn: {
-        height: 44,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid #D7E2F2",
-        background: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        color: "#0F172A",
-        minWidth: 120,
-      },
-      btnPrimary: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 12,
-        border: "1px solid rgba(22, 93, 236, 0.20)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        minWidth: 170,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-        boxShadow: "0 14px 30px rgba(22, 93, 236, 0.18)",
-      },
-
-      responsive: `
-        @media (max-width: 980px){
-          .__headerRow{ flex-direction: column; align-items: stretch; }
-        }
-        @media (max-width: 880px){
-          .__grid2{ grid-template-columns: 1fr; }
-          .__grid3{ grid-template-columns: 1fr; }
-        }
-      `,
-    }),
-    []
-  );
-
   return (
-    <div style={styles.page}>
-      <style>{styles.responsive}</style>
-
-      <nav style={styles.breadcrumb} aria-label="Breadcrumb">
-        <Link to="/dashboard" style={styles.crumbLink}>
-          <span aria-hidden="true" style={{ display: "inline-flex" }}>
+    <div className="med-cp-page">
+      <nav className="cm-breadcrumb" aria-label="Breadcrumb">
+        <Link to="/dashboard" className="cm-crumb-link">
+          <span aria-hidden="true" className="cat-inline-flex">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
               <path
                 d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-6v-7H10v7H4a1 1 0 0 1-1-1V10.5Z"
@@ -307,32 +83,32 @@ export default function MedicineCreatePage() {
           </span>
           Trang chủ
         </Link>
-        <span style={styles.sep}>›</span>
+        <span className="cm-crumb-sep">›</span>
         <Link
           to="/catalog/medicines"
-          style={{ color: "#64748B", textDecoration: "none", fontWeight: 850 }}
+          className="cm-crumb-link cm-crumb-inactive"
         >
           Thuốc
         </Link>
-        <span style={styles.sep}>›</span>
-        <span style={{ color: "#0F172A" }}>Tạo mới</span>
+        <span className="cm-crumb-sep">›</span>
+        <span className="cm-crumb-active">Tạo mới</span>
       </nav>
 
-      <div style={styles.headerRow} className="__headerRow">
+      <div className="med-cp-header-row">
         <div>
-          <h1 style={styles.title}>Tạo thuốc</h1>
-          <p style={styles.subtitle}>Thêm thuốc mới vào hệ thống quản lý danh mục.</p>
+          <h1 className="med-cp-title">Tạo thuốc</h1>
+          <p className="med-cp-subtitle">Thêm thuốc mới vào hệ thống quản lý danh mục.</p>
         </div>
       </div>
 
-      {err && <div style={styles.err}>{err}</div>}
+      {err && <div className="med-cp-err">{err}</div>}
 
       <form onSubmit={submit}>
-        <div style={styles.card}>
+        <div className="med-cp-card">
           {/* ===== Thông tin cơ bản ===== */}
-          <section style={{ ...styles.section, borderTop: "none" }}>
-            <div style={styles.sectionHeader}>
-              <div style={styles.sectionIcon} aria-hidden="true">
+          <section className="med-cp-section cat-border-t-0">
+            <div className="med-cp-section-header">
+              <div className="med-cp-section-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M12 5v14M5 12h14"
@@ -342,58 +118,58 @@ export default function MedicineCreatePage() {
                   />
                 </svg>
               </div>
-              <h2 style={styles.sectionTitle}>Thông tin cơ bản</h2>
+              <h2 className="med-cp-section-title">Thông tin cơ bản</h2>
             </div>
 
-            <div style={styles.grid2} className="__grid2">
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Mã thuốc<span style={styles.req}>*</span>
+            <div className="med-cp-grid2">
+              <div className="med-cp-field">
+                <label className="med-cp-label">
+                  Mã thuốc<span className="med-cp-req">*</span>
                 </label>
                 <input
                   placeholder="Ví dụ: MED-001"
                   value={form.code}
                   onChange={(e) => setForm({ ...form, code: e.target.value })}
-                  style={styles.input}
+                  className="med-cp-input"
                 />
-                <div style={styles.hint}>Mã duy nhất để tra cứu nhanh trong hệ thống.</div>
+                <div className="med-cp-hint">Mã duy nhất để tra cứu nhanh trong hệ thống.</div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Tên thuốc<span style={styles.req}>*</span>
+              <div className="med-cp-field">
+                <label className="med-cp-label">
+                  Tên thuốc<span className="med-cp-req">*</span>
                 </label>
                 <input
                   placeholder="Ví dụ: Amoxicillin"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  style={styles.input}
+                  className="med-cp-input"
                 />
-                <div style={styles.hint}>Tên thương mại/hiển thị khi bán hàng.</div>
+                <div className="med-cp-hint">Tên thương mại/hiển thị khi bán hàng.</div>
               </div>
             </div>
 
-            <div style={{ height: 12 }} />
+            <div className="cat-h-12" />
 
-            <div style={styles.grid3} className="__grid3">
-              <div style={styles.field}>
-                <label style={styles.label}>Tên gốc (Generic)</label>
+            <div className="med-cp-grid3">
+              <div className="med-cp-field">
+                <label className="med-cp-label">Tên gốc (Generic)</label>
                 <input
                   placeholder="Ví dụ: Amoxicillin Trihydrate"
                   value={form.genericName}
                   onChange={(e) => setForm({ ...form, genericName: e.target.value })}
-                  style={styles.input}
+                  className="med-cp-input"
                 />
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Đơn vị<span style={styles.req}>*</span>
+              <div className="med-cp-field">
+                <label className="med-cp-label">
+                  Đơn vị<span className="med-cp-req">*</span>
                 </label>
                 <select
                   value={form.unit}
                   onChange={(e) => setForm({ ...form, unit: e.target.value })}
-                  style={styles.select}
+                  className="med-cp-select"
                 >
                   {/* giữ nguyên value backend; chỉ đổi label UI */}
                   <option value="vien">Viên</option>
@@ -404,25 +180,25 @@ export default function MedicineCreatePage() {
                 </select>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>&nbsp;</label>
-                <div style={styles.checkboxRow}>
+              <div className="med-cp-field">
+                <label className="med-cp-label">&nbsp;</label>
+                <div className="med-cp-checkbox-row">
                   <input
                     type="checkbox"
                     checked={form.rx}
                     onChange={(e) => setForm({ ...form, rx: e.target.checked })}
-                    style={{ width: 18, height: 18 }}
+                    className="med-cp-checkbox"
                   />
-                  <span style={styles.checkboxLabel}>Cần đơn (Rx)</span>
+                  <span className="med-cp-checkbox-label">Cần đơn (Rx)</span>
                 </div>
               </div>
             </div>
           </section>
 
           {/* ===== Giá bán & phân loại ===== */}
-          <section style={styles.section}>
-            <div style={styles.sectionHeader}>
-              <div style={styles.sectionIcon} aria-hidden="true">
+          <section className="med-cp-section">
+            <div className="med-cp-section-header">
+              <div className="med-cp-section-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M3 7h18v10H3V7Zm4 0V5h10v2"
@@ -438,32 +214,32 @@ export default function MedicineCreatePage() {
                   />
                 </svg>
               </div>
-              <h2 style={styles.sectionTitle}>Giá bán &amp; phân loại</h2>
+              <h2 className="med-cp-section-title">Giá bán &amp; phân loại</h2>
             </div>
 
-            <div style={styles.grid2} className="__grid2">
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Giá bán<span style={styles.req}>*</span>
+            <div className="med-cp-grid2">
+              <div className="med-cp-field">
+                <label className="med-cp-label">
+                  Giá bán<span className="med-cp-req">*</span>
                 </label>
                 <input
                   placeholder="0"
                   type="number"
                   value={form.salePrice}
                   onChange={(e) => setForm({ ...form, salePrice: e.target.value })}
-                  style={styles.input}
+                  className="med-cp-input"
                 />
-                <div style={styles.hint}>Đơn giá bán lẻ (VNĐ).</div>
+                <div className="med-cp-hint">Đơn giá bán lẻ (VNĐ).</div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Danh mục<span style={styles.req}>*</span>
+              <div className="med-cp-field">
+                <label className="med-cp-label">
+                  Danh mục<span className="med-cp-req">*</span>
                 </label>
                 <select
                   value={form.categoryId}
                   onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
-                  style={styles.select}
+                  className="med-cp-select"
                 >
                   <option value="">Chọn danh mục</option>
                   {cats.map((c) => (
@@ -472,15 +248,15 @@ export default function MedicineCreatePage() {
                     </option>
                   ))}
                 </select>
-                <div style={styles.hint}>Dùng để lọc & thống kê theo nhóm thuốc.</div>
+                <div className="med-cp-hint">Dùng để lọc & thống kê theo nhóm thuốc.</div>
               </div>
             </div>
           </section>
 
           {/* ===== Thông tin bổ sung ===== */}
-          <section style={styles.section}>
-            <div style={styles.sectionHeader}>
-              <div style={styles.sectionIcon} aria-hidden="true">
+          <section className="med-cp-section">
+            <div className="med-cp-section-header">
+              <div className="med-cp-section-icon" aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M6 2h9l3 3v17H6V2Z"
@@ -496,30 +272,30 @@ export default function MedicineCreatePage() {
                   />
                 </svg>
               </div>
-              <h2 style={styles.sectionTitle}>Thông tin bổ sung</h2>
+              <h2 className="med-cp-section-title">Thông tin bổ sung</h2>
             </div>
 
-            <div style={styles.grid2} className="__grid2">
-              <div style={styles.field}>
-                <label style={styles.label}>Nhà sản xuất</label>
+            <div className="med-cp-grid2">
+              <div className="med-cp-field">
+                <label className="med-cp-label">Nhà sản xuất</label>
                 <input
                   placeholder="Ví dụ: Pfizer"
                   value={form.manufacturer}
                   onChange={(e) => setForm({ ...form, manufacturer: e.target.value })}
-                  style={styles.input}
+                  className="med-cp-input"
                 />
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Mã vạch</label>
-                <div style={styles.inputWithIcon}>
+              <div className="med-cp-field">
+                <label className="med-cp-label">Mã vạch</label>
+                <div className="med-cp-input-with-icon">
                   <input
                     placeholder="Quét hoặc nhập mã"
                     value={form.barcode}
                     onChange={(e) => setForm({ ...form, barcode: e.target.value })}
-                    style={{ ...styles.input, paddingRight: 44 }}
+                    className="med-cp-input med-cp-input-pr"
                   />
-                  <span style={styles.rightIcon} aria-hidden="true">
+                  <span className="med-cp-right-icon" aria-hidden="true">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M4 7V5h2M18 5h2v2M20 17v2h-2M6 19H4v-2"
@@ -538,47 +314,47 @@ export default function MedicineCreatePage() {
                 </div>
               </div>
 
-              <div style={{ ...styles.field, ...styles.full }}>
-                <label style={styles.label}>Mô tả</label>
+              <div className="med-cp-field med-cp-full">
+                <label className="med-cp-label">Mô tả</label>
                 <textarea
                   placeholder="Nhập mô tả chi tiết về thuốc..."
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
-                  style={styles.textarea}
+                  className="med-cp-textarea"
                 />
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Hướng dẫn sử dụng</label>
+              <div className="med-cp-field">
+                <label className="med-cp-label">Hướng dẫn sử dụng</label>
                 <textarea
                   placeholder="Ví dụ: Uống 1 viên sau ăn..."
                   value={form.usageInstructions}
                   onChange={(e) =>
                     setForm({ ...form, usageInstructions: e.target.value })
                   }
-                  style={{ ...styles.textarea, minHeight: 86 }}
+                  className="med-cp-textarea med-cp-textarea-sm"
                 />
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Tác dụng phụ</label>
+              <div className="med-cp-field">
+                <label className="med-cp-label">Tác dụng phụ</label>
                 <textarea
                   placeholder="Ví dụ: Buồn ngủ, buồn nôn..."
                   value={form.sideEffects}
                   onChange={(e) => setForm({ ...form, sideEffects: e.target.value })}
-                  style={{ ...styles.textarea, minHeight: 86 }}
+                  className="med-cp-textarea med-cp-textarea-sm"
                 />
               </div>
             </div>
           </section>
 
           {/* Footer */}
-          <div style={styles.footer}>
-            <button type="button" style={styles.btn} onClick={() => nav(-1)}>
+          <div className="med-cp-footer">
+            <button type="button" className="med-cp-btn" onClick={() => nav(-1)}>
               Hủy
             </button>
-            <button type="submit" style={styles.btnPrimary}>
-              <span aria-hidden="true" style={{ display: "inline-flex" }}>
+            <button type="submit" className="med-cp-btn-primary">
+              <span aria-hidden="true" className="cat-inline-flex">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M5 12l4 4L19 6"

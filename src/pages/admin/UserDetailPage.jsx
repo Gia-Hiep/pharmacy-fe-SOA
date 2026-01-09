@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { adminApi } from "../../api/adminApi";
 import { notifySuccess, notifyError } from "../../components/notify";
+import "../../assets/styles/admin.css";
 
 export default function UserDetailPage() {
   const { id } = useParams();
@@ -53,383 +54,6 @@ export default function UserDetailPage() {
     }
   };
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "22px 18px 48px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      // breadcrumb
-      breadcrumbRow: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 600,
-        marginBottom: 12,
-      },
-      crumbSep: { color: "#CBD5E1" },
-
-      // top profile card
-      heroCard: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        padding: 18,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 18,
-      },
-      heroLeft: { display: "flex", alignItems: "center", gap: 16, minWidth: 0 },
-      avatar: {
-        width: 64,
-        height: 64,
-        borderRadius: 999,
-        background: "linear-gradient(180deg, #F1F5F9, #FFFFFF)",
-        border: "1px solid #E2E8F0",
-        boxShadow: "0 6px 18px rgba(15, 23, 42, 0.06)",
-        display: "grid",
-        placeItems: "center",
-        overflow: "hidden",
-        flex: "0 0 auto",
-      },
-      avatarInner: {
-        width: 56,
-        height: 56,
-        borderRadius: 999,
-        background: "#EEF2FF",
-        border: "1px solid rgba(99, 102, 241, 0.18)",
-        display: "grid",
-        placeItems: "center",
-        color: "#4F46E5",
-        fontWeight: 900,
-        fontSize: 18,
-      },
-      heroText: { minWidth: 0 },
-      name: {
-        margin: 0,
-        fontSize: 28,
-        fontWeight: 900,
-        letterSpacing: "-0.03em",
-        color: "#0B1220",
-        whiteSpace: "nowrap",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        maxWidth: 520,
-      },
-      metaRow: {
-        marginTop: 6,
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 10,
-        alignItems: "center",
-        color: "#64748B",
-        fontWeight: 700,
-        fontSize: 14,
-      },
-      metaDot: { color: "#CBD5E1" },
-      lastLogin: {
-        marginTop: 6,
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        color: "#94A3B8",
-        fontSize: 13,
-        fontWeight: 700,
-      },
-
-      heroActions: { display: "flex", gap: 12, alignItems: "center" },
-      actionLinkBtn: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "10px 14px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        textDecoration: "none",
-        color: "#0F172A",
-        fontWeight: 900,
-        fontSize: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        whiteSpace: "nowrap",
-      },
-
-      // main grid
-      grid: {
-        marginTop: 18,
-        display: "grid",
-        gridTemplateColumns: "1.35fr 0.65fr",
-        gap: 18,
-        alignItems: "start",
-      },
-
-      card: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        overflow: "hidden",
-      },
-      cardHeader: {
-        padding: "16px 18px",
-        borderBottom: "1px solid #EEF2F7",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-      },
-      cardTitle: {
-        margin: 0,
-        fontSize: 18,
-        fontWeight: 900,
-        letterSpacing: "-0.01em",
-        color: "#0B1220",
-      },
-      cardHint: {
-        fontSize: 12,
-        fontWeight: 900,
-        letterSpacing: "0.12em",
-        color: "#94A3B8",
-      },
-
-      cardBody: { padding: 18 },
-
-      // fields
-      fieldsGrid: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 16,
-      },
-      field: { display: "flex", flexDirection: "column", gap: 8 },
-      fieldFull: { gridColumn: "1 / -1" },
-      label: { fontSize: 14, fontWeight: 900, color: "#0F172A" },
-      inputWrap: { position: "relative" },
-      inputIcon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-      },
-      input: {
-        width: "100%",
-        height: 44,
-        borderRadius: 10,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        padding: "0 14px 0 42px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-      },
-      textarea: {
-        width: "100%",
-        minHeight: 90,
-        borderRadius: 10,
-        border: "1px solid #CBD5E1",
-        background: "#F8FAFC",
-        padding: "12px 14px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-        resize: "vertical",
-      },
-
-      // footer buttons (left card)
-      cardFooter: {
-        padding: 18,
-        borderTop: "1px solid #EEF2F7",
-        display: "flex",
-        justifyContent: "flex-end",
-        gap: 12,
-      },
-      btn: {
-        height: 40,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-      },
-      btnPrimary: {
-        height: 40,
-        padding: "0 16px",
-        borderRadius: 10,
-        border: "1px solid rgba(37, 99, 235, 0.22)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 900,
-        cursor: "pointer",
-        boxShadow: "0 10px 24px rgba(22, 93, 236, 0.18)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-
-      // right column cards
-      rightStack: { display: "grid", gap: 18 },
-
-      statusTitle: {
-        margin: 0,
-        fontSize: 13,
-        fontWeight: 900,
-        letterSpacing: "0.06em",
-        color: "#64748B",
-      },
-      statusRow: {
-        marginTop: 10,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-      },
-      statusPill: (active) => ({
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        fontWeight: 900,
-        fontSize: 16,
-        color: active ? "#059669" : "#DC2626",
-      }),
-      statusDot: (active) => ({
-        width: 14,
-        height: 14,
-        borderRadius: 999,
-        background: active ? "#22C55E" : "#EF4444",
-        boxShadow: active
-          ? "0 0 0 4px rgba(34, 197, 94, 0.18)"
-          : "0 0 0 4px rgba(239, 68, 68, 0.18)",
-      }),
-      togglePill: (active) => ({
-        width: 54,
-        height: 28,
-        borderRadius: 999,
-        border: "1px solid #E2E8F0",
-        background: active ? "#165DEC" : "#E2E8F0",
-        position: "relative",
-        cursor: "pointer",
-        flex: "0 0 auto",
-        display: "inline-block",
-      }),
-      toggleKnob: (active) => ({
-        position: "absolute",
-        top: 3,
-        left: active ? 28 : 3,
-        width: 22,
-        height: 22,
-        borderRadius: 999,
-        background: "#FFFFFF",
-        boxShadow: "0 6px 14px rgba(15, 23, 42, 0.16)",
-        display: "grid",
-        placeItems: "center",
-        color: active ? "#165DEC" : "#94A3B8",
-        transition: "left 120ms ease",
-      }),
-      statusDesc: {
-        marginTop: 14,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 700,
-        lineHeight: 1.55,
-      },
-      dangerBtn: {
-        marginTop: 14,
-        width: "100%",
-        height: 42,
-        borderRadius: 10,
-        border: "1px solid rgba(239, 68, 68, 0.25)",
-        background: "rgba(239, 68, 68, 0.08)",
-        color: "#DC2626",
-        fontWeight: 900,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: 10,
-      },
-
-      // assigned roles chips
-      rolesHeaderRow: {
-        padding: "14px 18px",
-        borderBottom: "1px solid #EEF2F7",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-      },
-      rolesTitle: {
-        margin: 0,
-        fontSize: 13,
-        fontWeight: 900,
-        letterSpacing: "0.06em",
-        color: "#64748B",
-      },
-      addLink: {
-        color: "#165DEC",
-        textDecoration: "none",
-        fontWeight: 900,
-      },
-      chips: { padding: 18, display: "grid", gap: 10 },
-      chip: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "8px 12px",
-        borderRadius: 999,
-        border: "1px solid #E2E8F0",
-        background: "#F8FAFC",
-        width: "fit-content",
-        fontWeight: 900,
-        fontSize: 12,
-        color: "#0F172A",
-      },
-      chipPrimary: {
-        borderColor: "rgba(37, 99, 235, 0.25)",
-        background: "rgba(37, 99, 235, 0.08)",
-        color: "#165DEC",
-      },
-      chipIcon: { color: "currentColor" },
-      chipX: {
-        width: 20,
-        height: 20,
-        borderRadius: 999,
-        border: "1px solid rgba(148, 163, 184, 0.45)",
-        display: "grid",
-        placeItems: "center",
-        color: "#64748B",
-      },
-      roleNote: {
-        padding: "0 18px 18px",
-        color: "#94A3B8",
-        fontSize: 13,
-        fontWeight: 700,
-      },
-
-      // responsive
-      responsiveCss: `
-        @media (max-width: 980px) {
-          .__ud_grid { grid-template-columns: 1fr !important; }
-        }
-        @media (max-width: 760px) {
-          .__ud_fields { grid-template-columns: 1fr !important; }
-          .__ud_actions { flex-wrap: wrap !important; justify-content: flex-start !important; }
-        }
-      `,
-    }),
-    []
-  );
-
   const initials = (x) => {
     const raw = (x?.fullName || x?.username || "").trim();
     if (!raw) return "U";
@@ -442,59 +66,56 @@ export default function UserDetailPage() {
   const primaryRole = (roles) => {
     const list = roles || [];
     if (!Array.isArray(list) || list.length === 0) return "—";
-    // mimic reference: show a single role label in the header
     return list[0];
   };
 
-  if (loading) return <div style={{ padding: 20 }}>Đang tải...</div>;
+  if (loading) return <div className="ad-loading">Đang tải...</div>;
   if (!u)
     return (
-      <div style={{ color: "crimson", padding: 20 }}>
+      <div className="ad-empty" style={{ color: "crimson" }}>
         Không tìm thấy người dùng
       </div>
     );
 
   return (
-    <div style={styles.page}>
-      <style>{styles.responsiveCss}</style>
-
+    <div className="ad-page" style={{ maxWidth: 1120 }}>
       {/* Breadcrumb */}
-      <div style={styles.breadcrumbRow} aria-label="Điều hướng">
+      <div className="ad-breadcrumb" aria-label="Điều hướng">
         <span aria-hidden="true" style={{ display: "inline-flex" }}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
             <path
               d="M10 19v-5h4v5"
-              stroke="#64748B"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinejoin="round"
             />
             <path
               d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-9.5Z"
-              stroke="#64748B"
+              stroke="currentColor"
               strokeWidth="2"
               strokeLinejoin="round"
             />
           </svg>
         </span>
-        <span>Trang chủ</span>
-        <span style={styles.crumbSep}>›</span>
-        <span>Người dùng</span>
-        <span style={styles.crumbSep}>›</span>
-        <span style={{ color: "#0F172A" }}>Chi tiết người dùng</span>
+        <Link to="/" className="ad-crumb-link">Trang chủ</Link>
+        <span style={{ color: "#CBD5E1" }}>›</span>
+        <Link to="/admin/users" className="ad-crumb-link">Người dùng</Link>
+        <span style={{ color: "#CBD5E1" }}>›</span>
+        <span className="ad-crumb-current">Chi tiết người dùng</span>
       </div>
 
       {/* Top profile card */}
-      <section style={styles.heroCard} aria-label="Tiêu đề người dùng">
-        <div style={styles.heroLeft}>
-          <div style={styles.avatar} aria-hidden="true">
-            <div style={styles.avatarInner}>{initials(u)}</div>
+      <section className="ad-hero-card" aria-label="Tiêu đề người dùng">
+        <div className="ad-hero-left">
+          <div className="ad-hero-avatar" aria-hidden="true">
+            <div className="ad-hero-avatar-inner">{initials(u)}</div>
           </div>
 
-          <div style={styles.heroText}>
-            <h1 style={styles.name}>
+          <div className="ad-hero-text" style={{ minWidth: 0 }}>
+            <h1 className="ad-hero-name">
               {u.fullName || u.username || `User #${u.id}`}
             </h1>
-            <div style={styles.metaRow}>
+            <div className="ad-hero-meta">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <span aria-hidden="true" style={{ color: "#64748B" }}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
@@ -509,7 +130,7 @@ export default function UserDetailPage() {
                 {primaryRole(u.roles)}
               </span>
 
-              <span style={styles.metaDot}>•</span>
+              <span style={{ color: "#CBD5E1" }}>•</span>
 
               <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
                 <span aria-hidden="true" style={{ color: "#64748B" }}>
@@ -532,20 +153,19 @@ export default function UserDetailPage() {
               </span>
             </div>
 
-            {/* No real last-login data in current API payload, keep visual placeholder only */}
-            <div style={styles.lastLogin}>
+            <div style={{ marginTop: 6, display: "flex", alignItems: "center", gap: 8, color: "#94A3B8", fontSize: 13, fontWeight: 700 }}>
               <span aria-hidden="true">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M12 8v4l3 2"
-                    stroke="#94A3B8"
+                    stroke="currentColor"
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   />
                   <path
                     d="M12 22a10 10 0 1 0-10-10 10 10 0 0 0 10 10Z"
-                    stroke="#94A3B8"
+                    stroke="currentColor"
                     strokeWidth="2"
                   />
                 </svg>
@@ -555,10 +175,10 @@ export default function UserDetailPage() {
           </div>
         </div>
 
-        <div style={styles.heroActions} className="__ud_actions">
-          <Link to="/admin/users" style={styles.actionLinkBtn}>
-            <span aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <div className="ad-actions">
+          <Link to="/admin/users" className="ad-action-btn">
+             <span aria-hidden="true" style={{ marginRight: 6 }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M15 18 9 12l6-6"
                   stroke="currentColor"
@@ -571,9 +191,9 @@ export default function UserDetailPage() {
             Quay lại danh sách
           </Link>
 
-          <Link to={`/admin/users/${id}/password`} style={styles.actionLinkBtn}>
-            <span aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <Link to={`/admin/users/${id}/password`} className="ad-action-btn">
+             <span aria-hidden="true" style={{ marginRight: 6 }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M12 2a7 7 0 0 1 7 7v3h1a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2h1V9a7 7 0 0 1 7-7Z"
                   stroke="currentColor"
@@ -594,20 +214,20 @@ export default function UserDetailPage() {
       </section>
 
       {/* Main content */}
-      <div style={styles.grid} className="__ud_grid">
+      <div className="ad-main-grid">
         {/* Left: Personal Information */}
-        <section style={styles.card} aria-label="Thông tin cá nhân">
-          <header style={styles.cardHeader}>
-            <h2 style={styles.cardTitle}>Thông tin cá nhân</h2>
-            <span style={styles.cardHint}>CHẾ ĐỘ CHỈNH SỬA</span>
+        <section className="ad-card" aria-label="Thông tin cá nhân">
+          <header className="ad-card-header">
+            <h2 className="ad-card-title">Thông tin cá nhân</h2>
+            <span className="ad-card-hint">CHẾ ĐỘ CHỈNH SỬA</span>
           </header>
 
-          <div style={styles.cardBody}>
-            <div style={styles.fieldsGrid} className="__ud_fields">
-              <div style={{ ...styles.field, ...styles.fieldFull }}>
-                <label style={styles.label}>Họ và tên</label>
-                <div style={styles.inputWrap}>
-                  <span style={styles.inputIcon} aria-hidden="true">
+          <div className="ad-section">
+            <div className="ad-grid-2">
+              <div className="ad-field ad-field-full">
+                <label className="ad-label">Họ và tên</label>
+                <div className="ad-input-wrap">
+                  <span className="ad-icon ad-input-icon-left" aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: 12, color: '#94A3B8' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"
@@ -625,15 +245,15 @@ export default function UserDetailPage() {
                   <input
                     value={u.fullName || ""}
                     onChange={(e) => setU({ ...u, fullName: e.target.value })}
-                    style={styles.input}
+                    className="ad-input ad-input-icon-left"
                   />
                 </div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Tên đăng nhập</label>
-                <div style={styles.inputWrap}>
-                  <span style={styles.inputIcon} aria-hidden="true">
+              <div className="ad-field">
+                <label className="ad-label">Tên đăng nhập</label>
+                <div className="ad-input-wrap">
+                   <span className="ad-icon ad-input-icon-left" aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: 12, color: '#94A3B8' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M7 10a5 5 0 1 0 10 0 5 5 0 0 0-10 0Z"
@@ -648,40 +268,34 @@ export default function UserDetailPage() {
                       />
                     </svg>
                   </span>
-                  <input value={u.username || ""} readOnly style={styles.input} />
+                  <input value={u.username || ""} readOnly className="ad-input ad-input-icon-left" />
                 </div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Số điện thoại</label>
-                <div style={styles.inputWrap}>
-                  <span style={styles.inputIcon} aria-hidden="true">
+              <div className="ad-field">
+                <label className="ad-label">Số điện thoại</label>
+                <div className="ad-input-wrap">
+                   <span className="ad-icon ad-input-icon-left" aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: 12, color: '#94A3B8' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.15 10.8 19.8 19.8 0 0 1 .08 2.18 2 2 0 0 1 2.06 0h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L6.1 7.39a16 16 0 0 0 10.51 10.51l1.06-1.05a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92Z"
-                        fill="currentColor"
-                        opacity="0.2"
-                      />
                       <path
                         d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.15 10.8 19.8 19.8 0 0 1 .08 2.18 2 2 0 0 1 2.06 0h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L6.1 7.39a16 16 0 0 0 10.51 10.51l1.06-1.05a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92Z"
                         stroke="currentColor"
                         strokeWidth="1.2"
-                        fill="none"
                       />
                     </svg>
                   </span>
                   <input
                     value={u.phone || ""}
                     onChange={(e) => setU({ ...u, phone: e.target.value })}
-                    style={styles.input}
+                    className="ad-input ad-input-icon-left"
                   />
                 </div>
               </div>
 
-              <div style={{ ...styles.field, ...styles.fieldFull }}>
-                <label style={styles.label}>Email</label>
-                <div style={styles.inputWrap}>
-                  <span style={styles.inputIcon} aria-hidden="true">
+              <div className="ad-field ad-field-full">
+                <label className="ad-label">Email</label>
+                <div className="ad-input-wrap">
+                   <span className="ad-icon ad-input-icon-left" aria-hidden="true" style={{ pointerEvents: 'none', position: 'absolute', top: '50%', transform: 'translateY(-50%)', left: 12, color: '#94A3B8' }}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                       <path
                         d="M4 4h16v16H4V4Z"
@@ -700,29 +314,29 @@ export default function UserDetailPage() {
                   <input
                     value={u.email || ""}
                     onChange={(e) => setU({ ...u, email: e.target.value })}
-                    style={styles.input}
+                    className="ad-input ad-input-icon-left"
                   />
                 </div>
               </div>
 
-              <div style={{ ...styles.field, ...styles.fieldFull }}>
-                <label style={styles.label}>Địa chỉ</label>
+              <div className="ad-field ad-field-full">
+                <label className="ad-label">Địa chỉ</label>
                 <textarea
                   value={u.address || ""}
                   onChange={(e) => setU({ ...u, address: e.target.value })}
-                  style={styles.textarea}
+                  className="ad-textarea"
                 />
               </div>
             </div>
           </div>
 
-          <footer style={styles.cardFooter}>
-            <button type="button" style={styles.btn} onClick={load}>
+          <footer className="ad-footer">
+            <button type="button" className="ad-btn" onClick={load}>
               Hủy
             </button>
-            <button type="button" style={styles.btnPrimary} onClick={save}>
-              <span aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <button type="button" className="ad-btn-primary" onClick={save}>
+              <span aria-hidden="true" style={{ marginRight: 6 }}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"
                     stroke="white"
@@ -749,33 +363,36 @@ export default function UserDetailPage() {
         </section>
 
         {/* Right stack */}
-        <aside style={styles.rightStack} aria-label="Thanh bên">
+        <aside style={{ display: "grid", gap: 18 }}>
           {/* Account Status */}
-          <section style={styles.card} aria-label="Trạng thái tài khoản">
-            <div style={{ padding: 18 }}>
-              <div style={styles.statusTitle}>TRẠNG THÁI TÀI KHOẢN</div>
+          <section className="ad-card" aria-label="Trạng thái tài khoản">
+            <div className="ad-section">
+              <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: "0.06em", color: "#64748B" }}>
+                TRẠNG THÁI TÀI KHOẢN
+              </div>
 
-              <div style={styles.statusRow}>
-                <div style={styles.statusPill(!!u.active)}>
-                  <span style={styles.statusDot(!!u.active)} />
+              <div className="ad-status-row">
+                <div style={u.active ?
+                      { display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 16, color: "#059669" } :
+                      { display: "inline-flex", alignItems: "center", gap: 10, fontWeight: 900, fontSize: 16, color: "#DC2626" }
+                    }>
+                  <span style={u.active ?
+                        { width: 14, height: 14, borderRadius: 999, background: "#22C55E", boxShadow: "0 0 0 4px rgba(34, 197, 94, 0.18)" } :
+                        { width: 14, height: 14, borderRadius: 999, background: "#EF4444", boxShadow: "0 0 0 4px rgba(239, 68, 68, 0.18)" }
+                      }
+                  />
                   {u.active ? "Hoạt động" : "Vô hiệu hóa"}
                 </div>
 
-                {/* Toggle visual matches reference but uses same toggle() handler */}
                 <button
                   type="button"
                   onClick={toggle}
-                  style={{
-                    border: "none",
-                    background: "transparent",
-                    padding: 0,
-                    cursor: "pointer",
-                  }}
+                  style={{ border: "none", background: "transparent", padding: 0, cursor: "pointer" }}
                   aria-label="Bật/tắt trạng thái tài khoản"
                   title="Bật/tắt trạng thái tài khoản"
                 >
-                  <span style={styles.togglePill(!!u.active)}>
-                    <span style={styles.toggleKnob(!!u.active)}>
+                  <span className={`ad-toggle-pill ${u.active ? 'active' : ''}`}>
+                    <span className="ad-toggle-knob">
                       {u.active ? (
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                           <path
@@ -801,126 +418,77 @@ export default function UserDetailPage() {
                 </button>
               </div>
 
-              <div style={styles.statusDesc}>
-                Vô hiệu hóa tài khoản sẽ thu hồi toàn bộ quyền truy cập ngay lập tức. Người
-                dùng sẽ không thể đăng nhập vào hệ thống.
+              <div style={{ marginTop: 14, color: "#64748B", fontSize: 14, fontWeight: 700, lineHeight: 1.55 }}>
+                {u.active
+                  ? "Tài khoản đang hoạt động bình thường và có thể đăng nhập vào hệ thống."
+                  : "Tài khoản này đang bị khóa. Người dùng sẽ không thể đăng nhập cho đến khi được mở khóa."}
               </div>
 
-              <button type="button" style={styles.dangerBtn} onClick={toggle}>
-                <span aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                    <path
-                      d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"
-                      stroke="#DC2626"
-                      strokeWidth="2"
-                    />
-                    <path
-                      d="M15 9 9 15M9 9l6 6"
-                      stroke="#DC2626"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </span>
+              <button type="button" onClick={toggle} className="ad-danger-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  />
+                  <path
+                    d="M15 9l-6 6M9 9l6 6"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                  />
+                </svg>
                 {u.active ? "Vô hiệu hóa tài khoản" : "Kích hoạt tài khoản"}
               </button>
             </div>
           </section>
 
           {/* Assigned Roles */}
-          <section style={styles.card} aria-label="Vai trò được gán">
-            <div style={styles.rolesHeaderRow}>
-              <div style={styles.rolesTitle}>VAI TRÒ ĐƯỢC GÁN</div>
-              <Link to={`/admin/users/${id}/roles`} style={styles.addLink}>
-                + Thêm
+          <section className="ad-card" aria-label="Vai trò đã gán">
+            <header className="ad-card-header">
+              <div style={{ fontSize: 13, fontWeight: 900, letterSpacing: "0.06em", color: "#64748B" }}>
+                VAI TRÒ & PHÂN QUYỀN
+              </div>
+              <Link to={`/admin/users/${id}/roles`} style={{ color: "#165DEC", textDecoration: "none", fontWeight: 900 }}>
+                Chỉnh sửa
               </Link>
-            </div>
+            </header>
 
-            <div style={styles.chips}>
-              {(u.roles || []).map((r, idx) => (
-                <div
-                  key={`${r}-${idx}`}
+            <div style={{ padding: 18, display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {(!u.roles || u.roles.length === 0) && (
+                <span style={{ color: "#94A3B8", fontStyle: "italic" }}>Chưa gán vai trò nào</span>
+              )}
+              {u.roles?.map((r) => (
+                <span
+                  key={r}
                   style={{
-                    ...styles.chip,
-                    ...(idx === 0 ? styles.chipPrimary : null),
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 10,
+                    padding: "8px 12px",
+                    borderRadius: 999,
+                    border: "1px solid rgba(37, 99, 235, 0.25)",
+                    background: "rgba(37, 99, 235, 0.08)",
+                    color: "#165DEC",
+                    fontWeight: 900,
+                    fontSize: 12,
                   }}
                 >
-                  <span style={styles.chipIcon} aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M12 2 19 6v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4Z"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                  {String(r).toUpperCase()}
-                  <span style={styles.chipX} aria-hidden="true">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                      <path
-                        d="M6 6l12 12M18 6 6 18"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                  </span>
-                </div>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 2 19 6v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4Z"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  {r}
+                </span>
               ))}
-              {(u.roles || []).length === 0 && (
-                <div style={{ color: "#94A3B8", fontWeight: 800, fontSize: 13 }}>
-                  Chưa gán vai trò nào.
-                </div>
-              )}
             </div>
 
-            <div style={styles.roleNote}>
-              Người dùng có vai trò <b>Dược sĩ</b> sẽ có quyền truy cập module xử lý đơn thuốc
-              và cấp phát thuốc.
-            </div>
-          </section>
-
-          {/* Optional security info card (visual only) */}
-          <section style={styles.card} aria-label="Kiểm tra bảo mật">
-            <div style={{ padding: 16, display: "flex", alignItems: "center", gap: 12 }}>
-              <div
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 12,
-                  background: "rgba(245, 158, 11, 0.14)",
-                  border: "1px solid rgba(245, 158, 11, 0.22)",
-                  display: "grid",
-                  placeItems: "center",
-                  color: "#B45309",
-                  flex: "0 0 auto",
-                }}
-                aria-hidden="true"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 2 19 6v6c0 5-3 9-7 10C8 21 5 17 5 12V6l7-4Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </div>
-              <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontWeight: 900, color: "#0F172A" }}>Kiểm tra bảo mật</div>
-                <div style={{ color: "#64748B", fontWeight: 700, fontSize: 13 }}>
-                  2FA hiện đang{" "}
-                  <span style={{ color: "#DC2626", fontWeight: 900 }}>tắt</span>.
-                </div>
-              </div>
-              <a
-                href="#"
-                onClick={(e) => e.preventDefault()}
-                style={{ color: "#165DEC", fontWeight: 900, textDecoration: "none" }}
-              >
-                Thiết lập
-              </a>
+            <div style={{ padding: "0 18px 18px", color: "#94A3B8", fontSize: 13, fontWeight: 700 }}>
+              Vai trò xác định quyền truy cập vào các mô-đun chức năng khác nhau.
             </div>
           </section>
         </aside>

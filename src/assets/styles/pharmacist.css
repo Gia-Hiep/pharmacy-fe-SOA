@@ -1,0 +1,98 @@
+/* ========================================
+   PHARMACIST CSS - Consolidated Styles
+   ======================================== */
+
+.phm-page {
+  font-family: system-ui;
+  background: #F5F7FB;
+  padding: 22px 16px 40px;
+  min-height: calc(100vh - 40px);
+}
+
+.phm-container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.phm-title {
+  margin: 0;
+  font-size: 42px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #0F172A;
+  font-weight: 950;
+}
+
+.phm-subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 750;
+  color: #64748B;
+}
+
+.phm-card {
+  border: 1px solid #E6EDF7;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.05);
+  margin-top: 16px;
+}
+
+.phm-card-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid #EEF2F6;
+  background: #F8FAFC;
+}
+
+.phm-card-title {
+  margin: 0;
+  font-weight: 950;
+  color: #0F172A;
+  font-size: 14px;
+}
+
+.phm-card-body {
+  padding: 16px;
+}
+
+.phm-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.phm-stat-item {
+  border: 1px solid #E6EDF7;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.phm-stat-value {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 950;
+  color: #2563EB;
+}
+
+.phm-stat-label {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 800;
+  color: #64748B;
+}
+
+@media (max-width: 980px) {
+  .phm-stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .phm-stat-grid {
+    grid-template-columns: 1fr;
+  }
+}

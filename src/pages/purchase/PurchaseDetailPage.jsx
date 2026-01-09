@@ -1,8 +1,9 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { purchaseApi } from "../../api/purchaseApi";
 import PurchaseItemsTable from "../../components/purchase/PurchaseItemsTable";
 import ReceiveBox from "../../components/purchase/ReceiveBox";
+import "../../assets/styles/purchase.css";
 
 export default function PurchaseDetailPage() {
   const { id } = useParams();
@@ -43,224 +44,6 @@ export default function PurchaseDetailPage() {
     }
   };
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1040,
-        margin: "28px auto",
-        padding: "0 14px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        margin: "6px 0 14px",
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 800,
-      },
-      crumbLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 900,
-      },
-      crumbSep: { opacity: 0.6 },
-
-      banner: (type) => {
-        const isOk = type === "ok";
-        return {
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 12,
-          padding: "12px 14px",
-          borderRadius: 12,
-          border: `1px solid ${isOk ? "#BBF7D0" : "#FECACA"}`,
-          background: isOk ? "#ECFDF5" : "#FEF2F2",
-          color: isOk ? "#166534" : "#B91C1C",
-          fontWeight: 900,
-          marginBottom: 14,
-        };
-      },
-      bannerLeft: { display: "flex", alignItems: "center", gap: 10 },
-      closeBtn: {
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid rgba(15, 23, 42, 0.08)",
-        background: "#FFFFFF",
-        cursor: "pointer",
-        display: "grid",
-        placeItems: "center",
-        color: "#64748B",
-      },
-
-      headerRow: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "flex-start",
-        gap: 12,
-        marginBottom: 14,
-      },
-      titleWrap: { minWidth: 0 },
-      h1: {
-        margin: 0,
-        fontSize: 36,
-        fontWeight: 950,
-        letterSpacing: "-0.02em",
-        display: "flex",
-        alignItems: "center",
-        gap: 12,
-        flexWrap: "wrap",
-      },
-      subtitle: {
-        marginTop: 6,
-        color: "#64748B",
-        fontWeight: 800,
-      },
-      badge: (status) => {
-        const s = String(status || "").toUpperCase();
-        const base = {
-          display: "inline-flex",
-          alignItems: "center",
-          height: 26,
-          padding: "0 10px",
-          borderRadius: 999,
-          fontWeight: 950,
-          fontSize: 12,
-          letterSpacing: "0.04em",
-          border: "1px solid transparent",
-          background: "#E2E8F0",
-          color: "#334155",
-          whiteSpace: "nowrap",
-        };
-        if (s === "DRAFT")
-          return {
-            ...base,
-            background: "#FFEDD5",
-            borderColor: "#FDBA74",
-            color: "#9A3412",
-          };
-        if (s === "RECEIVED")
-          return {
-            ...base,
-            background: "#DCFCE7",
-            borderColor: "#86EFAC",
-            color: "#166534",
-          };
-        if (s === "CANCELLED")
-          return {
-            ...base,
-            background: "#FEE2E2",
-            borderColor: "#FCA5A5",
-            color: "#991B1B",
-          };
-        return base;
-      },
-
-      rightActions: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        flexWrap: "wrap",
-        justifyContent: "flex-end",
-      },
-      btn: {
-        height: 44,
-        padding: "0 14px",
-        borderRadius: 12,
-        border: "1px solid #D7E0EE",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-      btnDanger: {
-        height: 44,
-        padding: "0 14px",
-        borderRadius: 12,
-        border: "1px solid rgba(239, 68, 68, 0.28)",
-        background: "#FFFFFF",
-        color: "#DC2626",
-        fontWeight: 900,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-      btnPrimary: {
-        height: 44,
-        padding: "0 14px",
-        borderRadius: 12,
-        border: "1px solid rgba(15, 23, 42, 0.10)",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-
-      card: {
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        borderRadius: 14,
-        overflow: "hidden",
-        boxShadow: "0 10px 30px rgba(15, 23, 42, 0.05)",
-        marginBottom: 16,
-      },
-      cardHeader: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "14px 16px",
-        borderBottom: "1px solid #EEF2F7",
-      },
-      cardTitle: { display: "flex", alignItems: "center", gap: 10 },
-      cardTitleText: { fontSize: 18, fontWeight: 950, margin: 0 },
-      cardHeaderActions: { display: "flex", gap: 10, flexWrap: "wrap" },
-
-      summaryGrid: {
-        display: "grid",
-        gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-        gap: 18,
-        padding: 18,
-      },
-      kv: { display: "grid", gap: 6 },
-      k: {
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        fontWeight: 900,
-      },
-      v: { fontWeight: 950, color: "#0F172A" },
-      vLink: { color: "#2563EB", fontWeight: 950, textDecoration: "none" },
-      bigAmount: {
-        fontSize: 22,
-        color: "#165DEC",
-        fontWeight: 950,
-      },
-
-      // responsive
-      responsiveNote: {
-        color: "#64748B",
-        fontSize: 12,
-        fontWeight: 800,
-        padding: "0 18px 14px",
-      },
-    }),
-    []
-  );
-
   const formatTotal = (v) => {
     if (v == null) return "0";
     if (typeof v === "string") return v;
@@ -279,19 +62,19 @@ export default function PurchaseDetailPage() {
 
   if (!p) {
     return (
-      <div style={styles.page}>
-        <div style={styles.breadcrumb} aria-label="Breadcrumb">
+      <div className="pur-page wide">
+        <div className="pur-breadcrumb" aria-label="Breadcrumb">
           <a
             href="#"
-            style={styles.crumbLink}
+            className="pur-crumb-link"
             onClick={(e) => e.preventDefault()}
           >
             Trang chủ
           </a>
-          <span style={styles.crumbSep}>›</span>
+          <span className="pur-crumb-sep">›</span>
           <a
             href="#"
-            style={styles.crumbLink}
+            className="pur-crumb-link"
             onClick={(e) => {
               e.preventDefault();
               nav("/purchase/purchases");
@@ -299,48 +82,48 @@ export default function PurchaseDetailPage() {
           >
             Phiếu nhập
           </a>
-          <span style={styles.crumbSep}>›</span>
-          <span style={{ color: "#0F172A", fontWeight: 950 }}>#{id}</span>
+          <span className="pur-crumb-sep">›</span>
+          <span className="pur-crumb-current">#{id}</span>
         </div>
 
-        <div style={styles.headerRow}>
-          <div style={styles.titleWrap}>
-            <h1 style={styles.h1}>Phiếu nhập #{id}</h1>
-            <div style={styles.subtitle}>
+        <div className="pd-header-row">
+          <div className="pd-title-wrap">
+            <h1 className="pd-h1">Phiếu nhập #{id}</h1>
+            <div className="pd-subtitle">
               {err ? "Có lỗi khi tải dữ liệu" : "Đang tải dữ liệu..."}
             </div>
           </div>
         </div>
 
         {err ? (
-          <div style={styles.banner("err")}>
-            <div style={styles.bannerLeft}>
+          <div className="pd-banner err">
+            <div className="pd-banner-left">
               <StatusIcon />
               <span>{err}</span>
             </div>
           </div>
         ) : (
-          <div style={{ color: "#64748B", fontWeight: 800 }}>Đang tải...</div>
+          <div className="pit-muted">Đang tải...</div>
         )}
       </div>
     );
   }
 
   return (
-    <div style={styles.page}>
+    <div className="pur-page wide">
       {/* Breadcrumb */}
-      <nav style={styles.breadcrumb} aria-label="Breadcrumb">
+      <nav className="pur-breadcrumb" aria-label="Breadcrumb">
         <a
           href="#"
-          style={styles.crumbLink}
+          className="pur-crumb-link"
           onClick={(e) => e.preventDefault()}
         >
           Trang chủ
         </a>
-        <span style={styles.crumbSep}>›</span>
+        <span className="pur-crumb-sep">›</span>
         <a
           href="#"
-          style={styles.crumbLink}
+          className="pur-crumb-link"
           onClick={(e) => {
             e.preventDefault();
             nav("/purchase/purchases");
@@ -348,23 +131,23 @@ export default function PurchaseDetailPage() {
         >
           Phiếu nhập
         </a>
-        <span style={styles.crumbSep}>›</span>
-        <span style={{ color: "#0F172A", fontWeight: 950 }}>
+        <span className="pur-crumb-sep">›</span>
+        <span className="pur-crumb-current">
           {p.code || `#${p.id}`}
         </span>
       </nav>
 
       {/* Success/Error banners */}
       {showMsg && msg && (
-        <div style={styles.banner("ok")} role="status" aria-live="polite">
-          <div style={styles.bannerLeft}>
+        <div className="pd-banner ok" role="status" aria-live="polite">
+          <div className="pd-banner-left">
             <CheckIcon />
             <span>
               <b>Thành công:</b> {msg}
             </span>
           </div>
           <button
-            style={styles.closeBtn}
+            className="pd-close-btn"
             type="button"
             onClick={() => setShowMsg(false)}
             aria-label="Close"
@@ -375,13 +158,13 @@ export default function PurchaseDetailPage() {
       )}
 
       {showErr && err && (
-        <div style={styles.banner("err")} role="alert">
-          <div style={styles.bannerLeft}>
+        <div className="pd-banner err" role="alert">
+          <div className="pd-banner-left">
             <StatusIcon />
             <span>{err}</span>
           </div>
           <button
-            style={styles.closeBtn}
+            className="pd-close-btn"
             type="button"
             onClick={() => setShowErr(false)}
             aria-label="Close"
@@ -392,28 +175,28 @@ export default function PurchaseDetailPage() {
       )}
 
       {/* Header */}
-      <div style={styles.headerRow}>
-        <div style={styles.titleWrap}>
-          <h1 style={styles.h1}>
+      <div className="pd-header-row">
+        <div className="pd-title-wrap">
+          <h1 className="pd-h1">
             Phiếu nhập #{p.code || p.id}
-            <span style={styles.badge(p.status)}>{p.status}</span>
+            <span className={`pd-badge ${p.status ? p.status.toLowerCase() : ''}`}>{p.status}</span>
           </h1>
-          <div style={styles.subtitle}>
+          <div className="pd-subtitle">
             {/* UI-only text if backend does not provide createdBy/createdAt */}
             Tạo ngày{" "}
-            <span style={{ color: "#2563EB" }}>{p.createdAt || "—"}</span>{" "}
+            <span className="pit-text-dark">{p.createdAt || "—"}</span>{" "}
             {p.createdBy ? (
               <>
-                bởi <span style={{ color: "#0F172A" }}>{p.createdBy}</span>
+                bởi <span className="pit-text-dark">{p.createdBy}</span>
               </>
             ) : null}
           </div>
         </div>
 
-        <div style={styles.rightActions}>
+        <div className="pd-right-actions">
           <button
             type="button"
-            style={styles.btnPrimary}
+            className="pd-btn-primary"
             onClick={() => window.print()}
           >
             <PrintIcon /> In phiếu
@@ -422,17 +205,17 @@ export default function PurchaseDetailPage() {
       </div>
 
       {/* Purchase Summary card */}
-      <section style={styles.card} aria-label="Purchase summary">
-        <header style={styles.cardHeader}>
-          <div style={styles.cardTitle}>
+      <section className="pd-card" aria-label="Purchase summary">
+        <header className="pd-card-header">
+          <div className="pd-card-title">
             <DocIcon />
-            <h2 style={styles.cardTitleText}>Thông tin phiếu nhập</h2>
+            <h2 className="pd-card-title-text">Thông tin phiếu nhập</h2>
           </div>
 
-          <div style={styles.cardHeaderActions}>
+          <div className="pd-card-header-actions">
             <button
               type="button"
-              style={styles.btn}
+              className="pd-btn"
               onClick={() => nav(`/purchase/purchases/${p.id}/edit`)}
             >
               <PencilIcon /> Chỉnh sửa
@@ -440,7 +223,7 @@ export default function PurchaseDetailPage() {
 
             <button
               type="button"
-              style={styles.btnDanger}
+              className="pd-btn-danger"
               disabled={p.status !== "DRAFT"}
               onClick={() =>
                 run(
@@ -459,19 +242,19 @@ export default function PurchaseDetailPage() {
           </div>
         </header>
 
-        <div style={styles.summaryGrid}>
-          <div style={styles.kv}>
-            <div style={styles.k}>Mã phiếu</div>
-            <div style={styles.v}>{p.code || `#${p.id}`}</div>
+        <div className="pd-summary-grid">
+          <div className="pd-kv">
+            <div className="pd-k">Mã phiếu</div>
+            <div className="pd-v">{p.code || `#${p.id}`}</div>
           </div>
 
-          <div style={styles.kv}>
-            <div style={styles.k}>Nhà cung cấp</div>
-            <div style={styles.v}>
+          <div className="pd-kv">
+            <div className="pd-k">Nhà cung cấp</div>
+            <div className="pd-v">
               {/* backend currently only has supplierId; keep data intact */}
               <a
                 href="#"
-                style={styles.vLink}
+                className="pd-v-link"
                 onClick={(e) => e.preventDefault()}
                 title="Supplier (UI only)"
               >
@@ -480,18 +263,18 @@ export default function PurchaseDetailPage() {
             </div>
           </div>
 
-          <div style={styles.kv}>
-            <div style={styles.k}>Ngày giao dự kiến</div>
-            <div style={styles.v}>{p.expectedDelivery || "—"}</div>
+          <div className="pd-kv">
+            <div className="pd-k">Ngày giao dự kiến</div>
+            <div className="pd-v">{p.expectedDelivery || "—"}</div>
           </div>
 
-          <div style={styles.kv}>
-            <div style={styles.k}>Tổng tiền</div>
-            <div style={styles.bigAmount}>{formatTotal(p.total)} VND</div>
+          <div className="pd-kv">
+            <div className="pd-k">Tổng tiền</div>
+            <div className="pd-big-amount">{formatTotal(p.total)} VND</div>
           </div>
         </div>
 
-        <div style={styles.responsiveNote}>{/* UI-only hint like mock */}</div>
+        <div className="pd-responsive-note">{/* UI-only hint like mock */}</div>
       </section>
 
       {/* Items + Receive (reuse existing working components; only wrap in layout) */}

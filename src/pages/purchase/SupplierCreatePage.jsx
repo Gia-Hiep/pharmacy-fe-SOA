@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { supplierApi } from "../../api/supplierApi";
 import { useNavigate } from "react-router-dom";
+import "../../assets/styles/purchase.css";
 
 export default function SupplierCreatePage() {
   const nav = useNavigate();
@@ -31,305 +32,112 @@ export default function SupplierCreatePage() {
     }
   };
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "22px 14px 40px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      crumb: {
-        color: "#94A3B8",
-        fontWeight: 800,
-        fontSize: 14,
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        marginBottom: 10,
-      },
-      crumbLink: { color: "#64748B", fontWeight: 900 },
-      crumbActive: { color: "#0F172A", fontWeight: 950 },
-
-      title: {
-        margin: "0 0 6px",
-        fontSize: 34,
-        fontWeight: 950,
-        letterSpacing: "-0.02em",
-      },
-      subTitle: {
-        margin: "0 0 18px",
-        color: "#64748B",
-        fontWeight: 800,
-      },
-
-      alerts: { marginBottom: 12, display: "grid", gap: 10 },
-      alertErr: {
-        color: "#991B1B",
-        background: "#FEF2F2",
-        border: "1px solid #FECACA",
-        padding: "10px 12px",
-        borderRadius: 12,
-        fontWeight: 900,
-      },
-      alertOk: {
-        color: "#166534",
-        background: "#ECFDF5",
-        border: "1px solid #BBF7D0",
-        padding: "10px 12px",
-        borderRadius: 12,
-        fontWeight: 900,
-      },
-
-      card: {
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        borderRadius: 14,
-        boxShadow: "0 10px 30px rgba(15, 23, 42, 0.06)",
-        overflow: "hidden",
-      },
-
-      section: { padding: 18 },
-      divider: { height: 1, background: "#EEF2F7" },
-
-      sectionTitleRow: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        paddingBottom: 12,
-      },
-      sectionIconWrap: {
-        width: 28,
-        height: 28,
-        borderRadius: 999,
-        background: "#EAF2FF",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "#165DEC",
-        flex: "0 0 auto",
-      },
-      sectionTitle: {
-        margin: 0,
-        fontSize: 18,
-        fontWeight: 950,
-        letterSpacing: "-0.01em",
-      },
-
-      grid2: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 18,
-      },
-      grid1: { display: "grid", gridTemplateColumns: "1fr", gap: 18 },
-
-      field: { display: "grid", gap: 8 },
-      label: { fontSize: 14, fontWeight: 900, color: "#0F172A" },
-      req: { color: "#EF4444", marginLeft: 6 },
-
-      controlWrap: { position: "relative" },
-      leftIcon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-        width: 18,
-        height: 18,
-        pointerEvents: "none",
-      },
-
-      input: {
-        height: 44,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        padding: "0 12px",
-        outline: "none",
-        fontSize: 14.5,
-        color: "#0F172A",
-      },
-      inputWithIcon: {
-        paddingLeft: 40,
-      },
-      helper: { color: "#94A3B8", fontWeight: 800, fontSize: 13 },
-
-      textarea: {
-        minHeight: 120,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        padding: "10px 12px",
-        outline: "none",
-        fontSize: 14.5,
-        color: "#0F172A",
-        resize: "vertical",
-      },
-
-      actions: {
-        display: "flex",
-        justifyContent: "flex-end",
-        gap: 10,
-        padding: 16,
-        background: "#F8FAFC",
-        borderTop: "1px solid #EEF2F7",
-      },
-      btn: {
-        height: 44,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 950,
-        cursor: "pointer",
-      },
-      primary: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 12,
-        border: "1px solid rgba(15, 23, 42, 0.10)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        boxShadow: "0 12px 24px rgba(22, 93, 236, 0.18)",
-      },
-
-      // responsive without media queries (simple)
-      responsiveStack: {
-        display: "block",
-      },
-    }),
-    []
-  );
-
   const onChange = (k) => (e) => setForm({ ...form, [k]: e.target.value });
 
   return (
-    <div style={styles.page}>
+    <div className="pur-page">
       {/* Breadcrumb */}
-      <div style={styles.crumb}>
-        <span style={styles.crumbLink}>Trang chủ</span>
-        <span>/</span>
-        <span style={styles.crumbLink}>Nhập hàng</span>
-        <span>/</span>
-        <span style={styles.crumbLink}>Nhà cung cấp</span>
-        <span>/</span>
-        <span style={styles.crumbActive}>Thêm mới</span>
+      <div className="pur-breadcrumb">
+        <span className="pur-crumb-link">Trang chủ</span>
+        <span className="pur-crumb-sep">/</span>
+        <span className="pur-crumb-link">Nhập hàng</span>
+        <span className="pur-crumb-sep">/</span>
+        <span className="pur-crumb-link">Nhà cung cấp</span>
+        <span className="pur-crumb-sep">/</span>
+        <span className="pur-crumb-current">Thêm mới</span>
       </div>
 
-      <h1 style={styles.title}>Thêm nhà cung cấp</h1>
-      <p style={styles.subTitle}>
+      <h1 className="sc-title">Thêm nhà cung cấp</h1>
+      <p className="sc-subtitle">
         Tạo hồ sơ nhà cung cấp mới vào hệ thống quản lý.
       </p>
 
       {(err || msg) && (
-        <div style={styles.alerts}>
-          {err && <div style={styles.alertErr}>{err}</div>}
-          {msg && <div style={styles.alertOk}>{msg}</div>}
+        <div className="sc-alerts">
+          {err && <div className="sc-alert-err">{err}</div>}
+          {msg && <div className="sc-alert-ok">{msg}</div>}
         </div>
       )}
 
       <form onSubmit={submit}>
-        <div style={styles.card}>
+        <div className="sc-card">
           {/* Thông tin chung */}
-          <div style={styles.section}>
-            <div style={styles.sectionTitleRow}>
-              <span style={styles.sectionIconWrap} aria-hidden="true">
+          <div className="sc-section">
+            <div className="sc-section-head">
+              <span className="sc-icon-wrap" aria-hidden="true">
                 <InfoIcon />
               </span>
-              <h3 style={styles.sectionTitle}>Thông tin chung</h3>
+              <h3 className="sc-section-title">Thông tin chung</h3>
             </div>
 
-            <div
-              style={{
-                ...styles.grid2,
-                ...(window?.innerWidth && window.innerWidth < 860
-                  ? styles.responsiveStack
-                  : null),
-              }}
-            >
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Mã nhà cung cấp<span style={styles.req}>*</span>
+            <div className="sc-grid2">
+              <div className="sc-field">
+                <label className="sc-label">
+                  Mã nhà cung cấp<span className="sc-req">*</span>
                 </label>
                 <input
                   value={form.code}
                   onChange={onChange("code")}
                   placeholder="VD: NCC001"
-                  style={styles.input}
+                  className="sc-input"
                 />
-                <div style={styles.helper}>
+                <div className="sc-helper">
                   Mã định danh duy nhất trong hệ thống.
                 </div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>
-                  Tên nhà cung cấp<span style={styles.req}>*</span>
+              <div className="sc-field">
+                <label className="sc-label">
+                  Tên nhà cung cấp<span className="sc-req">*</span>
                 </label>
                 <input
                   value={form.name}
                   onChange={onChange("name")}
                   placeholder="VD: Công ty Dược phẩm ABC"
-                  style={styles.input}
+                  className="sc-input"
                 />
               </div>
             </div>
           </div>
 
-          <div style={styles.divider} />
+          <div className="sc-divider" />
 
           {/* Thông tin liên hệ */}
-          <div style={styles.section}>
-            <div style={styles.sectionTitleRow}>
-              <span style={styles.sectionIconWrap} aria-hidden="true">
+          <div className="sc-section">
+            <div className="sc-section-head">
+              <span className="sc-icon-wrap" aria-hidden="true">
                 <ContactIcon />
               </span>
-              <h3 style={styles.sectionTitle}>Thông tin liên hệ</h3>
+              <h3 className="sc-section-title">Thông tin liên hệ</h3>
             </div>
 
-            <div
-              style={{
-                ...styles.grid2,
-                ...(window?.innerWidth && window.innerWidth < 860
-                  ? styles.responsiveStack
-                  : null),
-              }}
-            >
-              <div style={styles.field}>
-                <label style={styles.label}>Người liên hệ</label>
-                <div style={styles.controlWrap}>
-                  <span style={styles.leftIcon} aria-hidden="true">
+            <div className="sc-grid2">
+              <div className="sc-field">
+                <label className="sc-label">Người liên hệ</label>
+                <div className="sc-control-wrap">
+                  <span className="sc-input-icon" aria-hidden="true">
                     <UserIcon />
                   </span>
                   <input
                     value={form.contactPerson}
                     onChange={onChange("contactPerson")}
                     placeholder="Tên người đại diện"
-                    style={{ ...styles.input, ...styles.inputWithIcon }}
+                    className="sc-input has-icon"
                   />
                 </div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Số điện thoại</label>
-                <div style={styles.controlWrap}>
-                  <span style={styles.leftIcon} aria-hidden="true">
+              <div className="sc-field">
+                <label className="sc-label">Số điện thoại</label>
+                <div className="sc-control-wrap">
+                  <span className="sc-input-icon" aria-hidden="true">
                     <PhoneIcon />
                   </span>
                   <input
                     value={form.phone}
                     onChange={onChange("phone")}
                     placeholder="VD: 0912345678"
-                    style={{ ...styles.input, ...styles.inputWithIcon }}
+                    className="sc-input has-icon"
                   />
                 </div>
               </div>
@@ -337,67 +145,67 @@ export default function SupplierCreatePage() {
 
             <div style={{ height: 14 }} />
 
-            <div style={styles.grid1}>
-              <div style={styles.field}>
-                <label style={styles.label}>Email</label>
-                <div style={styles.controlWrap}>
-                  <span style={styles.leftIcon} aria-hidden="true">
+            <div className="sc-grid1">
+              <div className="sc-field">
+                <label className="sc-label">Email</label>
+                <div className="sc-control-wrap">
+                  <span className="sc-input-icon" aria-hidden="true">
                     <MailIcon />
                   </span>
                   <input
                     value={form.email}
                     onChange={onChange("email")}
                     placeholder="contact@example.com"
-                    style={{ ...styles.input, ...styles.inputWithIcon }}
+                    className="sc-input has-icon"
                   />
                 </div>
               </div>
 
-              <div style={styles.field}>
-                <label style={styles.label}>Địa chỉ</label>
-                <div style={styles.controlWrap}>
-                  <span style={styles.leftIcon} aria-hidden="true">
+              <div className="sc-field">
+                <label className="sc-label">Địa chỉ</label>
+                <div className="sc-control-wrap">
+                  <span className="sc-input-icon" aria-hidden="true">
                     <PinIcon />
                   </span>
                   <input
                     value={form.address}
                     onChange={onChange("address")}
                     placeholder="Số nhà, Tên đường, Quận/Huyện, Tỉnh/Thành phố"
-                    style={{ ...styles.input, ...styles.inputWithIcon }}
+                    className="sc-input has-icon"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          <div style={styles.divider} />
+          <div className="sc-divider" />
 
           {/* Ghi chú */}
-          <div style={styles.section}>
-            <div style={styles.sectionTitleRow}>
-              <span style={styles.sectionIconWrap} aria-hidden="true">
+          <div className="sc-section">
+            <div className="sc-section-head">
+              <span className="sc-icon-wrap" aria-hidden="true">
                 <NoteIcon />
               </span>
-              <h3 style={styles.sectionTitle}>Ghi chú</h3>
+              <h3 className="sc-section-title">Ghi chú</h3>
             </div>
 
-            <div style={styles.field}>
-              <label style={styles.label}>Ghi chú thêm</label>
+            <div className="sc-field">
+              <label className="sc-label">Ghi chú thêm</label>
               <textarea
                 value={form.notes}
                 onChange={onChange("notes")}
                 placeholder="Nhập ghi chú về nhà cung cấp này..."
-                style={styles.textarea}
+                className="sc-textarea"
               />
             </div>
           </div>
 
           {/* Actions */}
-          <div style={styles.actions}>
-            <button type="button" style={styles.btn} onClick={() => nav(-1)}>
+          <div className="sc-actions">
+            <button type="button" className="sc-btn" onClick={() => nav(-1)}>
               Quay lại
             </button>
-            <button type="submit" style={styles.primary}>
+            <button type="submit" className="sc-btn-primary">
               <PlusIcon />
               Tạo nhà cung cấp
             </button>

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { adminApi } from "../../api/adminApi";
 import { notifySuccess, notifyError } from "../../components/notify";
+import "../../assets/styles/admin.css";
 
 export default function UserRolesPage() {
   const { id } = useParams();
@@ -47,326 +48,6 @@ export default function UserRolesPage() {
       );
     }
   };
-
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "22px 18px 52px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      // breadcrumb row
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 700,
-        marginBottom: 10,
-      },
-      sep: { color: "#CBD5E1" },
-
-      // header
-      headerRow: {
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 16,
-      },
-      h1: {
-        margin: 0,
-        fontSize: 36,
-        fontWeight: 950,
-        letterSpacing: "-0.03em",
-        color: "#0B1220",
-      },
-      sub: {
-        marginTop: 8,
-        color: "#64748B",
-        fontSize: 16,
-        fontWeight: 650,
-      },
-      headerActions: { display: "flex", gap: 12, alignItems: "center" },
-      btn: {
-        height: 40,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-        textDecoration: "none",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        whiteSpace: "nowrap",
-      },
-      btnPrimary: {
-        height: 40,
-        padding: "0 16px",
-        borderRadius: 10,
-        border: "1px solid rgba(37, 99, 235, 0.22)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        boxShadow: "0 10px 24px rgba(22, 93, 236, 0.18)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        whiteSpace: "nowrap",
-      },
-
-      // main grid
-      grid: {
-        display: "grid",
-        gridTemplateColumns: "1.55fr 0.85fr",
-        gap: 18,
-        alignItems: "start",
-      },
-
-      // user info card
-      userCard: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        padding: 18,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 16,
-      },
-      userLeft: { display: "flex", alignItems: "center", gap: 16, minWidth: 0 },
-      avatar: {
-        width: 64,
-        height: 64,
-        borderRadius: 999,
-        background: "#FFFFFF",
-        border: "1px solid #E2E8F0",
-        boxShadow: "0 8px 18px rgba(15, 23, 42, 0.08)",
-        display: "grid",
-        placeItems: "center",
-        overflow: "hidden",
-        flex: "0 0 auto",
-      },
-      avatarInner: {
-        width: 56,
-        height: 56,
-        borderRadius: 999,
-        background: "rgba(37, 99, 235, 0.10)",
-        border: "1px solid rgba(37, 99, 235, 0.16)",
-        display: "grid",
-        placeItems: "center",
-        color: "#165DEC",
-        fontWeight: 950,
-        fontSize: 18,
-      },
-      userNameRow: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        flexWrap: "wrap",
-      },
-      userName: {
-        margin: 0,
-        fontSize: 20,
-        fontWeight: 950,
-        color: "#0B1220",
-      },
-      statusPill: {
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "5px 10px",
-        borderRadius: 999,
-        background: "rgba(34, 197, 94, 0.12)",
-        border: "1px solid rgba(34, 197, 94, 0.18)",
-        color: "#16A34A",
-        fontSize: 12,
-        fontWeight: 950,
-        whiteSpace: "nowrap",
-      },
-      statusPillOff: {
-        background: "rgba(239, 68, 68, 0.10)",
-        border: "1px solid rgba(239, 68, 68, 0.18)",
-        color: "#DC2626",
-      },
-      userMeta: {
-        marginTop: 6,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 750,
-        display: "flex",
-        flexWrap: "wrap",
-        gap: 10,
-        alignItems: "center",
-      },
-      metaDot: { color: "#CBD5E1" },
-
-      // role list
-      sectionLabel: {
-        margin: "10px 0 10px",
-        fontSize: 13,
-        fontWeight: 950,
-        letterSpacing: "0.06em",
-        color: "#0F172A",
-      },
-      roleStack: { display: "grid", gap: 14 },
-
-      roleCard: (checked, danger) => ({
-        position: "relative",
-        background: danger ? "rgba(239, 68, 68, 0.05)" : "#FFFFFF",
-        border: checked
-          ? "2px solid #165DEC"
-          : danger
-          ? "1px solid rgba(239, 68, 68, 0.35)"
-          : "1px solid #E6EDF7",
-        borderRadius: 12,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        padding: 16,
-        display: "grid",
-        gridTemplateColumns: "32px 1fr auto",
-        gap: 12,
-        alignItems: "start",
-      }),
-      checkbox: {
-        width: 18,
-        height: 18,
-        borderRadius: 4,
-        marginTop: 2,
-      },
-      roleTitle: {
-        margin: 0,
-        fontSize: 16,
-        fontWeight: 950,
-        color: "#0B1220",
-      },
-      roleDesc: (danger) => ({
-        margin: "6px 0 0",
-        color: danger ? "#DC2626" : "#64748B",
-        fontSize: 13,
-        fontWeight: 700,
-        lineHeight: 1.45,
-      }),
-      chips: { marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap" },
-      chip: {
-        padding: "6px 10px",
-        borderRadius: 9,
-        border: "1px solid #E2E8F0",
-        background: "#F8FAFC",
-        color: "#0F172A",
-        fontSize: 12,
-        fontWeight: 900,
-      },
-      endIcon: {
-        width: 28,
-        height: 28,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        display: "grid",
-        placeItems: "center",
-        color: "#94A3B8",
-      },
-
-      // summary card
-      summaryCard: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        overflow: "hidden",
-      },
-      summaryHead: {
-        padding: "14px 16px",
-        borderBottom: "1px solid #EEF2F7",
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        fontWeight: 950,
-      },
-      checkBadge: {
-        width: 28,
-        height: 28,
-        borderRadius: 10,
-        background: "rgba(37, 99, 235, 0.10)",
-        border: "1px solid rgba(37, 99, 235, 0.16)",
-        display: "grid",
-        placeItems: "center",
-        color: "#165DEC",
-      },
-      summaryBody: { padding: 16, display: "grid", gap: 12 },
-      kv: {
-        display: "grid",
-        gridTemplateColumns: "140px 1fr",
-        gap: 10,
-        alignItems: "center",
-        fontSize: 14,
-      },
-      k: { color: "#64748B", fontWeight: 800 },
-      v: { color: "#0F172A", fontWeight: 900 },
-      divider: { height: 1, background: "#EEF2F7", margin: "2px 0" },
-      subLabel: {
-        fontSize: 12,
-        fontWeight: 950,
-        letterSpacing: "0.12em",
-        color: "#94A3B8",
-      },
-      permList: { display: "grid", gap: 10, marginTop: 6 },
-      permItem: (ok) => ({
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: ok ? "#0F172A" : "#94A3B8",
-        textDecoration: ok ? "none" : "line-through",
-        fontWeight: 800,
-        fontSize: 14,
-      }),
-      applyBtn: {
-        marginTop: 10,
-        height: 42,
-        borderRadius: 10,
-        border: "1px solid rgba(15, 23, 42, 0.14)",
-        background: "#0F172A",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        width: "100%",
-      },
-
-      // info card
-      infoCard: {
-        marginTop: 18,
-        background: "rgba(37, 99, 235, 0.06)",
-        border: "1px solid rgba(37, 99, 235, 0.16)",
-        borderRadius: 14,
-        padding: 16,
-        color: "#1D4ED8",
-      },
-      infoTitle: { display: "flex", alignItems: "center", gap: 10, fontWeight: 950 },
-      infoText: {
-        marginTop: 10,
-        color: "#1E3A8A",
-        fontWeight: 750,
-        lineHeight: 1.55,
-      },
-
-      responsiveCss: `
-        @media (max-width: 980px) {
-          .__ur_grid { grid-template-columns: 1fr !important; }
-        }
-      `,
-    }),
-    []
-  );
 
   const initials = (x) => {
     const raw = (x?.fullName || x?.username || "").trim();
@@ -422,7 +103,7 @@ export default function UserRolesPage() {
         ),
       };
 
-    if (c.includes("cash") || c.includes("bill") || c.includes("pos"))
+    if (c.includes("cash"))
       return {
         title: "Thu ngân & Thanh toán",
         desc: "Quyền truy cập giới hạn, tập trung vào POS, tạo hóa đơn và báo cáo bán hàng hằng ngày.",
@@ -516,42 +197,40 @@ export default function UserRolesPage() {
     ];
   }, [selected]);
 
-  if (loading) return <div style={{ padding: 20 }}>Đang tải...</div>;
+  if (loading) return <div className="ad-loading">Đang tải...</div>;
   if (!u)
     return (
-      <div style={{ color: "crimson", padding: 20 }}>
+      <div className="ad-empty" style={{ color: "crimson" }}>
         Không tìm thấy người dùng
       </div>
     );
 
   return (
-    <div style={styles.page}>
-      <style>{styles.responsiveCss}</style>
-
+    <div className="ad-page" style={{ maxWidth: 1120 }}>
       {/* Breadcrumb */}
-      <div style={styles.breadcrumb} aria-label="Điều hướng">
+      <div className="ad-breadcrumb" aria-label="Điều hướng">
         <span>Quản lý nhân sự</span>
-        <span style={styles.sep}>›</span>
+        <span style={{ color: "#CBD5E1" }}>›</span>
         <span>{u.fullName || u.username}</span>
-        <span style={styles.sep}>›</span>
+        <span style={{ color: "#CBD5E1" }}>›</span>
         <span style={{ color: "#0F172A" }}>Gán vai trò</span>
       </div>
 
       {/* Header */}
-      <div style={styles.headerRow}>
+      <div className="ad-header">
         <div>
-          <h1 style={styles.h1}>Thiết lập vai trò &amp; phân quyền</h1>
-          <div style={styles.sub}>
+          <h1 className="ad-h1">Thiết lập vai trò &amp; phân quyền</h1>
+          <div className="ad-sub">
             Quản lý mức truy cập và quyền bảo mật cho người dùng này.
           </div>
         </div>
 
-        <div style={styles.headerActions}>
-          <Link to={`/admin/users/${id}`} style={styles.btn}>
+        <div className="ad-actions">
+          <Link to={`/admin/users/${id}`} className="ad-btn">
             Hủy
           </Link>
-          <button type="button" style={styles.btnPrimary} onClick={save}>
-            <span aria-hidden="true">
+          <button type="button" className="ad-btn-primary" onClick={save}>
+            <span aria-hidden="true" style={{ marginRight: 6 }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                 <path
                   d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2Z"
@@ -579,52 +258,37 @@ export default function UserRolesPage() {
       </div>
 
       {/* Main grid */}
-      <div style={styles.grid} className="__ur_grid">
+      <div className="ad-main-grid">
         {/* Left column */}
         <div>
           {/* User card */}
-          <section style={styles.userCard} aria-label="Tóm tắt người dùng">
-            <div style={styles.userLeft}>
-              <div style={styles.avatar} aria-hidden="true">
-                <div style={styles.avatarInner}>{initials(u)}</div>
+          <section className="ad-hero-card" aria-label="Tóm tắt người dùng"
+            style={{ marginBottom: 16 }}
+          >
+            <div className="ad-hero-left">
+              <div className="ad-hero-avatar" aria-hidden="true">
+                <div className="ad-hero-avatar-inner">{initials(u)}</div>
               </div>
 
               <div style={{ minWidth: 0 }}>
-                <div style={styles.userNameRow}>
-                  <h2 style={styles.userName}>{u.fullName || u.username}</h2>
-                  <span
-                    style={{
-                      ...styles.statusPill,
-                      ...(u.active ? null : styles.statusPillOff),
-                    }}
-                  >
+                <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+                  <h2 className="ad-hero-name" style={{ fontSize: 20 }}>{u.fullName || u.username}</h2>
+                  <span className={`ad-status-pill ${u.active ? "ad-status-active" : "ad-status-disabled"}`}>
+                    <span className={`ad-dot ${u.active ? "ad-dot-active" : "ad-dot-disabled"}`} />
                     {u.active ? "Đang hoạt động" : "Đã vô hiệu hóa"}
                   </span>
                 </div>
 
-                <div style={styles.userMeta}>
+                <div className="ad-hero-meta">
                   <span style={{ fontWeight: 850 }}>{(u.roles || [])[0] || "—"}</span>
-                  <span style={styles.metaDot}>•</span>
+                  <span style={{ color: "#CBD5E1" }}>•</span>
                   <span>ID: {u.id}</span>
                 </div>
 
                 <div style={{ marginTop: 10, display: "flex", gap: 10, flexWrap: "wrap" }}>
                   {u.email && (
-                    <span
-                      style={{
-                        padding: "6px 10px",
-                        borderRadius: 999,
-                        background: "#F8FAFC",
-                        border: "1px solid #E2E8F0",
-                        color: "#64748B",
-                        fontWeight: 800,
-                        fontSize: 13,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <span className="ad-link-chip" style={{ cursor: "default", background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ marginRight: 6, verticalAlign: -3 }}>
                         <path
                           d="M4 4h16v16H4V4Z"
                           stroke="#64748B"
@@ -642,22 +306,9 @@ export default function UserRolesPage() {
                     </span>
                   )}
                   {u.phone && (
-                    <span
-                      style={{
-                        padding: "6px 10px",
-                        borderRadius: 999,
-                        background: "#F8FAFC",
-                        border: "1px solid #E2E8F0",
-                        color: "#64748B",
-                        fontWeight: 800,
-                        fontSize: 13,
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 8,
-                      }}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <path
+                   <span className="ad-link-chip" style={{ cursor: "default", background: "#F8FAFC", border: "1px solid #E2E8F0" }}>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ marginRight: 6, verticalAlign: -3 }}>
+                         <path
                           d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.15 10.8 19.8 19.8 0 0 1 .08 2.18 2 2 0 0 1 2.06 0h3a2 2 0 0 1 2 1.72c.12.86.3 1.7.54 2.5a2 2 0 0 1-.45 2.11L6.1 7.39a16 16 0 0 0 10.51 10.51l1.06-1.05a2 2 0 0 1 2.11-.45c.8.24 1.64.42 2.5.54A2 2 0 0 1 22 16.92Z"
                           stroke="#64748B"
                           strokeWidth="1.5"
@@ -675,7 +326,6 @@ export default function UserRolesPage() {
               <div style={{ fontSize: 12, letterSpacing: "0.12em" }}>
                 ĐĂNG NHẬP GẦN NHẤT
               </div>
-              {/* placeholder UI-only */}
               <div style={{ marginTop: 6, color: "#0F172A", fontWeight: 950 }}>
                 Hôm nay, 09:42
               </div>
@@ -683,10 +333,12 @@ export default function UserRolesPage() {
             </div>
           </section>
 
-          <div style={styles.sectionLabel}>DANH SÁCH VAI TRÒ</div>
+          <div style={{ margin: "10px 0 10px", fontSize: 13, fontWeight: 950, letterSpacing: "0.06em", color: "#0F172A" }}>
+            DANH SÁCH VAI TRÒ
+          </div>
 
           {/* Role cards */}
-          <div style={styles.roleStack}>
+          <div className="ad-role-stack">
             {roles.map((r) => {
               const checked = selected.includes(r.code);
               const meta = guessRoleDesc(r.code);
@@ -694,61 +346,62 @@ export default function UserRolesPage() {
               return (
                 <div
                   key={r.id}
-                  style={styles.roleCard(checked, meta.danger)}
+                  className={`ad-role-card ${checked ? "ad-role-card-selected" : ""}`}
+                  style={{
+                     background: meta.danger ? "rgba(239, 68, 68, 0.05)" : undefined,
+                     borderColor: meta.danger ? (checked ? "#0F172A" : "rgba(239, 68, 68, 0.35)") : undefined
+                  }}
                   aria-label={`Vai trò ${r.code}`}
                 >
-                  <input
-                    type="checkbox"
-                    checked={checked}
-                    onChange={() => toggle(r.code)}
-                    style={styles.checkbox}
-                  />
+                  <div className="ad-role-stack-card">
+                     <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggle(r.code)}
+                      style={{ width: 18, height: 18, borderRadius: 4, marginTop: 2 }}
+                    />
 
-                  <div>
-                    <h3
+                    <div>
+                      <h3
+                        className="ad-role-name"
+                        style={{ color: meta.danger ? "#DC2626" : undefined }}
+                      >
+                        {meta.title}
+                      </h3>
+                      <p className="ad-role-desc" style={{ color: meta.danger ? "#DC2626" : undefined }}>
+                        {meta.desc}
+                      </p>
+
+                      {meta.chips && meta.chips.length > 0 && (
+                        <div className="ad-role-chips" aria-label="Tính năng vai trò">
+                          {meta.chips.map((t) => (
+                            <span key={t} className="ad-chip">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div
                       style={{
-                        ...styles.roleTitle,
-                        color: meta.danger ? "#DC2626" : styles.roleTitle.color,
+                        width: 28,
+                        height: 28,
+                        borderRadius: 10,
+                        border: "1px solid #E2E8F0",
+                        background: "#FFFFFF",
+                        display: "grid",
+                        placeItems: "center",
+                        color: meta.danger ? "#DC2626" : "#94A3B8",
+                         borderColor: meta.danger ? "rgba(239, 68, 68, 0.25)" : undefined
                       }}
+                      aria-hidden="true"
                     >
-                      {meta.title}
-                    </h3>
-                    <p style={styles.roleDesc(meta.danger)}>{meta.desc}</p>
-
-                    {meta.chips && meta.chips.length > 0 && (
-                      <div style={styles.chips} aria-label="Tính năng vai trò">
-                        {meta.chips.map((t) => (
-                          <span key={t} style={styles.chip}>
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
+                      {meta.icon}
+                    </div>
                   </div>
 
-                  <div
-                    style={{
-                      ...styles.endIcon,
-                      borderColor: meta.danger
-                        ? "rgba(239, 68, 68, 0.25)"
-                        : styles.endIcon.border,
-                      color: meta.danger ? "#DC2626" : styles.endIcon.color,
-                    }}
-                    aria-hidden="true"
-                  >
-                    {meta.icon}
-                  </div>
-
-                  {/* full-card click target (keeps same toggle logic) */}
-                  <label
-                    style={{
-                      position: "absolute",
-                      inset: 0,
-                      cursor: "pointer",
-                      borderRadius: 12,
-                    }}
-                    aria-label={`Bật/tắt vai trò ${r.code}`}
-                  >
+                  <label className="ad-click-cover" aria-label={`Bật/tắt vai trò ${r.code}`}>
                     <input
                       type="checkbox"
                       checked={checked}
@@ -771,9 +424,21 @@ export default function UserRolesPage() {
 
         {/* Right column: Summary */}
         <aside>
-          <section style={styles.summaryCard} aria-label="Tóm tắt">
-            <div style={styles.summaryHead}>
-              <div style={styles.checkBadge} aria-hidden="true">
+          <section className="ad-summary-card" aria-label="Tóm tắt">
+            <div className="ad-summary-head">
+              <div
+                style={{
+                  width: 28,
+                  height: 28,
+                  borderRadius: 10,
+                  background: "rgba(37, 99, 235, 0.10)",
+                  border: "1px solid rgba(37, 99, 235, 0.16)",
+                  display: "grid",
+                  placeItems: "center",
+                  color: "#165DEC",
+                }}
+                aria-hidden="true"
+              >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="m20 6-11 11-5-5"
@@ -787,88 +452,62 @@ export default function UserRolesPage() {
               Tóm tắt
             </div>
 
-            <div style={styles.summaryBody}>
-              <div style={styles.kv}>
-                <div style={styles.k}>Người dùng:</div>
-                <div style={styles.v}>{u.fullName || u.username}</div>
+            <div style={{ padding: 16, display: "grid", gap: 12 }}>
+              <div className="ad-key-val">
+                <div className="ad-k">Người dùng:</div>
+                <div className="ad-v">{u.fullName || u.username}</div>
               </div>
-              <div style={styles.kv}>
-                <div style={styles.k}>Bộ phận:</div>
-                <div style={styles.v}>—</div>
+              <div className="ad-key-val">
+                <div className="ad-k">Bộ phận:</div>
+                <div className="ad-v">—</div>
               </div>
 
-              <div style={styles.divider} />
+              <div className="ad-section-div" style={{ margin: "2px 0" }} />
 
-              <div style={styles.subLabel}>QUYỀN HIỆU LỰC</div>
-              <div style={styles.permList}>
-                {effectivePermissions.map((p) => (
-                  <div key={p.text} style={styles.permItem(p.ok)}>
-                    <span
-                      aria-hidden="true"
-                      style={{ color: p.ok ? "#16A34A" : "#CBD5E1" }}
-                    >
+              <div style={{ fontSize: 12, fontWeight: 950, letterSpacing: "0.12em", color: "#94A3B8" }}>
+                QUYỀN TRUY CẬP DỰ KIẾN
+              </div>
+
+              <div style={{ display: "grid", gap: 10, marginTop: 6 }}>
+                {effectivePermissions.map((p, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 10,
+                      color: p.ok ? "#0F172A" : "#94A3B8",
+                      textDecoration: p.ok ? "none" : "line-through",
+                      fontWeight: 800,
+                      fontSize: 14,
+                    }}
+                  >
+                   <span aria-hidden="true" style={{ width: 16, height: 16, display: "grid", placeItems: "center" }}>
                       {p.ok ? (
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                          <path
-                            d="m20 6-11 11-5-5"
-                            stroke="currentColor"
-                            strokeWidth="2.6"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                          />
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+                          <path d="M20 6 9 17l-5-5" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       ) : (
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                          <path
-                            d="M6 6l12 12M18 6 6 18"
-                            stroke="currentColor"
-                            strokeWidth="2.6"
-                            strokeLinecap="round"
-                          />
-                        </svg>
+                         <span style={{ width: 4, height: 4, borderRadius: 999, background: "currentColor" }} />
                       )}
                     </span>
                     {p.text}
                   </div>
                 ))}
-              </div>
-
-              {/* Keep existing behavior: save() persists changes */}
-              <button type="button" style={styles.applyBtn} onClick={save}>
-                Áp dụng thay đổi
-              </button>
+            </div>
             </div>
           </section>
 
-          <section style={styles.infoCard} aria-label="Phân cấp vai trò">
-            <div style={styles.infoTitle}>
-              <span aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                  />
-                  <path
-                    d="M12 10v6"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                  <path
-                    d="M12 7h.01"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                  />
+          <section className="ad-info-card" style={{ marginTop: 18, background: "rgba(37, 99, 235, 0.06)", border: "1px solid rgba(37, 99, 235, 0.16)", borderRadius: 14, padding: 16, color: "#1D4ED8" }}>
+             <div style={{ display: "flex", alignItems: "center", gap: 10, fontWeight: 950 }}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
-              </span>
-              Phân cấp vai trò
-            </div>
-            <div style={styles.infoText}>
-              Gán nhiều vai trò sẽ cộng dồn quyền của tất cả vai trò đã chọn. Vai trò có quyền
-              cao hơn có thể ghi đè các hạn chế của vai trò thấp hơn.
-            </div>
+                Bảo mật & Kiểm toán
+             </div>
+             <div style={{ marginTop: 10, color: "#1E3A8A", fontWeight: 750, lineHeight: 1.55 }}>
+                Tất cả các thay đổi phân quyền sẽ được ghi lại trong nhật ký hệ thống. Vui lòng kiểm tra kỹ trước khi cấp quyền Quản trị viên.
+             </div>
           </section>
         </aside>
       </div>

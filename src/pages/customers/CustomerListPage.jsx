@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { customerApi } from "../../api/customerApi";
+import "../../assets/styles/customer.css";
 
 export default function CustomerListPage() {
   const nav = useNavigate();
@@ -14,266 +15,6 @@ export default function CustomerListPage() {
       .catch((e) => setErr(e.message || "Tải danh sách khách hàng thất bại"));
   }, []);
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "20px 18px 44px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 700,
-        marginBottom: 8,
-      },
-      sep: { color: "#CBD5E1" },
-
-      headerRow: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 14,
-        marginBottom: 16,
-      },
-      title: {
-        margin: 0,
-        fontSize: 44,
-        fontWeight: 950,
-        letterSpacing: "-0.03em",
-        color: "#0B1220",
-      },
-
-      addBtn: {
-        height: 44,
-        padding: "0 16px",
-        borderRadius: 10,
-        border: "1px solid rgba(22, 93, 236, 0.18)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        textDecoration: "none",
-        fontWeight: 950,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        boxShadow: "0 12px 26px rgba(22, 93, 236, 0.18)",
-        whiteSpace: "nowrap",
-      },
-
-      card: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 1px 0 rgba(16,24,40,0.02)",
-        overflow: "hidden",
-      },
-
-      toolbar: {
-        padding: 14,
-        borderBottom: "1px solid #EEF2F7",
-        background: "#F8FAFC",
-      },
-      toolbarInner: {
-        display: "grid",
-        gridTemplateColumns: "1fr 260px",
-        gap: 12,
-        alignItems: "center",
-      },
-      searchWrap: {
-        height: 46,
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#F8FAFC",
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "0 12px",
-      },
-      searchIcon: { color: "#94A3B8", display: "grid", placeItems: "center" },
-      searchInput: {
-        width: "100%",
-        border: "none",
-        outline: "none",
-        background: "transparent",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-      },
-      dropdown: {
-        height: 46,
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        padding: "0 12px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        color: "#0F172A",
-        fontWeight: 850,
-        cursor: "pointer",
-        userSelect: "none",
-      },
-
-      err: { color: "crimson", margin: "10px 14px 0", fontWeight: 750 },
-
-      tableWrap: { overflowX: "auto" },
-      table: { width: "100%", borderCollapse: "collapse" },
-      thead: { background: "#F8FAFC" },
-      th: {
-        textAlign: "left",
-        padding: "14px 16px",
-        borderBottom: "1px solid #E2E8F0",
-        fontSize: 12,
-        letterSpacing: "0.10em",
-        textTransform: "uppercase",
-        color: "#475569",
-        fontWeight: 950,
-        whiteSpace: "nowrap",
-      },
-      tr: { borderBottom: "1px solid #EEF2F7" },
-      td: {
-        padding: "14px 16px",
-        verticalAlign: "middle",
-        color: "#0F172A",
-        fontWeight: 750,
-        fontSize: 14,
-      },
-      idCell: { color: "#0F172A", fontWeight: 900, whiteSpace: "nowrap" },
-
-      nameCell: { display: "flex", alignItems: "center", gap: 12, minWidth: 220 },
-      avatar: (seed) => {
-        const colors = [
-          { bg: "rgba(59,130,246,0.12)", bd: "rgba(59,130,246,0.18)", fg: "#1D4ED8" }, // blue
-          { bg: "rgba(99,102,241,0.12)", bd: "rgba(99,102,241,0.18)", fg: "#4338CA" }, // indigo
-          { bg: "rgba(168,85,247,0.12)", bd: "rgba(168,85,247,0.18)", fg: "#7E22CE" }, // purple
-          { bg: "rgba(20,184,166,0.12)", bd: "rgba(20,184,166,0.18)", fg: "#0F766E" }, // teal
-          { bg: "rgba(244,63,94,0.10)", bd: "rgba(244,63,94,0.18)", fg: "#BE123C" }, // rose
-        ];
-        const idx = Math.abs(seed || 0) % colors.length;
-        const c = colors[idx];
-        return {
-          width: 34,
-          height: 34,
-          borderRadius: 999,
-          background: c.bg,
-          border: `1px solid ${c.bd}`,
-          display: "grid",
-          placeItems: "center",
-          color: c.fg,
-          fontWeight: 950,
-          fontSize: 12,
-          flex: "0 0 auto",
-        };
-      },
-      nameText: { display: "grid", gap: 2 },
-      fullName: { fontWeight: 950, color: "#0B1220" },
-      muted: { color: "#64748B", fontWeight: 750, fontSize: 13 },
-
-      emailLink: {
-        color: "#165DEC",
-        textDecoration: "none",
-        fontWeight: 850,
-      },
-
-      notePill: (type) => {
-        const t = String(type || "").toLowerCase();
-        const danger = t.includes("allergy") || t.includes("pen") || t.includes("sulfa");
-        const warn = t.includes("diab") || t.includes("warning");
-        if (danger) {
-          return {
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "6px 10px",
-            borderRadius: 999,
-            background: "rgba(239, 68, 68, 0.10)",
-            border: "1px solid rgba(239, 68, 68, 0.22)",
-            color: "#DC2626",
-            fontWeight: 900,
-            fontSize: 12,
-            whiteSpace: "nowrap",
-          };
-        }
-        if (warn) {
-          return {
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "6px 10px",
-            borderRadius: 999,
-            background: "rgba(245, 158, 11, 0.14)",
-            border: "1px solid rgba(245, 158, 11, 0.22)",
-            color: "#B45309",
-            fontWeight: 900,
-            fontSize: 12,
-            whiteSpace: "nowrap",
-          };
-        }
-        return {
-          display: "inline-flex",
-          alignItems: "center",
-          padding: "6px 10px",
-          borderRadius: 999,
-          background: "#F1F5F9",
-          border: "1px solid #E2E8F0",
-          color: "#334155",
-          fontWeight: 900,
-          fontSize: 12,
-          whiteSpace: "nowrap",
-        };
-      },
-
-      viewBtn: {
-        height: 34,
-        padding: "0 12px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-      },
-
-      empty: { padding: 18, color: "#64748B", fontWeight: 750 },
-
-      footer: {
-        padding: "14px 16px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 10,
-        background: "#FFFFFF",
-      },
-      footerLeft: { color: "#165DEC", fontWeight: 850 },
-      pager: { display: "flex", gap: 8, alignItems: "center" },
-      pagerBtn: (active) => ({
-        height: 34,
-        minWidth: 34,
-        padding: "0 10px",
-        borderRadius: 8,
-        border: active ? "1px solid rgba(22,93,236,0.22)" : "1px solid #E2E8F0",
-        background: active ? "#165DEC" : "#FFFFFF",
-        color: active ? "#FFFFFF" : "#1E3A8A",
-        fontWeight: 950,
-        cursor: "pointer",
-      }),
-
-      responsive: `
-        @media (max-width: 860px) {
-          .__cust_toolbar { grid-template-columns: 1fr !important; }
-        }
-      `,
-    }),
-    []
-  );
-
   const initials = (name) => {
     const s = String(name || "").trim();
     if (!s) return "CU";
@@ -283,21 +24,92 @@ export default function CustomerListPage() {
     return (a + b).toUpperCase();
   };
 
-  return (
-    <div style={styles.page}>
-      <style>{styles.responsive}</style>
+  const getAvatarStyle = (seed) => {
+    const colors = [
+      { bg: "rgba(59,130,246,0.12)", bd: "rgba(59,130,246,0.18)", fg: "#1D4ED8" }, // blue
+      { bg: "rgba(99,102,241,0.12)", bd: "rgba(99,102,241,0.18)", fg: "#4338CA" }, // indigo
+      { bg: "rgba(168,85,247,0.12)", bd: "rgba(168,85,247,0.18)", fg: "#7E22CE" }, // purple
+      { bg: "rgba(20,184,166,0.12)", bd: "rgba(20,184,166,0.18)", fg: "#0F766E" }, // teal
+      { bg: "rgba(244,63,94,0.10)", bd: "rgba(244,63,94,0.18)", fg: "#BE123C" }, // rose
+    ];
+    const idx = Math.abs(seed || 0) % colors.length;
+    const c = colors[idx];
+    return {
+      width: 34,
+      height: 34,
+      borderRadius: 999,
+      background: c.bg,
+      border: `1px solid ${c.bd}`,
+      display: "grid",
+      placeItems: "center",
+      color: c.fg,
+      fontWeight: 950,
+      fontSize: 12,
+      flex: "0 0 auto",
+    };
+  };
 
+  const getNotePillStyle = (type) => {
+    const t = String(type || "").toLowerCase();
+    const danger = t.includes("allergy") || t.includes("pen") || t.includes("sulfa");
+    const warn = t.includes("diab") || t.includes("warning");
+    if (danger) {
+      return {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "6px 10px",
+        borderRadius: 999,
+        background: "rgba(239, 68, 68, 0.10)",
+        border: "1px solid rgba(239, 68, 68, 0.22)",
+        color: "#DC2626",
+        fontWeight: 900,
+        fontSize: 12,
+        whiteSpace: "nowrap",
+      };
+    }
+    if (warn) {
+      return {
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        padding: "6px 10px",
+        borderRadius: 999,
+        background: "rgba(245, 158, 11, 0.14)",
+        border: "1px solid rgba(245, 158, 11, 0.22)",
+        color: "#B45309",
+        fontWeight: 900,
+        fontSize: 12,
+        whiteSpace: "nowrap",
+      };
+    }
+    return {
+      display: "inline-flex",
+      alignItems: "center",
+      padding: "6px 10px",
+      borderRadius: 999,
+      background: "#F1F5F9",
+      border: "1px solid #E2E8F0",
+      color: "#334155",
+      fontWeight: 900,
+      fontSize: 12,
+      whiteSpace: "nowrap",
+    };
+  };
+
+  return (
+    <div className="cust-page">
       {/* Breadcrumb */}
-      <div style={styles.breadcrumb} aria-label="Breadcrumb">
+      <div className="cust-breadcrumb" aria-label="Breadcrumb">
         <span>Trang chủ</span>
-        <span style={styles.sep}>›</span>
-        <span style={{ color: "#0F172A" }}>Khách hàng</span>
+        <span className="cust-breadcrumb-sep">›</span>
+        <span style={{ color: "var(--slate-900)" }}>Khách hàng</span>
       </div>
 
       {/* Header */}
-      <div style={styles.headerRow}>
-        <h1 style={styles.title}>Khách hàng</h1>
-        <a href="/customers/new" data-discover="true" style={styles.addBtn}>
+      <div className="clist-header-row">
+        <h1 className="clist-title">Khách hàng</h1>
+        <a href="/customers/new" data-discover="true" className="clist-add-btn">
           <span aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <path
@@ -313,12 +125,12 @@ export default function CustomerListPage() {
       </div>
 
       {/* Card */}
-      <section style={styles.card} aria-label="Customers list">
+      <section className="clist-card" aria-label="Customers list">
         {/* Toolbar (UI-only like reference) */}
-        <div style={styles.toolbar}>
-          <div style={styles.toolbarInner} className="__cust_toolbar">
-            <div style={styles.searchWrap} aria-label="Search customers (UI only)">
-              <span style={styles.searchIcon} aria-hidden="true">
+        <div className="clist-toolbar">
+          <div className="clist-toolbar-inner">
+            <div className="clist-search-wrap" aria-label="Search customers (UI only)">
+              <span className="clist-search-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M21 21l-4.3-4.3"
@@ -335,14 +147,14 @@ export default function CustomerListPage() {
               </span>
               <input
                 placeholder="Tìm theo tên, SĐT, hoặc ID..."
-                style={styles.searchInput}
+                className="clist-search-input"
                 disabled
               />
             </div>
 
-            <div style={styles.dropdown} aria-label="Status filter (UI only)">
+            <div className="clist-dropdown" aria-label="Status filter (UI only)">
               <span style={{ display: "inline-flex", alignItems: "center", gap: 10 }}>
-                <span aria-hidden="true" style={{ color: "#94A3B8" }}>
+                <span aria-hidden="true" style={{ color: "var(--slate-400)" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
                       d="M4 6h16M7 12h10M10 18h4"
@@ -354,7 +166,7 @@ export default function CustomerListPage() {
                 </span>
                 Tất cả trạng thái
               </span>
-              <span aria-hidden="true" style={{ color: "#94A3B8" }}>
+              <span aria-hidden="true" style={{ color: "var(--slate-400)" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="m7 10 5 5 5-5"
@@ -368,61 +180,61 @@ export default function CustomerListPage() {
           </div>
         </div>
 
-        {err && <div style={styles.err}>{err}</div>}
+        {err && <div className="clist-err">{err}</div>}
 
         {/* Table */}
-        <div style={styles.tableWrap}>
-          <table style={styles.table}>
-            <thead style={styles.thead}>
+        <div className="clist-table-wrap">
+          <table className="clist-table">
+            <thead className="clist-thead">
               <tr>
-                <th style={styles.th}>ID</th>
-                <th style={styles.th}>HỌ TÊN</th>
-                <th style={styles.th}>SĐT</th>
-                <th style={styles.th}>EMAIL</th>
-                <th style={styles.th}>ĐỊA CHỈ</th>
-                <th style={styles.th}>GHI CHÚ</th>
-                <th style={{ ...styles.th, textAlign: "right" }}></th>
+                <th className="clist-th">ID</th>
+                <th className="clist-th">HỌ TÊN</th>
+                <th className="clist-th">SĐT</th>
+                <th className="clist-th">EMAIL</th>
+                <th className="clist-th">ĐỊA CHỈ</th>
+                <th className="clist-th">GHI CHÚ</th>
+                <th className="clist-th" style={{ textAlign: "right" }}></th>
               </tr>
             </thead>
 
             <tbody>
               {list.map((c) => (
-                <tr key={c.id} style={styles.tr}>
-                  <td style={{ ...styles.td, ...styles.idCell }}>{c.id}</td>
+                <tr key={c.id} className="clist-tr">
+                  <td className="clist-td clist-id-cell">{c.id}</td>
 
-                  <td style={styles.td}>
-                    <div style={styles.nameCell}>
-                      <div style={styles.avatar(Number(c.id) || 0)} aria-hidden="true">
+                  <td className="clist-td">
+                    <div className="clist-name-cell">
+                      <div style={getAvatarStyle(Number(c.id) || 0)} aria-hidden="true">
                         {initials(c.fullName)}
                       </div>
-                      <div style={styles.nameText}>
-                        <div style={styles.fullName}>{c.fullName || "—"}</div>
-                        <div style={styles.muted}>#{c.id}</div>
+                      <div className="clist-name-text">
+                        <div className="clist-full-name">{c.fullName || "—"}</div>
+                        <div className="clist-muted">#{c.id}</div>
                       </div>
                     </div>
                   </td>
 
-                  <td style={styles.td}>{c.phone || "—"}</td>
+                  <td className="clist-td">{c.phone || "—"}</td>
 
-                  <td style={styles.td}>
+                  <td className="clist-td">
                     {c.email ? (
-                      <a href={`mailto:${c.email}`} style={styles.emailLink}>
+                      <a href={`mailto:${c.email}`} className="clist-email-link">
                         {c.email}
                       </a>
                     ) : (
-                      <span style={styles.muted}>—</span>
+                      <span className="clist-muted">—</span>
                     )}
                   </td>
 
-                  <td style={styles.td}>
+                  <td className="clist-td">
                     <span style={{ color: "#1E3A8A", fontWeight: 850 }}>
                       {c.address || "—"}
                     </span>
                   </td>
 
                   {/* Reference table does not show DOB column, so we hide it in the new layout (UI only) */}
-                  <td style={styles.td}>
-                    <span style={styles.notePill(c.notes)}>
+                  <td className="clist-td">
+                    <span style={getNotePillStyle(c.notes)}>
                       {c.notes ? (
                         <>
                           {String(c.notes).toLowerCase().includes("allergy") ? (
@@ -457,10 +269,10 @@ export default function CustomerListPage() {
                     </span>
                   </td>
 
-                  <td style={{ ...styles.td, textAlign: "right" }}>
+                  <td className="clist-td" style={{ textAlign: "right" }}>
                     <button
                       onClick={() => nav(`/customers/${c.id}`)}
-                      style={styles.viewBtn}
+                      className="clist-view-btn"
                     >
                       Xem
                     </button>
@@ -470,7 +282,7 @@ export default function CustomerListPage() {
 
               {list.length === 0 && (
                 <tr>
-                  <td colSpan="7" style={styles.empty}>
+                  <td colSpan="7" className="clist-empty">
                     Không có dữ liệu
                   </td>
                 </tr>
@@ -480,26 +292,26 @@ export default function CustomerListPage() {
         </div>
 
         {/* Footer / pagination (UI-only to match reference) */}
-        <div style={styles.footer} aria-label="Pagination (UI only)">
-          <div style={styles.footerLeft}>
+        <div className="clist-footer" aria-label="Pagination (UI only)">
+          <div className="clist-footer-left">
             Hiển thị 1 đến {Math.min(5, list.length || 0)} trong tổng số {list.length} kết quả
           </div>
 
-          <div style={styles.pager}>
-            <button type="button" style={styles.pagerBtn(false)} disabled>
+          <div className="clist-pager">
+            <button type="button" className="clist-pager-btn" disabled>
               Trước
             </button>
-            <button type="button" style={styles.pagerBtn(true)}>
+            <button type="button" className="clist-pager-btn active">
               1
             </button>
-            <button type="button" style={styles.pagerBtn(false)}>
+            <button type="button" className="clist-pager-btn">
               2
             </button>
-            <button type="button" style={styles.pagerBtn(false)}>
+            <button type="button" className="clist-pager-btn">
               3
             </button>
-            <span style={{ color: "#94A3B8", fontWeight: 950 }}>…</span>
-            <button type="button" style={styles.pagerBtn(false)}>
+            <span style={{ color: "var(--slate-400)", fontWeight: 950 }}>…</span>
+            <button type="button" className="clist-pager-btn">
               Sau
             </button>
           </div>

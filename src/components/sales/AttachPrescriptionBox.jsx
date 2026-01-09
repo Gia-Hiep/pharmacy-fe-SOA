@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { prescriptionApi } from "../../api/prescriptionApi";
 import { salesApi } from "../../api/salesApi";
+import "../../assets/styles/sale.css";
 
 export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
   const [q, setQ] = useState("");
@@ -11,305 +12,6 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
 
   const [err, setErr] = useState("");
   const [msg, setMsg] = useState("");
-
-  const styles = useMemo(
-    () => ({
-      wrap: {
-        border: "1px solid #E6EDF7",
-        background: "#FFFFFF",
-        borderRadius: 14,
-        boxShadow: "0 10px 28px rgba(15, 23, 42, 0.06)",
-        overflow: "hidden",
-        marginTop: 14,
-        fontFamily: "system-ui",
-      },
-
-      header: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        borderBottom: "1px solid #EEF2F6",
-      },
-      headerLeft: { display: "flex", alignItems: "center", gap: 10 },
-      headerIcon: {
-        width: 34,
-        height: 34,
-        borderRadius: 12,
-        background: "#EEF5FF",
-        color: "#1D4ED8",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flex: "0 0 auto",
-      },
-      title: {
-        margin: 0,
-        fontSize: 16,
-        fontWeight: 950,
-        letterSpacing: "-0.01em",
-        color: "#0F172A",
-      },
-      closeBtn: {
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#64748B",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "default", // UI only
-      },
-
-      body: { padding: "14px 16px 16px" },
-
-      info: {
-        border: "1px solid #CFE0FF",
-        background: "#EEF5FF",
-        borderRadius: 12,
-        padding: 14,
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 12,
-      },
-      infoLeft: { display: "flex", gap: 10, alignItems: "flex-start" },
-      infoIcon: {
-        width: 28,
-        height: 28,
-        borderRadius: 999,
-        background: "#2563EB",
-        color: "#FFFFFF",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        flex: "0 0 auto",
-        marginTop: 2,
-        fontWeight: 900,
-      },
-      infoTitle: { margin: 0, fontWeight: 900, color: "#1D4ED8" },
-      infoText: { margin: "4px 0 0", color: "#1E3A8A", fontWeight: 700 },
-      infoClose: {
-        width: 32,
-        height: 32,
-        borderRadius: 10,
-        border: "1px solid #CFE0FF",
-        background: "transparent",
-        color: "#1D4ED8",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "default", // UI only
-        flex: "0 0 auto",
-      },
-
-      alerts: { marginTop: 10 },
-      err: { color: "#DC2626", fontWeight: 800, marginTop: 8 },
-      ok: { color: "#16A34A", fontWeight: 800, marginTop: 8 },
-
-      form: {
-        marginTop: 14,
-        display: "grid",
-        gridTemplateColumns: "1.4fr 1fr 0.9fr auto",
-        gap: 12,
-        alignItems: "end",
-      },
-      field: { display: "grid", gap: 8 },
-      label: { fontSize: 12, fontWeight: 950, color: "#334155" },
-
-      controlWrap: { position: "relative" },
-      leftIcon: {
-        position: "absolute",
-        left: 12,
-        top: "50%",
-        transform: "translateY(-50%)",
-        color: "#94A3B8",
-        width: 18,
-        height: 18,
-        pointerEvents: "none",
-      },
-      input: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        outline: "none",
-        padding: "0 12px 0 40px",
-        fontSize: 14.5,
-        color: "#0F172A",
-        background: "#FFFFFF",
-      },
-      select: {
-        height: 44,
-        width: "100%",
-        borderRadius: 12,
-        border: "1px solid #CBD5E1",
-        outline: "none",
-        padding: "0 36px 0 12px",
-        fontSize: 14.5,
-        color: "#0F172A",
-        background: "#FFFFFF",
-      },
-      actionBtn: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 12,
-        border: "1px solid #1D4ED8",
-        background: "#2563EB",
-        color: "#FFFFFF",
-        fontWeight: 900,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        cursor: "pointer",
-        boxShadow: "0 10px 22px rgba(37, 99, 235, 0.2)",
-        whiteSpace: "nowrap",
-      },
-      actionBtnDisabled: {
-        opacity: 0.7,
-        cursor: "not-allowed",
-      },
-
-      tableWrap: {
-        marginTop: 14,
-        border: "1px solid #E6EDF7",
-        borderRadius: 12,
-        overflow: "hidden",
-      },
-      table: { width: "100%", borderCollapse: "collapse" },
-      thRow: { background: "#F8FAFC" },
-      th: {
-        padding: "12px 12px",
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        fontWeight: 950,
-        borderBottom: "1px solid #EEF2F6",
-      },
-      td: {
-        padding: "12px 12px",
-        borderBottom: "1px solid #EEF2F6",
-        color: "#0F172A",
-        fontWeight: 750,
-        verticalAlign: "middle",
-      },
-      tdMuted: { color: "#64748B", fontWeight: 800 },
-      row: { background: "#FFFFFF" },
-
-      idCell: { color: "#64748B", fontWeight: 900 },
-      codeCell: { fontWeight: 950 },
-
-      doctorCell: { display: "flex", alignItems: "center", gap: 10 },
-      avatar: {
-        width: 28,
-        height: 28,
-        borderRadius: 999,
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        fontSize: 12,
-        fontWeight: 950,
-        border: "1px solid rgba(15,23,42,0.06)",
-      },
-
-      badge: {
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "5px 10px",
-        borderRadius: 999,
-        fontSize: 12,
-        fontWeight: 950,
-        border: "1px solid",
-        whiteSpace: "nowrap",
-      },
-
-      attachBtn: {
-        height: 34,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #2563EB",
-        background: "#FFFFFF",
-        color: "#1D4ED8",
-        fontWeight: 900,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        cursor: "pointer",
-        whiteSpace: "nowrap",
-      },
-      attachedBtn: {
-        height: 34,
-        padding: "0 14px",
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#F8FAFC",
-        color: "#94A3B8",
-        fontWeight: 900,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        cursor: "not-allowed",
-        whiteSpace: "nowrap",
-      },
-
-      empty: {
-        padding: "40px 16px",
-        textAlign: "center",
-        color: "#64748B",
-        fontWeight: 800,
-      },
-      emptyIconWrap: {
-        width: 64,
-        height: 64,
-        borderRadius: 999,
-        background: "#F1F5F9",
-        border: "1px solid #E2E8F0",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        marginBottom: 10,
-        color: "#94A3B8",
-      },
-
-      footer: {
-        padding: "12px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        borderTop: "1px solid #EEF2F6",
-        background: "#FFFFFF",
-      },
-      footerText: { color: "#64748B", fontWeight: 800, fontSize: 13 },
-      pager: {
-        display: "flex",
-        alignItems: "center",
-        gap: 8,
-        color: "#64748B",
-      },
-      pagerBtn: {
-        width: 34,
-        height: 34,
-        borderRadius: 10,
-        border: "1px solid #E2E8F0",
-        background: "#FFFFFF",
-        color: "#64748B",
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        cursor: "default", // UI only
-      },
-
-      // responsive-ish
-      formMd: {
-        "@media(maxWidth: 900px)": {},
-      },
-    }),
-    []
-  );
 
   const search = async (e) => {
     e?.preventDefault?.();
@@ -385,28 +87,27 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
 
   const avatarStyle = (name) => {
     const i = initials(name);
-    // deterministic-ish by first char
     const c = i.charCodeAt(0) % 3;
-    if (c === 0) return { background: "#E0F2FE", color: "#0369A1" }; // blue
-    if (c === 1) return { background: "#DCFCE7", color: "#166534" }; // green
-    return { background: "#FCE7F3", color: "#9D174D" }; // pink
+    if (c === 0) return { background: "#E0F2FE", color: "#0369A1" };
+    if (c === 1) return { background: "#DCFCE7", color: "#166534" };
+    return { background: "#FCE7F3", color: "#9D174D" };
   };
 
   return (
-    <section style={styles.wrap} aria-label="Gắn đơn thuốc">
+    <section className="attach-rx-wrap" aria-label="Gắn đơn thuốc">
       {/* Header */}
-      <div style={styles.header}>
-        <div style={styles.headerLeft}>
-          <span style={styles.headerIcon} aria-hidden="true">
+      <div className="attach-rx-header">
+        <div className="sales-flex sales-gap-10" style={{ alignItems: "center" }}>
+          <span className="attach-rx-header-icon" aria-hidden="true">
             <PaperIcon />
           </span>
-          <h3 style={styles.title}>Gắn đơn thuốc</h3>
+          <h3 className="sales-title">Gắn đơn thuốc</h3>
         </div>
 
         {/* UI-only close icon */}
         <button
           type="button"
-          style={styles.closeBtn}
+          className="attach-rx-close-btn"
           aria-label="Đóng"
           title="Đóng"
         >
@@ -414,16 +115,16 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
         </button>
       </div>
 
-      <div style={styles.body}>
+      <div className="sales-card-body">
         {/* Info banner */}
-        <div style={styles.info}>
-          <div style={styles.infoLeft}>
-            <div style={styles.infoIcon} aria-hidden="true">
+        <div className="attach-rx-info">
+          <div className="sales-flex sales-gap-10" style={{ alignItems: "flex-start" }}>
+            <div className="attach-rx-info-icon" aria-hidden="true">
               i
             </div>
             <div>
-              <p style={styles.infoTitle}>Sẵn sàng tìm kiếm</p>
-              <p style={styles.infoText}>
+              <p style={{ margin: 0, fontWeight: 900, color: "#1D4ED8" }}>Sẵn sàng tìm kiếm</p>
+              <p style={{ margin: "4px 0 0", color: "#1E3A8A", fontWeight: 700 }}>
                 Nhập thông tin bệnh nhân hoặc mã đơn thuốc để tìm và gắn đơn thuốc.
               </p>
             </div>
@@ -432,7 +133,19 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
           {/* UI-only close */}
           <button
             type="button"
-            style={styles.infoClose}
+            style={{
+              width: 32,
+              height: 32,
+              borderRadius: 10,
+              border: "1px solid #CFE0FF",
+              background: "transparent",
+              color: "#1D4ED8",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              cursor: "default",
+              flex: "0 0 auto",
+            }}
             aria-label="Ẩn"
             title="Ẩn"
           >
@@ -440,51 +153,53 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
           </button>
         </div>
 
-        {/* Alerts (keep existing text/behavior) */}
-        <div style={styles.alerts}>
-          {err && <div style={styles.err}>{err}</div>}
-          {msg && <div style={styles.ok}>{msg}</div>}
+        {/* Alerts */}
+        <div style={{ marginTop: 10 }}>
+          {err && <div style={{ color: "#DC2626", fontWeight: 800, marginTop: 8 }}>{err}</div>}
+          {msg && <div style={{ color: "#16A34A", fontWeight: 800, marginTop: 8 }}>{msg}</div>}
         </div>
 
         {/* Filters */}
-        <form onSubmit={search} style={styles.form}>
-          <div style={styles.field}>
-            <div style={styles.label}>Tìm kiếm</div>
-            <div style={styles.controlWrap}>
-              <span style={styles.leftIcon} aria-hidden="true">
+        <form onSubmit={search} className="attach-rx-form">
+          <div className="sales-field">
+            <div className="invoice-filters-label">Tìm kiếm</div>
+            <div className="customer-control-wrap">
+              <span className="additem-left-icon" aria-hidden="true">
                 <SearchIcon />
               </span>
               <input
                 placeholder="Mã, bác sĩ..."
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
-                style={styles.input}
+                className="sales-input"
+                style={{ paddingLeft: "40px" }}
               />
             </div>
           </div>
 
-          <div style={styles.field}>
-            <div style={styles.label}>Số điện thoại</div>
-            <div style={styles.controlWrap}>
-              <span style={styles.leftIcon} aria-hidden="true">
+          <div className="sales-field">
+            <div className="invoice-filters-label">Số điện thoại</div>
+            <div className="customer-control-wrap">
+              <span className="additem-left-icon" aria-hidden="true">
                 <PhoneIcon />
               </span>
               <input
                 placeholder="SĐT bệnh nhân..."
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                style={styles.input}
+                className="sales-input"
+                style={{ paddingLeft: "40px" }}
                 inputMode="tel"
               />
             </div>
           </div>
 
-          <div style={styles.field}>
-            <div style={styles.label}>Trạng thái</div>
+          <div className="sales-field">
+            <div className="invoice-filters-label">Trạng thái</div>
             <select
               value={status}
               onChange={(e) => setStatus(e.target.value)}
-              style={styles.select}
+              className="sales-select"
             >
               <option value="">Tất cả trạng thái</option>
               <option value="PENDING">PENDING</option>
@@ -496,10 +211,8 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
 
           <button
             disabled={loading}
-            style={{
-              ...styles.actionBtn,
-              ...(loading ? styles.actionBtnDisabled : null),
-            }}
+            className="attach-rx-action-btn"
+            style={loading ? { opacity: 0.7, cursor: "not-allowed" } : {}}
           >
             <SearchIconSolid />
             {loading ? "Đang tìm..." : "Tìm kiếm"}
@@ -507,37 +220,47 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
         </form>
 
         {/* Table */}
-        <div style={styles.tableWrap}>
-          <table style={styles.table}>
+        <div className="attach-rx-table-wrap">
+          <table className="attach-rx-table">
             <thead>
-              <tr style={styles.thRow}>
-                <th style={styles.th}>ID</th>
-                <th style={styles.th}>MÃ</th>
-                <th style={styles.th}>SĐT</th>
-                <th style={styles.th}>BÁC SĨ</th>
-                <th style={styles.th}>TRẠNG THÁI</th>
-                <th style={styles.th}>NGÀY</th>
-                <th style={{ ...styles.th, textAlign: "right" }}>THAO TÁC</th>
+              <tr className="attach-rx-th-row">
+                <th className="attach-rx-th">ID</th>
+                <th className="attach-rx-th">MÃ</th>
+                <th className="attach-rx-th">SĐT</th>
+                <th className="attach-rx-th">BÁC SĨ</th>
+                <th className="attach-rx-th">TRẠNG THÁI</th>
+                <th className="attach-rx-th">NGÀY</th>
+                <th className="attach-rx-th" style={{ textAlign: "right" }}>THAO TÁC</th>
               </tr>
             </thead>
 
             <tbody>
               {rows.length > 0 ? (
                 rows.map((r) => (
-                  <tr key={r.id} style={styles.row}>
-                    <td style={{ ...styles.td, ...styles.idCell }}>#{r.id}</td>
-                    <td style={{ ...styles.td, ...styles.codeCell }}>
+                  <tr key={r.id} style={{ background: "#FFFFFF" }}>
+                    <td className="attach-rx-td" style={{ color: "#64748B", fontWeight: 900 }}>
+                      #{r.id}
+                    </td>
+                    <td className="attach-rx-td" style={{ fontWeight: 950 }}>
                       {r.prescriptionCode}
                     </td>
-                    <td style={{ ...styles.td, ...styles.tdMuted }}>
+                    <td className="attach-rx-td sales-muted">
                       {r.customerPhone}
                     </td>
 
-                    <td style={styles.td}>
-                      <div style={styles.doctorCell}>
+                    <td className="attach-rx-td">
+                      <div className="sales-flex sales-gap-12" style={{ alignItems: "center" }}>
                         <span
                           style={{
-                            ...styles.avatar,
+                            width: 28,
+                            height: 28,
+                            borderRadius: 999,
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: 12,
+                            fontWeight: 950,
+                            border: "1px solid rgba(15,23,42,0.06)",
                             ...avatarStyle(r.doctorName),
                           }}
                         >
@@ -547,21 +270,21 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
                       </div>
                     </td>
 
-                    <td style={styles.td}>
-                      <span style={{ ...styles.badge, ...badgeStyle(r.status) }}>
+                    <td className="attach-rx-td">
+                      <span className="sales-badge" style={badgeStyle(r.status)}>
                         {String(r.status || "").toUpperCase()}
                       </span>
                     </td>
 
-                    <td style={{ ...styles.td, ...styles.tdMuted }}>
+                    <td className="attach-rx-td sales-muted">
                       {r.prescriptionDate}
                     </td>
 
-                    <td style={{ ...styles.td, textAlign: "right" }}>
+                    <td className="attach-rx-td" style={{ textAlign: "right" }}>
                       <button
                         type="button"
                         onClick={() => attach(r.id)}
-                        style={styles.attachBtn}
+                        className="attach-rx-attach-btn"
                         aria-label="Gắn đơn thuốc"
                         title="Gắn đơn thuốc"
                       >
@@ -573,8 +296,19 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={7} style={styles.empty}>
-                    <div style={styles.emptyIconWrap} aria-hidden="true">
+                  <td colSpan={7} style={{ padding: "40px 16px", textAlign: "center", color: "#64748B", fontWeight: 800 }}>
+                    <div style={{
+                      width: 64,
+                      height: 64,
+                      borderRadius: 999,
+                      background: "#F1F5F9",
+                      border: "1px solid #E2E8F0",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      marginBottom: 10,
+                      color: "#94A3B8",
+                    }} aria-hidden="true">
                       <EmptyIcon />
                     </div>
                     <div>Chưa có dữ liệu. Nhập bộ lọc rồi bấm Tìm kiếm.</div>
@@ -587,15 +321,39 @@ export default function AttachPrescriptionBox({ invoiceId, onAttached }) {
       </div>
 
       {/* Footer */}
-      <div style={styles.footer}>
-        <div style={styles.footerText}>Hiển thị {rows.length} kết quả</div>
+      <div className="attach-rx-footer">
+        <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>
+          Hiển thị {rows.length} kết quả
+        </div>
 
         {/* UI-only pager icons */}
-        <div style={styles.pager} aria-label="Phân trang">
-          <button type="button" style={styles.pagerBtn} aria-label="Trang trước">
+        <div className="sales-flex sales-gap-10" style={{ alignItems: "center", color: "#64748B" }} aria-label="Phân trang">
+          <button type="button" style={{
+            width: 34,
+            height: 34,
+            borderRadius: 10,
+            border: "1px solid #E2E8F0",
+            background: "#FFFFFF",
+            color: "#64748B",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "default",
+          }} aria-label="Trang trước">
             <ChevronLeft />
           </button>
-          <button type="button" style={styles.pagerBtn} aria-label="Trang sau">
+          <button type="button" style={{
+            width: 34,
+            height: 34,
+            borderRadius: 10,
+            border: "1px solid #E2E8F0",
+            background: "#FFFFFF",
+            color: "#64748B",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            cursor: "default",
+          }} aria-label="Trang sau">
             <ChevronRight />
           </button>
         </div>

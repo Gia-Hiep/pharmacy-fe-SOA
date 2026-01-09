@@ -1,6 +1,7 @@
-import React, { useEffect, useState, useCallback, useMemo } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import { salesApi } from "../../api/salesApi";
+import "../../assets/styles/sale.css";
 
 export default function SalesInvoiceCheckoutPayPage() {
   const { id } = useParams();
@@ -19,369 +20,6 @@ export default function SalesInvoiceCheckoutPayPage() {
   const [err, setErr] = useState("");
   const [msg, setMsg] = useState("");
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        fontFamily: "system-ui",
-        background: "#F6F8FC",
-        minHeight: "100vh",
-        padding: "26px 16px 48px",
-      },
-      container: { maxWidth: 900, margin: "0 auto" },
-
-      headerRow: {
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 14,
-      },
-      titleWrap: { minWidth: 240 },
-      title: {
-        margin: 0,
-        fontSize: 32,
-        fontWeight: 950,
-        letterSpacing: "-0.02em",
-        color: "#0F172A",
-        lineHeight: 1.12,
-      },
-      subtitle: {
-        margin: "6px 0 0",
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 650,
-      },
-      backLink: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        textDecoration: "none",
-        color: "#334155",
-        fontWeight: 850,
-        padding: "10px 12px",
-        borderRadius: 12,
-        border: "1px solid transparent",
-      },
-      backArrow: { fontSize: 16, lineHeight: 1 },
-
-      card: {
-        background: "#fff",
-        borderRadius: 14,
-        border: "1px solid #E6EDF7",
-        boxShadow: "0 16px 42px rgba(15,23,42,0.08)",
-        overflow: "hidden",
-      },
-
-      alert: (type) => {
-        const map = {
-          success: { bg: "#ECFDF3", bd: "#BBF7D0", fg: "#166534" },
-          error: { bg: "#FEF2F2", bd: "#FECACA", fg: "#991B1B" },
-        };
-        const t = map[type] || map.success;
-        return {
-          border: `1px solid ${t.bd}`,
-          background: t.bg,
-          color: t.fg,
-          borderRadius: 12,
-          padding: "14px 16px",
-          display: "flex",
-          alignItems: "flex-start",
-          justifyContent: "space-between",
-          gap: 14,
-          margin: "12px 0 16px",
-        };
-      },
-      alertLeft: { display: "flex", gap: 12, alignItems: "flex-start" },
-      alertIcon: (type) => ({
-        width: 22,
-        height: 22,
-        borderRadius: 999,
-        display: "grid",
-        placeItems: "center",
-        background: type === "error" ? "#EF4444" : "#22C55E",
-        color: "#fff",
-        fontWeight: 950,
-        flex: "0 0 auto",
-        marginTop: 1,
-      }),
-      alertTitle: { fontWeight: 950, marginBottom: 2 },
-      alertText: { fontWeight: 750, color: "inherit" },
-      closeBtn: (type) => ({
-        border: "none",
-        background: "transparent",
-        cursor: "pointer",
-        color: type === "error" ? "#991B1B" : "#166534",
-        fontSize: 18,
-        fontWeight: 900,
-        lineHeight: 1,
-      }),
-
-      overview: {
-        background: "#fff",
-        borderRadius: 14,
-        border: "1px solid #E6EDF7",
-        boxShadow: "0 16px 42px rgba(15,23,42,0.08)",
-        overflow: "hidden",
-        marginBottom: 16,
-      },
-      overviewInner: { padding: 16 },
-      overviewTopLabel: {
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        fontWeight: 950,
-        marginBottom: 14,
-      },
-      overviewGrid: {
-        display: "grid",
-        gridTemplateColumns: "1.1fr 1fr 1fr 1.2fr",
-        gap: 16,
-        alignItems: "end",
-      },
-      ovLabel: { color: "#64748B", fontWeight: 800, fontSize: 13 },
-      ovValue: { color: "#0F172A", fontWeight: 950, marginTop: 6 },
-      codeRow: { display: "flex", gap: 10, alignItems: "center" },
-      codeIcon: {
-        width: 22,
-        height: 22,
-        borderRadius: 8,
-        background: "#EEF4FF",
-        border: "1px solid #DCE7FF",
-        display: "grid",
-        placeItems: "center",
-        color: "#2563EB",
-        fontWeight: 950,
-      },
-      amount: {
-        textAlign: "right",
-      },
-      amountValue: {
-        marginTop: 2,
-        fontSize: 34,
-        fontWeight: 1000,
-        color: "#2563EB",
-        letterSpacing: "-0.02em",
-      },
-      overviewBottomBar: { height: 4, background: "#2563EB" },
-
-      stepCard: {
-        background: "#fff",
-        borderRadius: 14,
-        border: "1px solid #E6EDF7",
-        boxShadow: "0 16px 42px rgba(15,23,42,0.08)",
-        overflow: "hidden",
-        marginTop: 16,
-      },
-      stepHeader: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 14,
-        borderBottom: "1px solid #EEF2F6",
-      },
-      stepLeft: { display: "flex", gap: 12, alignItems: "flex-start" },
-      stepNum: (kind) => ({
-        width: 30,
-        height: 30,
-        borderRadius: 999,
-        display: "grid",
-        placeItems: "center",
-        fontWeight: 950,
-        border: "1px solid #DCE7FF",
-        background: kind === "active" ? "#2563EB" : "#F1F5F9",
-        color: kind === "active" ? "#fff" : "#64748B",
-        flex: "0 0 auto",
-        marginTop: 1,
-      }),
-      stepTitle: {
-        margin: 0,
-        fontWeight: 950,
-        color: "#0F172A",
-        lineHeight: 1.2,
-      },
-      stepDesc: {
-        margin: "3px 0 0",
-        color: "#64748B",
-        fontWeight: 700,
-        fontSize: 13,
-      },
-      stepBody: { padding: 16 },
-
-      primaryBtn: (disabled) => ({
-        height: 40,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid #1D4ED8",
-        background: disabled ? "#A5B4FC" : "#2563EB",
-        color: "#fff",
-        fontWeight: 950,
-        cursor: disabled ? "not-allowed" : "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        boxShadow: disabled ? "none" : "0 14px 28px rgba(37, 99, 235, 0.18)",
-      }),
-      ghostBtn: {
-        height: 40,
-        padding: "0 14px",
-        borderRadius: 12,
-        border: "1px solid #D6DEE9",
-        background: "#fff",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-      },
-
-      sysLog: {
-        marginTop: 14,
-        border: "1px solid #E6EDF7",
-        borderRadius: 12,
-        overflow: "hidden",
-        background: "#fff",
-      },
-      sysHead: {
-        padding: "10px 12px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        borderBottom: "1px solid #EEF2F6",
-        background: "#F8FAFF",
-      },
-      sysTitle: {
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        fontWeight: 950,
-      },
-      dots: { display: "flex", gap: 6 },
-      dot: {
-        width: 8,
-        height: 8,
-        borderRadius: 999,
-        background: "#CBD5E1",
-      },
-      sysBody: { padding: 12 },
-      logLine: { display: "flex", gap: 10, alignItems: "flex-start" },
-      check: { color: "#16A34A", fontWeight: 950 },
-      logText: {
-        fontFamily:
-          "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-        fontSize: 12.5,
-        color: "#0F172A",
-      },
-      pre: {
-        marginTop: 10,
-        background: "#F8FAFC",
-        border: "1px solid #E2E8F0",
-        borderRadius: 10,
-        padding: 12,
-        overflow: "auto",
-        fontFamily:
-          "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
-        fontSize: 12.5,
-        color: "#0F172A",
-      },
-
-      formGrid: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 16,
-      },
-      field: { display: "grid", gap: 8 },
-      labelRow: { display: "flex", gap: 10, alignItems: "baseline" },
-      label: { fontWeight: 900, color: "#0F172A", fontSize: 13 },
-      optional: { fontSize: 12, color: "#94A3B8", fontWeight: 800 },
-
-      input: {
-        height: 42,
-        borderRadius: 10,
-        border: "1px solid #D6DEE9",
-        padding: "0 12px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-        background: "#fff",
-      },
-      select: {
-        height: 42,
-        borderRadius: 10,
-        border: "1px solid #D6DEE9",
-        padding: "0 12px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-        background: "#fff",
-      },
-      full: { gridColumn: "1 / -1" },
-
-      payFooter: {
-        display: "flex",
-        justifyContent: "flex-end",
-        marginTop: 14,
-      },
-      payBtnDisabled: {
-        height: 40,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#E2E8F0",
-        color: "#94A3B8",
-        fontWeight: 950,
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        cursor: "not-allowed",
-      },
-
-      cancelCard: {
-        background: "#FFF7F7",
-        borderRadius: 14,
-        border: "1px solid #FECACA",
-        boxShadow: "0 16px 42px rgba(15,23,42,0.06)",
-        overflow: "hidden",
-        marginTop: 16,
-      },
-      cancelHeader: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 14,
-        borderBottom: "1px solid rgba(254,202,202,0.7)",
-        background: "#FFF7F7",
-      },
-      dangerBtn: {
-        height: 40,
-        padding: "0 16px",
-        borderRadius: 12,
-        border: "1px solid #FCA5A5",
-        background: "#FEE2E2",
-        color: "#B91C1C",
-        fontWeight: 950,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-
-      // responsive
-      css: `
-        @media (max-width: 860px) {
-          .ovGrid { grid-template-columns: 1fr 1fr !important; }
-          .amountCol { text-align: left !important; }
-          .payGrid { grid-template-columns: 1fr !important; }
-        }
-      `,
-    }),
-    []
-  );
-
-  // dùng cho các action (checkout/pay) để reload lại invoice
   const reloadInvoice = useCallback(async () => {
     const a = await salesApi.getInvoice(invoiceId);
     setInv(a);
@@ -455,33 +93,14 @@ export default function SalesInvoiceCheckoutPayPage() {
     }
   };
 
-  const statusPill = (kind) => {
-    const map = {
-      DRAFT: { bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-      WAIT_PAYMENT: { bg: "#FFF7ED", bd: "#FED7AA", fg: "#9A3412" },
-      PAID: { bg: "#ECFDF3", bd: "#BBF7D0", fg: "#166534" },
-      CANCELLED: { bg: "#FEF2F2", bd: "#FECACA", fg: "#991B1B" },
-
-      UNPAID: { bg: "#FFF7ED", bd: "#FED7AA", fg: "#9A3412" },
-      PARTIAL: { bg: "#FFF7ED", bd: "#FED7AA", fg: "#9A3412" },
-      PENDING: { bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-      PROCESSING: { bg: "#EFF6FF", bd: "#BFDBFE", fg: "#1D4ED8" },
-      COMPLETED: { bg: "#ECFDF3", bd: "#BBF7D0", fg: "#166534" },
-    };
-    const t = map[kind] || { bg: "#F1F5F9", bd: "#E2E8F0", fg: "#334155" };
-    return {
-      display: "inline-flex",
-      alignItems: "center",
-      padding: "6px 10px",
-      borderRadius: 999,
-      border: `1px solid ${t.bd}`,
-      background: t.bg,
-      color: t.fg,
-      fontWeight: 950,
-      fontSize: 12,
-      lineHeight: 1,
-      marginTop: 6,
-    };
+  const getStatusPillClass = (kind) => {
+    const k = String(kind || "").toUpperCase();
+    if (k === "PAID" || k === "COMPLETED") return "sales-status-pill sales-status-paid";
+    if (k === "WAIT_PAYMENT" || k === "PENDING") return "sales-status-pill sales-status-wait-payment";
+    if (k === "CANCELLED") return "sales-status-pill sales-status-cancelled";
+    if (k === "DRAFT") return "sales-status-pill sales-status-draft";
+    if (k === "UNPAID") return "sales-status-pill sales-status-unpaid";
+    return "sales-status-pill";
   };
 
   const canPay =
@@ -490,58 +109,108 @@ export default function SalesInvoiceCheckoutPayPage() {
     Number(pay.amount) > 0;
 
   return (
-    <div style={styles.page}>
-      <style>{styles.css}</style>
+    <div style={{
+      fontFamily: "system-ui",
+      background: "#F6F8FC",
+      minHeight: "100vh",
+      padding: "26px 16px 48px",
+    }}>
+      <style>{`
+        @media (max-width: 860px) {
+          .ovGrid { grid-template-columns: 1fr 1fr !important; }
+          .amountCol { text-align: left !important; }
+          .payGrid { grid-template-columns: 1fr !important; }
+        }
+      `}</style>
 
-      <div style={styles.container}>
-        <div style={styles.headerRow}>
-            <div style={styles.titleWrap}>
-              <h1 style={styles.title}>Thanh toán &amp; Checkout</h1>
-              <p style={styles.subtitle}>
-                Quản lý vòng đời hóa đơn: giữ hàng, xử lý thanh toán, hoặc hủy.
-              </p>
-            </div>
-
-            <Link to={`/sales/invoices/${invoiceId}`} style={styles.backLink}>
-              <span style={styles.backArrow} aria-hidden="true">
-                ←
-              </span>
-              Quay lại
-            </Link>
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        <div className="sales-flex-between sales-mb-14" style={{ alignItems: "flex-start", gap: 16 }}>
+          <div style={{ minWidth: 240 }}>
+            <h1 style={{
+              margin: 0,
+              fontSize: 32,
+              fontWeight: 950,
+              letterSpacing: "-0.02em",
+              color: "#0F172A",
+              lineHeight: 1.12,
+            }}>Thanh toán & Checkout</h1>
+            <p className="sales-page-subtitle">
+              Quản lý vòng đời hóa đơn: giữ hàng, xử lý thanh toán, hoặc hủy.
+            </p>
           </div>
 
-          {/* Alerts like reference */}
-          {err && (
-            <div style={styles.alert("error")} role="alert">
-              <div style={styles.alertLeft}>
-                <span style={styles.alertIcon("error")} aria-hidden="true">
-                  !
-                </span>
-                <div>
-                  <div style={styles.alertTitle}>Lỗi</div>
-                  <div style={styles.alertText}>{err}</div>
-                </div>
+          <Link to={`/sales/invoices/${invoiceId}`} style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 8,
+            textDecoration: "none",
+            color: "#334155",
+            fontWeight: 850,
+            padding: "10px 12px",
+            borderRadius: 12,
+            border: "1px solid transparent",
+          }}>
+            <span style={{ fontSize: 16, lineHeight: 1 }}>←</span>
+            Quay lại
+          </Link>
+        </div>
+
+        {/* Alerts */}
+        {err && (
+          <div className="sales-alert sales-alert-error" role="alert">
+            <div className="sales-flex sales-gap-12" style={{ alignItems: "flex-start" }}>
+              <span style={{
+                width: 22,
+                height: 22,
+                borderRadius: 999,
+                display: "grid",
+                placeItems: "center",
+                background: "#EF4444",
+                color: "#fff",
+                fontWeight: 950,
+                flex: "0 0 auto",
+                marginTop: 1,
+              }} aria-hidden="true">!</span>
+              <div>
+                <div style={{ fontWeight: 950, marginBottom: 2 }}>Lỗi</div>
+                <div style={{ fontWeight: 750, color: "inherit" }}>{err}</div>
+              </div>
             </div>
             <button
               type="button"
               aria-label="Close"
               onClick={() => setErr("")}
-              style={styles.closeBtn("error")}
-            >
-              ×
-            </button>
+              style={{
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+                color: "#991B1B",
+                fontSize: 18,
+                fontWeight: 900,
+                lineHeight: 1,
+              }}
+            >×</button>
           </div>
         )}
 
         {msg && (
-          <div style={styles.alert("success")} role="status" aria-live="polite">
-            <div style={styles.alertLeft}>
-              <span style={styles.alertIcon("success")} aria-hidden="true">
-                ✓
-              </span>
+          <div className="sales-alert sales-alert-success" role="status" aria-live="polite">
+            <div className="sales-flex sales-gap-12" style={{ alignItems: "flex-start" }}>
+              <span style={{
+                width: 22,
+                height: 22,
+                borderRadius: 999,
+                display: "grid",
+                placeItems: "center",
+                background: "#22C55E",
+                color: "#fff",
+                fontWeight: 950,
+                flex: "0 0 auto",
+                marginTop: 1,
+              }} aria-hidden="true">✓</span>
               <div>
-                <div style={styles.alertTitle}>Đã tạo hóa đơn</div>
-                <div style={styles.alertText}>
+                <div style={{ fontWeight: 950, marginBottom: 2 }}>Đã tạo hóa đơn</div>
+                <div style={{ fontWeight: 750, color: "inherit" }}>
                   Hóa đơn <b>#{inv?.code || `INV-${invoiceId}`}</b> đã được khởi tạo thành công. 
                   Tiến hành thanh toán.
                 </div>
@@ -551,52 +220,84 @@ export default function SalesInvoiceCheckoutPayPage() {
               type="button"
               aria-label="Close"
               onClick={() => setMsg("")}
-              style={styles.closeBtn("success")}
-            >
-              ×
-            </button>
+              style={{
+                border: "none",
+                background: "transparent",
+                cursor: "pointer",
+                color: "#166534",
+                fontSize: 18,
+                fontWeight: 900,
+                lineHeight: 1,
+              }}
+            >×</button>
           </div>
         )}
 
         {/* Invoice overview card */}
-        <section style={styles.overview} aria-label="Invoice overview">
-          <div style={styles.overviewInner}>
-            <div style={styles.overviewTopLabel}>Tổng quan hóa đơn</div>
+        <section className="sales-card sales-mb-16" aria-label="Invoice overview">
+          <div style={{ padding: 16 }}>
+            <div style={{
+              fontSize: 12,
+              letterSpacing: "0.08em",
+              textTransform: "uppercase",
+              color: "#64748B",
+              fontWeight: 950,
+              marginBottom: 14,
+            }}>Tổng quan hóa đơn</div>
 
-            <div className="ovGrid" style={styles.overviewGrid}>
+            <div className="ovGrid" style={{
+              display: "grid",
+              gridTemplateColumns: "1.1fr 1fr 1fr 1.2fr",
+              gap: 16,
+              alignItems: "end",
+            }}>
               <div>
-                <div style={styles.ovLabel}>Mã hóa đơn</div>
-                <div style={{ ...styles.ovValue, fontWeight: 1000 }}>
-                  <div style={styles.codeRow}>
-                    <span style={styles.codeIcon} aria-hidden="true">
-                      #
-                    </span>
+                <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>Mã hóa đơn</div>
+                <div style={{ color: "#0F172A", fontWeight: 1000, marginTop: 6 }}>
+                  <div className="sales-flex sales-gap-10" style={{ alignItems: "center" }}>
+                    <span style={{
+                      width: 22,
+                      height: 22,
+                      borderRadius: 8,
+                      background: "#EEF4FF",
+                      border: "1px solid #DCE7FF",
+                      display: "grid",
+                      placeItems: "center",
+                      color: "#2563EB",
+                      fontWeight: 950,
+                    }} aria-hidden="true">#</span>
                     <span>{inv?.code || `INV-${invoiceId}`}</span>
                   </div>
                 </div>
               </div>
 
               <div>
-                <div style={styles.ovLabel}>Trạng thái</div>
-                <div style={styles.ovValue}>
-                  <span style={statusPill(inv?.status || "PENDING")}>
+                <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>Trạng thái</div>
+                <div style={{ marginTop: 6 }}>
+                  <span className={getStatusPillClass(inv?.status || "PENDING")}>
                     {inv?.status || "PENDING"}
                   </span>
                 </div>
               </div>
 
               <div>
-                <div style={styles.ovLabel}>Thanh toán</div>
-                <div style={styles.ovValue}>
-                  <span style={statusPill(inv?.paymentStatus || "UNPAID")}>
+                <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>Thanh toán</div>
+                <div style={{ marginTop: 6 }}>
+                  <span className={getStatusPillClass(inv?.paymentStatus || "UNPAID")}>
                     {inv?.paymentStatus || "UNPAID"}
                   </span>
                 </div>
               </div>
 
-              <div className="amountCol" style={styles.amount}>
-                <div style={styles.ovLabel}>Tổng tiền</div>
-                <div style={styles.amountValue}>
+              <div className="amountCol sales-text-right">
+                <div style={{ color: "#64748B", fontWeight: 800, fontSize: 13 }}>Tổng tiền</div>
+                <div style={{
+                  marginTop: 2,
+                  fontSize: 34,
+                  fontWeight: 1000,
+                  color: "#2563EB",
+                  letterSpacing: "-0.02em",
+                }}>
                   $
                   {inv?.total != null
                     ? Number(inv.total).toFixed(2)
@@ -607,17 +308,31 @@ export default function SalesInvoiceCheckoutPayPage() {
               </div>
             </div>
           </div>
-          <div style={styles.overviewBottomBar} />
+          <div style={{ height: 4, background: "#2563EB" }} />
         </section>
 
         {/* Step 1 */}
-        <section style={styles.stepCard} aria-label="Checkout reserve stock">
-          <div style={styles.stepHeader}>
-            <div style={styles.stepLeft}>
-              <div style={styles.stepNum("active")}>1</div>
+        <section className="sales-card sales-mt-16" aria-label="Checkout reserve stock">
+          <div className="sales-card-header">
+            <div className="sales-flex sales-gap-12" style={{ alignItems: "flex-start" }}>
+              <div style={{
+                width: 30,
+                height: 30,
+                borderRadius: 999,
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 950,
+                border: "1px solid #DCE7FF",
+                background: "#2563EB",
+                color: "#fff",
+                flex: "0 0 auto",
+                marginTop: 1,
+              }}>1</div>
               <div>
-                <h3 style={styles.stepTitle}>Checkout (Giữ hàng)</h3>
-                <p style={styles.stepDesc}>
+                <h3 style={{ margin: 0, fontWeight: 950, color: "#0F172A", lineHeight: 1.2 }}>
+                  Checkout (Giữ hàng)
+                </h3>
+                <p style={{ margin: "3px 0 0", color: "#64748B", fontWeight: 700, fontSize: 13 }}>
                   Kiểm tra tồn kho và giữ hàng từ kho.
                 </p>
               </div>
@@ -626,55 +341,89 @@ export default function SalesInvoiceCheckoutPayPage() {
             <button
               type="button"
               onClick={doCheckout}
-              style={styles.primaryBtn(false)}
+              className="sales-btn-primary"
             >
               <span aria-hidden="true">🧾</span>
               Checkout
             </button>
           </div>
 
-          {/* System Log block */}
-          <div style={styles.stepBody}>
-            <div style={styles.sysLog}>
-              <div style={styles.sysHead}>
-                <div style={styles.sysTitle}>Nhật ký hệ thống</div>
-                <div style={styles.dots} aria-hidden="true">
-                  <span style={styles.dot} />
-                  <span style={styles.dot} />
-                  <span style={styles.dot} />
+          <div className="sales-card-body">
+            <div style={{
+              marginTop: 14,
+              border: "1px solid #E6EDF7",
+              borderRadius: 12,
+              overflow: "hidden",
+              background: "#fff",
+            }}>
+              <div style={{
+                padding: "10px 12px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                borderBottom: "1px solid #EEF2F6",
+                background: "#F8FAFF",
+              }}>
+                <div style={{
+                  fontSize: 12,
+                  letterSpacing: "0.08em",
+                  textTransform: "uppercase",
+                  color: "#64748B",
+                  fontWeight: 950,
+                }}>Nhật ký hệ thống</div>
+                <div className="sales-flex sales-gap-10" aria-hidden="true">
+                  {[1,2,3].map(i => (
+                    <span key={i} style={{
+                      width: 8,
+                      height: 8,
+                      borderRadius: 999,
+                      background: "#CBD5E1",
+                    }} />
+                  ))}
                 </div>
               </div>
 
-              <div style={styles.sysBody}>
-                <div style={styles.logLine}>
-                  <span style={styles.check} aria-hidden="true">
-                    ✓
-                  </span>
-                  <div style={styles.logText}>Đang kiểm tra tồn kho...</div>
+              <div style={{ padding: 12 }}>
+                <div className="sales-flex sales-gap-10" style={{ alignItems: "flex-start" }}>
+                  <span style={{ color: "#16A34A", fontWeight: 950 }}>✓</span>
+                  <div style={{
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                    fontSize: "12.5px",
+                    color: "#0F172A",
+                  }}>Đang kiểm tra tồn kho...</div>
                 </div>
-                <div style={{ ...styles.logLine, marginTop: 6 }}>
-                  <span style={styles.check} aria-hidden="true">
-                    ✓
-                  </span>
-                  <div style={styles.logText}>
-                    Kho_A phản hồi: &quot;Có sẵn&quot;
-                  </div>
+                <div className="sales-flex sales-gap-10 sales-mt-12" style={{ alignItems: "flex-start" }}>
+                  <span style={{ color: "#16A34A", fontWeight: 950 }}>✓</span>
+                  <div style={{
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                    fontSize: "12.5px",
+                    color: "#0F172A",
+                  }}>Kho_A phản hồi: &quot;Có sẵn&quot;</div>
                 </div>
-                <div style={{ ...styles.logLine, marginTop: 6 }}>
-                  <span
-                    style={{ color: "#2563EB", fontWeight: 950 }}
-                    aria-hidden="true"
-                  >
-                    »
-                  </span>
-                  <div style={styles.logText}>
+                <div className="sales-flex sales-gap-10 sales-mt-12" style={{ alignItems: "flex-start" }}>
+                  <span style={{ color: "#2563EB", fontWeight: 950 }}>»</span>
+                  <div style={{
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                    fontSize: "12.5px",
+                    color: "#0F172A",
+                  }}>
                     Đang giữ {checkoutRes?.reservations?.length ?? 3} mục cho{" "}
                     {inv?.code || `INV-${invoiceId}`}
                   </div>
                 </div>
 
                 {checkoutRes && (
-                  <pre style={styles.pre}>
+                  <pre style={{
+                    marginTop: 10,
+                    background: "#F8FAFC",
+                    border: "1px solid #E2E8F0",
+                    borderRadius: 10,
+                    padding: 12,
+                    overflow: "auto",
+                    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                    fontSize: "12.5px",
+                    color: "#0F172A",
+                  }}>
                     {JSON.stringify(
                       {
                         status: "success",
@@ -692,43 +441,61 @@ export default function SalesInvoiceCheckoutPayPage() {
         </section>
 
         {/* Step 2 */}
-        <section style={styles.stepCard} aria-label="Pay commit stock">
-          <div style={styles.stepHeader}>
-            <div style={styles.stepLeft}>
-              <div style={styles.stepNum("idle")}>2</div>
+        <section className="sales-card sales-mt-16" aria-label="Pay commit stock">
+          <div className="sales-card-header">
+            <div className="sales-flex sales-gap-12" style={{ alignItems: "flex-start" }}>
+              <div style={{
+                width: 30,
+                height: 30,
+                borderRadius: 999,
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 950,
+                border: "1px solid #DCE7FF",
+                background: "#F1F5F9",
+                color: "#64748B",
+                flex: "0 0 auto",
+                marginTop: 1,
+              }}>2</div>
               <div>
-                <h3 style={styles.stepTitle}>Thanh toán (Xuất kho)</h3>
-                <p style={styles.stepDesc}>
+                <h3 style={{ margin: 0, fontWeight: 950, color: "#0F172A", lineHeight: 1.2 }}>
+                  Thanh toán (Xuất kho)
+                </h3>
+                <p style={{ margin: "3px 0 0", color: "#64748B", fontWeight: 700, fontSize: 13 }}>
                   Ghi lại giao dịch thanh toán để hoàn tất hóa đơn.
                 </p>
               </div>
             </div>
           </div>
 
-          <div style={styles.stepBody}>
-            <div className="payGrid" style={styles.formGrid}>
-              <div style={styles.field}>
-                <div style={styles.labelRow}>
-                  <span style={styles.label}>Số tiền ($)</span>
+          <div className="sales-card-body">
+            <div className="payGrid" style={{
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 12,
+            }}>
+              <div className="sales-field">
+                <div className="sales-flex-between">
+                  <span className="sales-label">Số tiền ($)</span>
                 </div>
                 <input
                   placeholder="số tiền"
                   value={pay.amount}
                   onChange={(e) => setPay({ ...pay, amount: e.target.value })}
-                  style={styles.input}
+                  className="sales-input"
                 />
               </div>
 
-              <div style={styles.field}>
-                <div style={styles.labelRow}>
-                  <span style={styles.label}>Phương thức thanh toán</span>
+              <div className="sales-field">
+                <div className="sales-flex-between">
+                  <span className="sales-label">Phương thức thanh toán</span>
                 </div>
                 <select
                   value={pay.paymentMethod}
                   onChange={(e) =>
                     setPay({ ...pay, paymentMethod: e.target.value })
                   }
-                  style={styles.select}
+                  className="sales-select"
                 >
                   <option value="CASH">CASH</option>
                   <option value="CARD">CARD</option>
@@ -738,10 +505,12 @@ export default function SalesInvoiceCheckoutPayPage() {
                 </select>
               </div>
 
-              <div style={{ ...styles.field, ...styles.full }}>
-                <div style={styles.labelRow}>
-                  <span style={styles.label}>Mã giao dịch</span>
-                  <span style={styles.optional}>(Tùy chọn)</span>
+              <div className="sales-field" style={{ gridColumn: "1 / -1" }}>
+                <div className="sales-flex-between">
+                  <span className="sales-label">Mã giao dịch</span>
+                  <span style={{ fontSize: 12, color: "#94A3B8", fontWeight: 800 }}>
+                    (Tùy chọn)
+                  </span>
                 </div>
                 <input
                   placeholder="vd: TXN-123456789"
@@ -749,19 +518,18 @@ export default function SalesInvoiceCheckoutPayPage() {
                   onChange={(e) =>
                     setPay({ ...pay, transactionId: e.target.value })
                   }
-                  style={styles.input}
+                  className="sales-input"
                 />
               </div>
             </div>
 
-            <div style={styles.payFooter}>
+            <div className="sales-flex" style={{ justifyContent: "flex-end", marginTop: 14 }}>
               <button
                 type="button"
                 onClick={doPay}
                 disabled={!canPay}
-                style={
-                  !canPay ? styles.payBtnDisabled : styles.primaryBtn(false)
-                }
+                className={!canPay ? "sales-btn-ghost" : "sales-btn-primary"}
+                style={!canPay ? { opacity: 0.7, cursor: "not-allowed" } : {}}
                 title={!canPay ? "Nhập số tiền hợp lệ để thanh toán" : "Thanh toán"}
               >
                 <span aria-hidden="true">💳</span>
@@ -775,36 +543,72 @@ export default function SalesInvoiceCheckoutPayPage() {
         </section>
 
         {/* Step 3 */}
-        <section style={styles.cancelCard} aria-label="Cancel invoice">
-          <div style={styles.cancelHeader}>
-            <div style={styles.stepLeft}>
-              <div style={styles.stepNum("idle")}>3</div>
+        <section className="sales-card sales-mt-16" style={{
+          background: "#FFF7F7",
+          border: "1px solid #FECACA",
+        }} aria-label="Cancel invoice">
+          <div className="sales-card-header" style={{
+            borderBottom: "1px solid rgba(254,202,202,0.7)",
+            background: "#FFF7F7",
+          }}>
+            <div className="sales-flex sales-gap-12" style={{ alignItems: "flex-start" }}>
+              <div style={{
+                width: 30,
+                height: 30,
+                borderRadius: 999,
+                display: "grid",
+                placeItems: "center",
+                fontWeight: 950,
+                border: "1px solid #DCE7FF",
+                background: "#F1F5F9",
+                color: "#64748B",
+                flex: "0 0 auto",
+                marginTop: 1,
+              }}>3</div>
               <div>
-                <h3 style={styles.stepTitle}>Hủy hóa đơn</h3>
-                <p style={styles.stepDesc}>
+                <h3 style={{ margin: 0, fontWeight: 950, color: "#0F172A", lineHeight: 1.2 }}>
+                  Hủy hóa đơn
+                </h3>
+                <p style={{ margin: "3px 0 0", color: "#64748B", fontWeight: 700, fontSize: 13 }}>
                   Giải phóng hàng đã giữ và hủy giao dịch này.
                 </p>
               </div>
             </div>
           </div>
 
-          <div style={styles.stepBody}>
-            <div style={{ ...styles.field, maxWidth: 520 }}>
-              <div style={styles.labelRow}>
-                <span style={styles.label}>Lý do hủy</span>
+          <div className="sales-card-body">
+            <div className="sales-field" style={{ maxWidth: 520 }}>
+              <div className="sales-flex-between">
+                <span className="sales-label">Lý do hủy</span>
               </div>
               <input
                 placeholder="vd: Khách từ chối, Sai đơn thuốc..."
                 value={cancelReason}
                 onChange={(e) => setCancelReason(e.target.value)}
-                style={styles.input}
+                className="sales-input"
               />
             </div>
 
-            <div style={{ marginTop: 12 }}>
-              <button type="button" onClick={doCancel} style={styles.dangerBtn}>
-                <span aria-hidden="true">⛔</span>
-                Cancel Invoice
+            <div className="sales-flex" style={{ justifyContent: "flex-end", marginTop: 14 }}>
+              <button
+                type="button"
+                onClick={doCancel}
+                style={{
+                  height: 40,
+                  padding: "0 16px",
+                  borderRadius: 12,
+                  border: "1px solid #FCA5A5",
+                  background: "#FEE2E2",
+                  color: "#B91C1C",
+                  fontWeight: 950,
+                  cursor: "pointer",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 10,
+                }}
+              >
+                <span aria-hidden="true">🗑️</span>
+                Hủy hóa đơn
               </button>
             </div>
           </div>

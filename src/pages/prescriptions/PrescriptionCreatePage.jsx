@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { prescriptionApi } from "../../api/prescriptionApi";
+import "../../assets/styles/prescription.css";
 
 export default function PrescriptionCreatePage() {
   const nav = useNavigate();
@@ -28,264 +29,31 @@ export default function PrescriptionCreatePage() {
     }
   };
 
-  const s = useMemo(
-    () => ({
-      page: {
-        fontFamily: "system-ui",
-        background: "#F6F8FC",
-        minHeight: "calc(100vh - 60px)",
-        padding: "22px 18px 46px",
-      },
-      container: { maxWidth: 1120, margin: "0 auto" },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontWeight: 700,
-        marginTop: 6,
-        marginBottom: 14,
-      },
-      crumbLink: { color: "#2563EB", textDecoration: "none", fontWeight: 900 },
-      crumbSep: { color: "#CBD5E1" },
-
-      title: {
-        margin: 0,
-        fontSize: 44,
-        lineHeight: 1.05,
-        letterSpacing: "-0.02em",
-        color: "#0F172A",
-      },
-      subtitle: {
-        marginTop: 8,
-        marginBottom: 0,
-        color: "#64748B",
-        fontSize: 16,
-        fontWeight: 600,
-      },
-
-      banner: {
-        marginTop: 22,
-        borderRadius: 14,
-        border: "1px solid #BBF7D0",
-        background: "#ECFDF5",
-        padding: "16px 18px",
-        display: "flex",
-        alignItems: "center",
-        gap: 14,
-      },
-      bannerIconWrap: {
-        width: 40,
-        height: 40,
-        borderRadius: 999,
-        background: "#D1FAE5",
-        display: "grid",
-        placeItems: "center",
-        flex: "0 0 auto",
-      },
-      bannerTitle: { fontWeight: 900, color: "#0F172A", marginBottom: 2 },
-      bannerText: { color: "#1D4ED8", fontWeight: 700 },
-
-      formWrap: {
-        marginTop: 26,
-        display: "flex",
-        justifyContent: "center",
-      },
-      card: {
-        width: "100%",
-        maxWidth: 760,
-        background: "#fff",
-        border: "1px solid #E6ECF5",
-        borderRadius: 16,
-        boxShadow: "0 12px 30px rgba(15, 23, 42, 0.08)",
-        overflow: "hidden",
-      },
-      cardBody: { padding: 26 },
-
-      grid2: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: 18,
-      },
-      colSpan2: { gridColumn: "1 / -1" },
-
-      label: {
-        display: "block",
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#1E3A8A",
-        fontWeight: 900,
-        marginBottom: 8,
-      },
-      req: { color: "#EF4444", marginLeft: 4 },
-
-      field: {
-        position: "relative",
-      },
-      input: {
-        width: "100%",
-        height: 44,
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#F1F5F9",
-        padding: "0 14px 0 44px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-      },
-      inputPlain: {
-        width: "100%",
-        height: 44,
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#F1F5F9",
-        padding: "0 14px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-      },
-      textarea: {
-        width: "100%",
-        minHeight: 110,
-        borderRadius: 12,
-        border: "1px solid #E2E8F0",
-        background: "#F1F5F9",
-        padding: "12px 14px",
-        outline: "none",
-        fontSize: 14,
-        fontWeight: 700,
-        color: "#0F172A",
-        resize: "vertical",
-      },
-      icon: {
-        position: "absolute",
-        left: 14,
-        top: "50%",
-        transform: "translateY(-50%)",
-        width: 18,
-        height: 18,
-        color: "#64748B",
-        pointerEvents: "none",
-      },
-
-      divider: {
-        margin: "18px 0",
-        height: 1,
-        background: "#EEF2F7",
-      },
-
-      sectionTitle: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        fontWeight: 900,
-        color: "#0F172A",
-        marginBottom: 12,
-      },
-      sectionIcon: {
-        width: 22,
-        height: 22,
-        color: "#2563EB",
-      },
-
-      footer: {
-        display: "flex",
-        justifyContent: "flex-end",
-        alignItems: "center",
-        gap: 12,
-        padding: "18px 26px 22px",
-        borderTop: "1px solid #EEF2F7",
-        background: "#fff",
-      },
-      cancelLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 900,
-        padding: "10px 12px",
-        borderRadius: 12,
-      },
-      primaryBtn: {
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "12px 18px",
-        borderRadius: 12,
-        border: "1px solid #1D4ED8",
-        background: "#2563EB",
-        color: "#fff",
-        fontWeight: 900,
-        cursor: "pointer",
-        boxShadow: "0 12px 24px rgba(37, 99, 235, 0.22)",
-        whiteSpace: "nowrap",
-      },
-
-      // messages
-      errBox: {
-        marginTop: 14,
-        borderRadius: 12,
-        border: "1px solid #FCA5A5",
-        background: "#FEF2F2",
-        color: "#B91C1C",
-        padding: "12px 14px",
-        fontWeight: 800,
-      },
-      okBox: {
-        marginTop: 14,
-        borderRadius: 12,
-        border: "1px solid #BBF7D0",
-        background: "#ECFDF5",
-        color: "#166534",
-        padding: "12px 14px",
-        fontWeight: 800,
-      },
-
-      css: `
-        .ps-input:focus, .ps-textarea:focus {
-          box-shadow: 0 0 0 4px rgba(59,130,246,.18);
-          border-color: #93C5FD !important;
-        }
-        @media (max-width: 860px){
-          .ps-grid2 { grid-template-columns: 1fr !important; }
-          .ps-title { font-size: 34px !important; }
-        }
-      `,
-    }),
-    []
-  );
-
   return (
-    <div style={s.page}>
-      <style>{s.css}</style>
-
-      <div style={s.container}>
+    <div className="ps-page">
+      <div className="ps-container">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" style={s.breadcrumb}>
-          <Link to="/" style={s.crumbLink}>
+        <nav aria-label="Breadcrumb" className="ps-breadcrumb">
+          <Link to="/" className="ps-breadcrumb-link">
             Trang chủ
           </Link>
-          <span style={s.crumbSep}>/</span>
-          <Link to="/prescriptions" style={s.crumbLink}>
+          <span className="ps-breadcrumb-sep">/</span>
+          <Link to="/prescriptions" className="ps-breadcrumb-link">
             Đơn thuốc
           </Link>
-          <span style={s.crumbSep}>/</span>
-          <span style={{ color: "#0F172A", fontWeight: 900 }}>Tạo mới</span>
+          <span className="ps-breadcrumb-sep">/</span>
+          <span className="ps-breadcrumb-current">Tạo mới</span>
         </nav>
 
         {/* Header */}
-        <h1 className="ps-title" style={s.title}>
-          Tạo đơn thuốc mới
-        </h1>
-        <p style={s.subtitle}>
+        <h1 className="ps-title">Tạo đơn thuốc mới</h1>
+        <p className="ps-subtitle">
           Nhập thông tin bên dưới để tạo hồ sơ đơn thuốc mới cho bệnh nhân.
         </p>
 
         {/* Top success/info banner (visual like reference) */}
-        <div style={s.banner} aria-label="System status">
-          <div style={s.bannerIconWrap} aria-hidden="true">
+        <div className="ps-banner" aria-label="System status">
+          <div className="ps-banner-icon-wrap" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -298,32 +66,32 @@ export default function PrescriptionCreatePage() {
             </svg>
           </div>
           <div style={{ minWidth: 0 }}>
-            <div style={s.bannerTitle}>Hệ thống sẵn sàng</div>
-            <div style={s.bannerText}>
+            <div className="ps-banner-title">Hệ thống sẵn sàng</div>
+            <div className="ps-banner-text">
               Đã kết nối cơ sở dữ liệu. Sẵn sàng xử lý các mục nhập mới.
             </div>
           </div>
         </div>
 
         {/* Messages from actions (keep logic) */}
-        {err && <div style={s.errBox}>{err}</div>}
-        {msg && <div style={s.okBox}>{msg}</div>}
+        {err && <div className="ps-error-box">{err}</div>}
+        {msg && <div className="ps-success-box">{msg}</div>}
 
         {/* Form card */}
-        <div style={s.formWrap}>
-          <div style={s.card}>
+        <div className="ps-form-wrap">
+          <div className="ps-card">
             <form onSubmit={submit}>
-              <div style={s.cardBody}>
-                <div className="ps-grid2" style={s.grid2}>
+              <div className="ps-card-body">
+                <div className="ps-grid-2">
                   {/* Prescription Code */}
-                  <div style={s.field}>
-                    <label style={s.label}>Mã đơn thuốc</label>
+                  <div className="ps-field">
+                    <label className="ps-label">Mã đơn thuốc</label>
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      style={s.icon}
+                      className="ps-icon"
                       aria-hidden="true"
                     >
                       <path d="M4 7h16M4 12h10M4 17h16" />
@@ -336,19 +104,18 @@ export default function PrescriptionCreatePage() {
                       onChange={(e) =>
                         setForm({ ...form, prescriptionCode: e.target.value })
                       }
-                      style={s.input}
                     />
                   </div>
 
                   {/* Date */}
-                  <div style={s.field}>
-                    <label style={s.label}>Ngày tạo</label>
+                  <div className="ps-field">
+                    <label className="ps-label">Ngày tạo</label>
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      style={s.icon}
+                      className="ps-icon"
                       aria-hidden="true"
                     >
                       <path d="M8 2v4M16 2v4" />
@@ -362,21 +129,20 @@ export default function PrescriptionCreatePage() {
                       onChange={(e) =>
                         setForm({ ...form, prescriptionDate: e.target.value })
                       }
-                      style={s.input}
                     />
                   </div>
 
                   {/* Customer Phone */}
-                  <div style={{ ...s.field, ...s.colSpan2 }}>
-                    <label style={s.label}>
-                      Số điện thoại khách hàng<span style={s.req}>*</span>
+                  <div className="ps-field ps-col-span-2">
+                    <label className="ps-label">
+                      Số điện thoại khách hàng<span className="ps-req">*</span>
                     </label>
                     <svg
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
-                      style={s.icon}
+                      className="ps-icon"
                       aria-hidden="true"
                     >
                       <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.5-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z" />
@@ -388,21 +154,20 @@ export default function PrescriptionCreatePage() {
                       onChange={(e) =>
                         setForm({ ...form, customerPhone: e.target.value })
                       }
-                      style={s.input}
                     />
                   </div>
                 </div>
 
-                <div style={s.divider} />
+                <div className="ps-divider" />
 
                 {/* Clinical Information */}
-                <div style={s.sectionTitle}>
+                <div className="ps-section-title">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="2"
-                    style={s.sectionIcon}
+                    className="ps-section-icon"
                     aria-hidden="true"
                   >
                     <path d="M4 10h4l2-6 4 16 2-10h4" />
@@ -411,53 +176,38 @@ export default function PrescriptionCreatePage() {
                   Thông tin lâm sàng
                 </div>
 
-                <div className="ps-grid2" style={s.grid2}>
+                <div className="ps-grid-2">
                   {/* Doctor */}
                   <div>
-                    <label style={s.label}>Tên bác sĩ</label>
+                    <label className="ps-label">Tên bác sĩ</label>
                     <input
-                      className="ps-input"
+                      className="ps-input-plain"
                       placeholder="Tên bác sĩ"
                       value={form.doctorName}
                       onChange={(e) =>
                         setForm({ ...form, doctorName: e.target.value })
                       }
-                      style={s.inputPlain}
                     />
                   </div>
 
                   {/* Diagnosis */}
                   <div>
-                    <label style={s.label}>Chẩn đoán</label>
+                    <label className="ps-label">Chẩn đoán</label>
                     <input
-                      className="ps-input"
+                      className="ps-input-plain"
                       placeholder="Chẩn đoán chính"
                       value={form.diagnosis}
                       onChange={(e) =>
                         setForm({ ...form, diagnosis: e.target.value })
                       }
-                      style={s.inputPlain}
                     />
                   </div>
 
                   {/* Notes */}
-                  <div style={s.colSpan2}>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "baseline",
-                        justifyContent: "space-between",
-                        gap: 12,
-                      }}
-                    >
-                      <label style={s.label}>Ghi chú</label>
-                      <span
-                        style={{
-                          color: "#1D4ED8",
-                          fontWeight: 800,
-                          fontSize: 13,
-                        }}
-                      >
+                  <div className="ps-col-span-2">
+                    <div className="ps-notes-header">
+                      <label className="ps-label">Ghi chú</label>
+                      <span className="ps-note-hint">
                         Ghi chú thêm (nếu có)
                       </span>
                     </div>
@@ -468,19 +218,18 @@ export default function PrescriptionCreatePage() {
                       onChange={(e) =>
                         setForm({ ...form, notes: e.target.value })
                       }
-                      style={s.textarea}
                     />
                   </div>
                 </div>
               </div>
 
               {/* Footer actions */}
-              <div style={s.footer}>
-                <Link to="/prescriptions" style={s.cancelLink}>
+              <div className="ps-footer">
+                <Link to="/prescriptions" className="ps-cancel-link">
                   Hủy bỏ
                 </Link>
 
-                <button type="submit" style={s.primaryBtn}>
+                <button type="submit" className="ps-primary-btn">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -502,3 +251,4 @@ export default function PrescriptionCreatePage() {
     </div>
   );
 }
+

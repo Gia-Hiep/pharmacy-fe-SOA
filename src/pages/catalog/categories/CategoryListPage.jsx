@@ -1,6 +1,7 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { catalogApi } from "../../../api/catalogApi";
 import { useNavigate } from "react-router-dom";
+import "../../../assets/styles/catalog.css";
 
 export default function CategoryListPage() {
   const nav = useNavigate();
@@ -25,270 +26,6 @@ export default function CategoryListPage() {
     load();
   }, []);
 
-  const styles = useMemo(
-    () => ({
-      page: {
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: "26px 18px 44px",
-        fontFamily:
-          "system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
-        color: "#0F172A",
-      },
-
-      top: {
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "space-between",
-        gap: 16,
-        marginBottom: 18,
-      },
-
-      breadcrumb: {
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        color: "#64748B",
-        fontSize: 14,
-        fontWeight: 750,
-        marginBottom: 10,
-      },
-      crumbLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 900,
-      },
-      crumbSep: { color: "#CBD5E1" },
-
-      title: {
-        margin: 0,
-        fontSize: 36,
-        fontWeight: 950,
-        letterSpacing: "-0.03em",
-        color: "#0B1220",
-      },
-      subtitle: {
-        margin: "6px 0 0",
-        fontSize: 15,
-        fontWeight: 750,
-        color: "#35558A",
-      },
-
-      primaryBtn: {
-        height: 44,
-        padding: "0 18px",
-        borderRadius: 12,
-        border: "1px solid rgba(22, 93, 236, 0.20)",
-        background: "#165DEC",
-        color: "#FFFFFF",
-        fontWeight: 950,
-        cursor: "pointer",
-        boxShadow: "0 14px 30px rgba(22, 93, 236, 0.18)",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-        whiteSpace: "nowrap",
-      },
-
-      card: {
-        background: "#FFFFFF",
-        border: "1px solid #E6EDF7",
-        borderRadius: 14,
-        boxShadow: "0 14px 30px rgba(15, 23, 42, 0.06)",
-        overflow: "hidden",
-      },
-
-      toolbar: {
-        padding: "16px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-        borderBottom: "1px solid #EEF2F7",
-      },
-
-      searchWrap: {
-        flex: 1,
-        maxWidth: 520,
-        display: "flex",
-        alignItems: "center",
-        gap: 10,
-        padding: "10px 12px",
-        borderRadius: 12,
-        border: "1px solid #D7E2F2",
-        background: "#F8FAFC",
-      },
-      searchIcon: { color: "#94A3B8", display: "inline-flex" },
-      searchInput: {
-        width: "100%",
-        border: "none",
-        outline: "none",
-        background: "transparent",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-      },
-
-      toolBtns: { display: "flex", alignItems: "center", gap: 10 },
-      toolBtn: {
-        height: 40,
-        padding: "0 14px",
-        borderRadius: 12,
-        border: "1px solid #D7E2F2",
-        background: "#FFFFFF",
-        color: "#0F172A",
-        fontWeight: 900,
-        cursor: "pointer",
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 10,
-      },
-
-      err: {
-        margin: "12px 0 0",
-        padding: "10px 12px",
-        borderRadius: 10,
-        background: "rgba(239, 68, 68, 0.10)",
-        border: "1px solid rgba(239, 68, 68, 0.22)",
-        color: "#B91C1C",
-        fontWeight: 850,
-        fontSize: 14,
-      },
-
-      table: { width: "100%", borderCollapse: "separate", borderSpacing: 0 },
-      theadRow: { background: "#F8FAFC" },
-      th: {
-        textAlign: "left",
-        padding: "14px 16px",
-        fontSize: 12,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#64748B",
-        fontWeight: 950,
-        borderBottom: "1px solid #EEF2F7",
-      },
-      td: {
-        padding: "16px",
-        borderBottom: "1px solid #EEF2F7",
-        fontSize: 14,
-        fontWeight: 750,
-        color: "#0F172A",
-        verticalAlign: "middle",
-      },
-
-      idLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 950,
-      },
-
-      codePill: {
-        display: "inline-flex",
-        alignItems: "center",
-        padding: "4px 10px",
-        borderRadius: 999,
-        border: "1px solid #E2E8F0",
-        background: "#F1F5F9",
-        color: "#0F172A",
-        fontSize: 12,
-        fontWeight: 900,
-      },
-
-      descLink: {
-        color: "#2563EB",
-        textDecoration: "none",
-        fontWeight: 850,
-      },
-
-      statusPill: (active) => ({
-        display: "inline-flex",
-        alignItems: "center",
-        gap: 8,
-        padding: "6px 10px",
-        borderRadius: 999,
-        border: `1px solid ${active ? "#A7F3D0" : "#E2E8F0"}`,
-        background: active ? "#ECFDF5" : "#F8FAFC",
-        color: active ? "#16A34A" : "#475569",
-        fontWeight: 950,
-        fontSize: 12,
-        whiteSpace: "nowrap",
-      }),
-      dot: (active) => ({
-        width: 7,
-        height: 7,
-        borderRadius: 999,
-        background: active ? "#22C55E" : "#94A3B8",
-      }),
-
-      actions: { display: "flex", justifyContent: "flex-end", gap: 10 },
-      iconBtn: {
-        width: 38,
-        height: 38,
-        borderRadius: 10,
-        border: "1px solid #D7E2F2",
-        background: "#FFFFFF",
-        cursor: "pointer",
-        display: "grid",
-        placeItems: "center",
-        color: "#0F172A",
-      },
-
-      footer: {
-        padding: "14px 16px",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: 12,
-      },
-      footerLeft: {
-        color: "#2563EB",
-        fontWeight: 850,
-        fontSize: 14,
-      },
-      pager: {
-        display: "inline-flex",
-        alignItems: "center",
-        border: "1px solid #E2E8F0",
-        borderRadius: 10,
-        overflow: "hidden",
-        background: "#FFFFFF",
-      },
-      pagerBtn: {
-        width: 40,
-        height: 36,
-        border: "none",
-        background: "#FFFFFF",
-        cursor: "pointer",
-        display: "grid",
-        placeItems: "center",
-        color: "#0F172A",
-      },
-      pagerNum: (active) => ({
-        width: 40,
-        height: 36,
-        border: "none",
-        background: active ? "rgba(22, 93, 236, 0.06)" : "#FFFFFF",
-        cursor: "pointer",
-        display: "grid",
-        placeItems: "center",
-        color: active ? "#165DEC" : "#0F172A",
-        fontWeight: 950,
-        boxShadow: active ? "inset 0 0 0 1px rgba(22, 93, 236, 0.7)" : "none",
-      }),
-
-      responsive: `
-        @media (max-width: 860px) {
-          .__top { flex-direction: column; align-items: stretch !important; }
-          .__toolbar { flex-direction: column; align-items: stretch !important; }
-          .__search { max-width: 100% !important; }
-          .__toolBtns { justify-content: flex-end; }
-          .__hideSm { display: none !important; }
-        }
-      `,
-    }),
-    []
-  );
-
   // UI-only helpers (no behavior impact)
   const safeText = (v) => (v == null ? "" : String(v));
   const truncate = (s, n = 34) => {
@@ -303,42 +40,40 @@ export default function CategoryListPage() {
   };
 
   return (
-    <div style={styles.page}>
-      <style>{styles.responsive}</style>
-
-      <div style={styles.top} className="__top">
+    <div className="cm-page">
+      <div className="cat-lp-top">
         <div>
-          <div style={styles.breadcrumb} aria-label="Breadcrumb">
+          <div className="cm-breadcrumb" aria-label="Breadcrumb">
             <a
               href="#/"
               onClick={(e) => e.preventDefault()}
-              style={styles.crumbLink}
+              className="cm-crumb-link"
             >
               Trang chủ
             </a>
-            <span style={styles.crumbSep}>/</span>
+            <span className="cm-crumb-sep">/</span>
             <a
               href="#/"
               onClick={(e) => e.preventDefault()}
-              style={styles.crumbLink}
+              className="cm-crumb-link"
             >
               Danh mục
             </a>
-            <span style={styles.crumbSep}>/</span>
-            <span style={{ color: "#0F172A" }}>Danh sách</span>
+            <span className="cm-crumb-sep">/</span>
+            <span className="cm-crumb-active">Danh sách</span>
           </div>
 
-          <h1 style={styles.title}>Danh mục thuốc</h1>
-          <p style={styles.subtitle}>
+          <h1 className="cat-lp-title">Danh mục thuốc</h1>
+          <p className="cat-lp-subtitle">
             Quản lý các danh mục và phân loại thuốc.
           </p>
         </div>
 
         <button
           onClick={() => nav("/catalog/categories/new")}
-          style={styles.primaryBtn}
+          className="cat-lp-primary-btn"
         >
-          <span aria-hidden="true" style={{ display: "inline-flex" }}>
+          <span aria-hidden="true" className="cat-inline-flex">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
               <path
                 d="M12 5v14M5 12h14"
@@ -352,14 +87,14 @@ export default function CategoryListPage() {
         </button>
       </div>
 
-      {err && <div style={styles.err}>{err}</div>}
+      {err && <div className="cat-lp-err">{err}</div>}
 
-      <div style={{ marginTop: 14 }}>
-        <div style={styles.card}>
+      <div className="cat-mt-14">
+        <div className="cat-lp-card">
           {/* Toolbar (visual only – search/filter/export are non-functional in reference too) */}
-          <div style={styles.toolbar} className="__toolbar">
-            <div style={styles.searchWrap} className="__search">
-              <span style={styles.searchIcon} aria-hidden="true">
+          <div className="cat-lp-toolbar">
+            <div className="cat-lp-search-wrap">
+              <span className="cat-lp-search-icon" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M21 21l-4.3-4.3m1.8-5.2a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"
@@ -371,13 +106,13 @@ export default function CategoryListPage() {
               </span>
               <input
                 placeholder="Tìm theo tên, mã hoặc mô tả..."
-                style={styles.searchInput}
+                className="cat-lp-search-input"
                 // purely UI in this screen; no state change required
               />
             </div>
 
-            <div style={styles.toolBtns} className="__toolBtns">
-              <button type="button" style={styles.toolBtn}>
+            <div className="cat-lp-tool-btns">
+              <button type="button" className="cat-lp-tool-btn">
                 <span aria-hidden="true" style={{ display: "inline-flex" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
@@ -388,10 +123,10 @@ export default function CategoryListPage() {
                     />
                   </svg>
                 </span>
-                Lọc
+                <span className="cat-lp-hide-sm">Lọc</span>
               </button>
 
-              <button type="button" style={styles.toolBtn}>
+              <button type="button" className="cat-lp-tool-btn">
                 <span aria-hidden="true" style={{ display: "inline-flex" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
                     <path
@@ -403,29 +138,29 @@ export default function CategoryListPage() {
                     />
                   </svg>
                 </span>
-                Xuất file
+                <span className="cat-lp-hide-sm">Xuất file</span>
               </button>
             </div>
           </div>
 
           {/* Table */}
-          <div style={{ overflowX: "auto" }}>
-            <table style={styles.table}>
+          <div className="cat-overflow-x-auto">
+            <table className="cat-lp-table">
               <thead>
-                <tr style={styles.theadRow}>
-                  <th style={styles.th}>ID</th>
-                  <th style={styles.th}>Mã</th>
-                  <th style={styles.th}>Tên</th>
-                  <th style={styles.th}>Mô tả</th>
-                  <th style={styles.th}>Trạng thái</th>
-                  <th style={{ ...styles.th, textAlign: "right" }}>Thao tác</th>
+                <tr className="cat-lp-thead-row">
+                  <th className="cat-lp-th">ID</th>
+                  <th className="cat-lp-th">Mã</th>
+                  <th className="cat-lp-th">Tên</th>
+                  <th className="cat-lp-th">Mô tả</th>
+                  <th className="cat-lp-th">Trạng thái</th>
+                  <th className="cat-lp-th cat-text-right" runat="server">Thao tác</th>
                 </tr>
               </thead>
 
               <tbody>
                 {loading && (
                   <tr>
-                    <td style={styles.td} colSpan={6}>
+                    <td className="cat-lp-td" colSpan={6}>
                       Đang tải...
                     </td>
                   </tr>
@@ -436,51 +171,51 @@ export default function CategoryListPage() {
                     const active = isActive(c);
                     return (
                       <tr key={c.id}>
-                        <td style={styles.td}>
+                        <td className="cat-lp-td">
                           <a
                             href="#/"
                             onClick={(e) => e.preventDefault()}
-                            style={styles.idLink}
+                            className="cat-lp-id-link"
                           >
                             #{safeText(c.id)}
                           </a>
                         </td>
 
-                        <td style={styles.td}>
+                        <td className="cat-lp-td">
                           {c.code ? (
-                            <span style={styles.codePill}>{c.code}</span>
+                            <span className="cat-lp-code-pill">{c.code}</span>
                           ) : (
-                            <span style={{ color: "#94A3B8" }}>—</span>
+                            <span className="cat-text-slate-400">—</span>
                           )}
                         </td>
 
-                        <td style={{ ...styles.td, fontWeight: 950 }}>
+                        <td className="cat-lp-td cat-font-black">
                           {safeText(c.name)}
                         </td>
 
-                        <td style={styles.td}>
+                        <td className="cat-lp-td">
                           <a
                             href="#/"
                             onClick={(e) => e.preventDefault()}
-                            style={styles.descLink}
+                            className="cat-lp-desc-link"
                             title={safeText(c.description)}
                           >
                             {truncate(c.description || "")}
                           </a>
                         </td>
 
-                        <td style={styles.td}>
-                          <span style={styles.statusPill(active)}>
-                            <span style={styles.dot(active)} />
+                        <td className="cat-lp-td">
+                          <span className={`cat-lp-status-pill ${active ? "cat-lp-status-active" : "cat-lp-status-inactive"}`}>
+                            <span className={`cat-lp-dot ${active ? "cat-lp-dot-active" : "cat-lp-dot-inactive"}`} />
                             {active ? "Hoạt động" : "Vô hiệu"}
                           </span>
                         </td>
 
-                        <td style={{ ...styles.td, textAlign: "right" }}>
-                          <div style={styles.actions}>
+                        <td className="cat-lp-td cat-text-right">
+                          <div className="cat-lp-actions">
                             <button
                               type="button"
-                              style={styles.iconBtn}
+                              className="cat-lp-icon-btn"
                               title="Reload"
                               onClick={load}
                             >
@@ -514,7 +249,7 @@ export default function CategoryListPage() {
 
                 {!loading && rows.length === 0 && (
                   <tr>
-                    <td style={styles.td} colSpan={6}>
+                    <td className="cat-lp-td" colSpan={6}>
                       Chưa có dữ liệu
                     </td>
                   </tr>
@@ -524,13 +259,13 @@ export default function CategoryListPage() {
           </div>
 
           {/* Footer (pagination UI only) */}
-          <div style={styles.footer}>
-            <div style={styles.footerLeft}>
+          <div className="cat-lp-footer">
+            <div className="cat-lp-footer-left">
               Hiển thị 1 đến {Math.min(5, rows.length)} trong tổng số {rows.length} kết quả
             </div>
 
-            <div style={styles.pager} aria-label="Pagination">
-              <button type="button" style={styles.pagerBtn} aria-label="Prev">
+            <div className="cat-lp-pager" aria-label="Pagination">
+              <button type="button" className="cat-lp-pager-btn" aria-label="Prev">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M15 18 9 12l6-6"
@@ -541,16 +276,16 @@ export default function CategoryListPage() {
                   />
                 </svg>
               </button>
-              <button type="button" style={styles.pagerNum(true)}>
+              <button type="button" className="cat-lp-pager-num cat-lp-pager-num-active">
                 1
               </button>
-              <button type="button" style={styles.pagerNum(false)}>
+              <button type="button" className="cat-lp-pager-num cat-lp-pager-num-inactive">
                 2
               </button>
-              <button type="button" style={styles.pagerNum(false)}>
+              <button type="button" className="cat-lp-pager-num cat-lp-pager-num-inactive">
                 3
               </button>
-              <button type="button" style={styles.pagerBtn} aria-label="Next">
+              <button type="button" className="cat-lp-pager-btn" aria-label="Next">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
                   <path
                     d="M9 6l6 6-6 6"
@@ -564,7 +299,6 @@ export default function CategoryListPage() {
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );
